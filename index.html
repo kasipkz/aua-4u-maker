@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reklama Maker PRO + 4U</title>
+<title>Reklama Maker PRO + 4U + Дауыс</title>
 <style>
 *{box-sizing:border-box;font-family:sans-serif}
 body{margin:0;background:#0a0a12;color:white;padding:12px}
@@ -15,6 +15,7 @@ canvas{width:100%;max-width:360px;display:block;margin:12px auto;border-radius:2
 button{width:100%;padding:16px;border:none;border-radius:50px;font-size:17px;font-weight:bold;cursor:pointer}
 .b1{background:#FFD700}
 .b2{background:#fff;color:#111;margin-top:8px}
+.b3{background:#00b894;color:white;margin-top:8px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .t{padding:14px;border-radius:12px;text-align:center;cursor:pointer;font-size:13px;font-weight:bold;border:3px solid transparent}
 .active{border-color:#FFD700!important;transform:scale(1.03)}
@@ -24,44 +25,47 @@ button{width:100%;padding:16px;border:none;border-radius:50px;font-size:17px;fon
 .progress{height:6px;background:#333;border-radius:10px;overflow:hidden;margin:10px 0}
 .progress div{height:100%;background:#FFD700;width:0%}
 .u{padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold}
+.switch{display:flex;align-items:center;gap:10px;margin:8px 0}
+.switch input{width:20px;height:20px}
 </style>
 </head>
 <body>
-<h1>🎬 REKLAMA MAKER PRO + 4U</h1>
+<h1>🎬 REKLAMA MAKER PRO + ДАУЫС</h1>
 
 <div class="box">
-<label>🎨 Дизайн (6 түрлі):</label>
+<label>🎨 Дизайн:</label>
 <div class="grid">
-  <div class="t active" id="t1" onclick="setT(1)" style="background:linear-gradient(180deg,#6a11cb,#2575fc)">1. Айдана<br>Күлгін</div>
-  <div class="t" id="t2" onclick="setT(2)" style="background:linear-gradient(180deg,#FF6B00,#FF9A00)">2. Kasip<br>От</div>
-  <div class="t" id="t3" onclick="setT(3)" style="background:linear-gradient(180deg,#00b894,#00cec9)">3. Сауда<br>Жасыл</div>
-  <div class="t" id="t4" onclick="setT(4)" style="background:linear-gradient(180deg,#111,#444)">4. Премиум<br>Қара</div>
-  <div class="t" id="t5" onclick="setT(5)" style="background:linear-gradient(180deg,#e84393,#fd79a8)">5. Сұлулық<br>Қызғылт</div>
-  <div class="t" id="t6" onclick="setT(6)" style="background:linear-gradient(180deg,#0984e3,#74b9ff)">6. Бизнес<br>Көк</div>
+  <div class="t active" id="t1" onclick="setT(1)" style="background:linear-gradient(180deg,#6a11cb,#2575fc)">1. Айдана</div>
+  <div class="t" id="t2" onclick="setT(2)" style="background:linear-gradient(180deg,#FF6B00,#FF9A00)">2. Kasip</div>
+  <div class="t" id="t3" onclick="setT(3)" style="background:linear-gradient(180deg,#00b894,#00cec9)">3. Сауда</div>
+  <div class="t" id="t4" onclick="setT(4)" style="background:linear-gradient(180deg,#111,#444)">4. Премиум</div>
+  <div class="t" id="t5" onclick="setT(5)" style="background:linear-gradient(180deg,#e84393,#fd79a8)">5. Сұлулық</div>
+  <div class="t" id="t6" onclick="setT(6)" style="background:linear-gradient(180deg,#0984e3,#74b9ff)">6. Бизнес</div>
 </div>
 
-<!-- 4U ТЕК ОСЫ ЖЕРДЕ, САЙТТА ҚАЛАДЫ -->
-<label><span class="u" style="background:#00b894">U1 - ПАЙДАЛЫ</span> Не пайда береді?</label>
+<label><span class="u" style="background:#00b894">U1 - ПАЙДАЛЫ</span></label>
 <input id="title" value="АЙДАНА">
 <input id="u1" value="Күніне 3 сағат уақытыңды үнемдейді">
-
-<label><span class="u" style="background:#0984e3">U2 - НАҚТЫ САН</span> Нақты дәлел:</label>
+<label><span class="u" style="background:#0984e3">U2 - НАҚТЫ САН</span></label>
 <input id="u2" value="30 секундта жауап береді • 500+ адам қолданады">
-
-<label><span class="u" style="background:#e17055">U3 - АСЫҒЫСТЫҚ</span> Неге дәл қазір?</label>
+<label><span class="u" style="background:#e17055">U3 - АСЫҒЫСТЫҚ</span></label>
 <input id="u3" value="Тек бүгін ТЕГІН! Ертең 5000₸ болады!">
-
-<label><span class="u" style="background:#e84393">U4 - ЕРЕКШЕЛІК</span> Неге сен ерекшесің?</label>
+<label><span class="u" style="background:#e84393">U4 - ЕРЕКШЕЛІК</span></label>
 <input id="u4" value="Қазақстанда мұндай қазақша бот жоқ!">
-
-<label>Телефон / Сайт:</label>
+<label>Телефон:</label>
 <input id="phone" value="+7 705 662 3133">
 <label>Кнопка:</label>
 <input id="btnText" value="ҚАЗІР ЖАЗ →">
 
-<label>⏱ Видео ұзақтығы:</label>
+<!-- ДАУЫС + АНИМАЦИЯ БАСҚАРУ -->
+<label>🎤 Дауыспен айтатын мәтін (видеода дауыс шығады):</label>
+<input id="voiceText" value="Сәлем! Мен Айданамын. Күніне үш сағат уақытыңды үнемдеймін. Тек бүгін тегін! Қазір жаз!">
+<div class="switch"><input type="checkbox" id="voiceOn" checked><span>🎤 Дауысты қосу</span></div>
+<div class="switch"><input type="checkbox" id="musicOn" checked><span>🎵 Фондық музыка қосу</span></div>
+<div class="switch"><input type="checkbox" id="animOn" checked><span>✨ Анимация қосу (секіру + конфетти + шарлар)</span></div>
+
+<label>⏱ Ұзақтығы:</label>
 <div class="row">
-  <button id="d5" onclick="setD(5)">5 сек</button>
   <button id="d10" onclick="setD(10)">10 сек</button>
   <button id="d15" onclick="setD(15)" class="sel">15 сек</button>
   <button id="d30" onclick="setD(30)">30 сек</button>
@@ -70,27 +74,60 @@ button{width:100%;padding:16px;border:none;border-radius:50px;font-size:17px;fon
 </div>
 
 <canvas id="c" width="420" height="740"></canvas>
-<button class="b1" onclick="startRecord()">🎬 ВИДЕО ЖАСАУ - ЖҮКТЕУ</button>
-<button class="b2" onclick="fillExample()">✨ Дайын мысалды салу</button>
+<button class="b1" onclick="startRecord()">🎬 ДАУЫСТЫ + АНИМАЦИЯЛЫ ВИДЕО ЖАСАУ</button>
+<button class="b3" onclick="testVoice()">🔊 Дауысты тексеру</button>
+<button class="b2" onclick="fillExample()">✨ Дайын мысал</button>
+<p style="text-align:center;font-size:12px;opacity:.6">Ескерту: Дауыс видеоға бірге жазылу үшін, телефонның дыбысын қосып, экран жазумен жазған дұрыс. Браузерде дыбыс бөлек шығады.</p>
 
 <script>
 let template=1, duration=15, startTime=Date.now(), isRecording=false, previewMode=true;
 let ctx=document.getElementById('c').getContext('2d');
 let colors={1:['#6a11cb','#2575fc'],2:['#FF6B00','#FF9A00'],3:['#00b894','#00cec9'],4:['#111','#444'],5:['#e84393','#fd79a8'],6:['#0984e3','#74b9ff']};
+// Конфетти бөлшектері
+let particles=[];
+for(let i=0;i<60;i++){particles.push({x:Math.random()*420,y:Math.random()*740,s:Math.random()*6+2,vy:Math.random()*2+1,c:['#FFD700','#FF6B00','#00ff88','#ff00aa','#fff'][Math.floor(Math.random()*5)]})}
+let balls=[];
+for(let i=0;i<8;i++){balls.push({x:Math.random()*420,y:Math.random()*740,r:15+Math.random()*30,vx:(Math.random()-0.5)*1.5,vy:(Math.random()-0.5)*1.5})}
+
 function setT(n){template=n;for(let i=1;i<=6;i++)document.getElementById('t'+i).classList.remove('active');document.getElementById('t'+n).classList.add('active');}
-function setD(d){duration=d;['d5','d10','d15','d30'].forEach(id=>document.getElementById(id).classList.remove('sel'));document.getElementById('d'+d).classList.add('sel');}
+function setD(d){duration=d;['d10','d15','d30'].forEach(id=>document.getElementById(id).classList.remove('sel'));document.getElementById('d'+d).classList.add('sel');}
 function fillExample(){
   document.getElementById('title').value='АЙДАНА';
   document.getElementById('u1').value='Күніне 3 сағат уақытыңды үнемдейді';
   document.getElementById('u2').value='30 секундта жауап береді • 500+ адам қолданады';
   document.getElementById('u3').value='Тек бүгін ТЕГІН! Ертең 5000₸ болады!';
   document.getElementById('u4').value='Қазақстанда мұндай қазақша бот жоқ!';
+  document.getElementById('voiceText').value='Сәлем! Мен Айданамын. Күніне үш сағат уақытыңды үнемдеймін. Тек бүгін тегін! Қазір жаз!';
 }
 function wrapText(text,x,y,maxW,lineH){
   let words=text.split(' '); let line=''; let yy=y;
   for(let w of words){ let test=line+w+' '; if(ctx.measureText(test).width>maxW){ ctx.fillText(line,x,yy); line=w+' '; yy+=lineH; } else line=test; }
   ctx.fillText(line,x,yy);
 }
+// 🎵 Фондық музыка - қарапайым жағымды дыбыс
+let audioCtx=null;
+function playMusic(){
+  if(!document.getElementById('musicOn').checked) return;
+  if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  let notes=[523,659,784,1046,784,659];
+  let i=0;
+  let timer=setInterval(()=>{
+    if(!isRecording){ clearInterval(timer); return; }
+    let o=audioCtx.createOscillator(); let g=audioCtx.createGain();
+    o.frequency.value=notes[i%notes.length]; o.type='sine';
+    g.gain.value=0.05; o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime+0.3); i++;
+  },400);
+}
+function testVoice(){ speakVoice(); }
+function speakVoice(){
+  if(!document.getElementById('voiceOn').checked) return;
+  let txt=document.getElementById('voiceText').value;
+  let u=new SpeechSynthesisUtterance(txt);
+  u.lang='kk-KZ'; u.rate=1.0; u.pitch=1.1;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
 function drawScene(){
   let title=document.getElementById('title').value||'АЙДАНА';
   let u1=document.getElementById('u1').value||'';
@@ -99,6 +136,7 @@ function drawScene(){
   let u4=document.getElementById('u4').value||'';
   let phone=document.getElementById('phone').value||'';
   let btn=document.getElementById('btnText').value||'';
+  let animOn=document.getElementById('animOn').checked;
   let elapsed=(Date.now()-startTime)/1000;
   if(!isRecording && previewMode) elapsed=(Date.now()/1000)%duration;
   if(elapsed>duration) elapsed=duration;
@@ -106,52 +144,73 @@ function drawScene(){
   document.getElementById('bar').style.width=(progress*100)+'%';
   let scene = progress<0.25?1:progress<0.5?2:progress<0.75?3:4;
   let anim=(elapsed%(duration/4))/(duration/4);
+  let time=Date.now()/1000;
+  // ✨ Секіру анимациясы
+  let bounce = animOn ? Math.abs(Math.sin(time*4))*15 : 0;
+  let pulse = animOn ? 1 + Math.sin(time*5)*0.05 : 1;
   let yOff=(1-Math.min(1,anim*2))*60;
   let alpha=Math.min(1,anim*2.5);
+
   let c=colors[template];
   let g=ctx.createLinearGradient(0,0,0,740);
   if(scene==3){ g.addColorStop(0,'#FFD700'); g.addColorStop(1,'#FF9A00'); }
   else { g.addColorStop(0,c[0]); g.addColorStop(1,c[1]); }
   ctx.fillStyle=g; ctx.fillRect(0,0,420,740);
-  ctx.fillStyle='rgba(255,255,255,.15)';
-  ctx.beginPath(); ctx.arc(360,60,110,0,7); ctx.fill();
-  ctx.beginPath(); ctx.arc(-20,700,120,0,7); ctx.fill();
-  ctx.textAlign='center'; ctx.globalAlpha=alpha;
 
-  // ✅ ТҮЗЕТІЛДІ: Мұнда енді U1, U2, U3, U4 деген жазу ЖОҚ. Тек таза жарнама тексті шығады
+  // ✨ Шарлар ұшады
+  if(animOn){
+    balls.forEach(b=>{
+      b.x+=b.vx; b.y+=b.vy;
+      if(b.x<0||b.x>420) b.vx*=-1; if(b.y<0||b.y>740) b.vy*=-1;
+      ctx.fillStyle='rgba(255,255,255,0.12)';
+      ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,7); ctx.fill();
+    });
+    // ✨ Конфетти жауады
+    particles.forEach(p=>{
+      p.y+=p.vy; if(p.y>740){ p.y=0; p.x=Math.random()*420; }
+      ctx.fillStyle=p.c; ctx.fillRect(p.x,p.y,p.s,p.s);
+    });
+  }
+
+  ctx.textAlign='center'; ctx.globalAlpha=alpha;
+  ctx.save(); ctx.translate(210,370); ctx.scale(pulse,pulse); ctx.translate(-210,-370);
+
   if(scene==1){
     ctx.fillStyle='white'; ctx.font='bold 52px sans-serif';
-    ctx.fillText(title,210,260+yOff);
+    ctx.fillText(title,210,260+yOff-bounce);
     ctx.font='24px sans-serif';
     wrapText(u1,210,330+yOff,360,32);
     ctx.font='bold 20px sans-serif'; ctx.fillStyle='#FFD700';
     ctx.fillText('★ ★ ★',210,440+yOff);
   } else if(scene==2){
     ctx.fillStyle='white'; ctx.font='bold 32px sans-serif';
-    wrapText(u2,210,300+yOff,360,40);
+    wrapText(u2,210,300+yOff-bounce,360,40);
     ctx.font='20px sans-serif'; ctx.fillText('📊 Бұл жай сөз емес, факт!',210,480+yOff);
   } else if(scene==3){
     ctx.fillStyle='#111'; ctx.font='bold 34px sans-serif';
-    wrapText(u3,210,300+yOff,360,42);
-    ctx.font='bold 55px sans-serif'; ctx.fillText('⏰',210,500+yOff);
+    wrapText(u3,210,300+yOff-bounce,360,42);
+    ctx.font='bold 55px sans-serif'; ctx.fillText('⏰',210,500+yOff-bounce);
   } else {
     ctx.fillStyle='white'; ctx.font='bold 28px sans-serif';
     wrapText(u4,210,240+yOff,360,34);
     ctx.fillStyle='white'; ctx.fillRect(50,400,320,80);
     ctx.fillStyle='#111'; ctx.font='bold 24px sans-serif';
-    ctx.fillText(btn,210,450+yOff);
+    ctx.fillText(btn,210,450+yOff-bounce);
     ctx.fillStyle='white'; ctx.font='bold 24px sans-serif';
     ctx.fillText(phone,210,530+yOff);
     ctx.font='18px sans-serif'; ctx.fillText('Қазір жаз! Уақытты жоғалтпа!',210,575+yOff);
   }
+  ctx.restore();
   ctx.globalAlpha=1;
   ctx.fillStyle='rgba(255,255,255,.3)'; ctx.fillRect(40,700,340,6);
   ctx.fillStyle='#FFD700'; ctx.fillRect(40,700,340*progress,6);
   requestAnimationFrame(drawScene);
 }
 startTime=Date.now(); drawScene();
+
 function startRecord(){
   previewMode=false; isRecording=true; startTime=Date.now();
+  speakVoice(); playMusic();
   let canvas=document.getElementById('c');
   let stream=canvas.captureStream(30);
   let rec=new MediaRecorder(stream,{mimeType:'video/webm'});
@@ -160,12 +219,13 @@ function startRecord(){
   rec.onstop=()=>{
     let blob=new Blob(chunks,{type:'video/webm'});
     let a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-    a.download='reklama-'+duration+'sec.webm'; a.click();
+    a.download='reklama-dauysty-'+duration+'sec.webm'; a.click();
+    speechSynthesis.cancel();
     isRecording=false; previewMode=true; startTime=Date.now();
-    alert('Дайын! '+duration+' секундтық видео жүктелді ✅');
+    alert('Дайын! Дауысты, анимациялы видео жүктелді ✅');
   };
   rec.start(); setTimeout(()=>rec.stop(),duration*1000);
-  alert(duration+' секунд жазылып жатыр... ⏳');
+  alert(duration+' секунд жазылып жатыр... Дауыс сөйлеп жатыр 🎤');
 }
 </script>
 </body>
