@@ -11,8 +11,7 @@ h1{text-align:center;font-size:22px}
 .box{background:#1e1e2e;padding:15px;border-radius:16px;margin-bottom:12px}
 input{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:none;font-size:15px}
 label{font-size:13px;opacity:.8}
-.small{font-size:12px;opacity:.5}
-canvas{width:100%;max-width:360px;display:block;margin:12px auto;border-radius:20px;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+canvas{width:100%;max-width:360px;display:block;margin:12px auto;border-radius:20px;background:#000}
 button{width:100%;padding:16px;border:none;border-radius:50px;font-size:17px;font-weight:bold;cursor:pointer}
 .b1{background:#FFD700}
 .b2{background:#fff;color:#111;margin-top:8px}
@@ -41,10 +40,9 @@ button{width:100%;padding:16px;border:none;border-radius:50px;font-size:17px;fon
   <div class="t" id="t6" onclick="setT(6)" style="background:linear-gradient(180deg,#0984e3,#74b9ff)">6. Бизнес<br>Көк</div>
 </div>
 
-<label>Тақырып:</label>
-<input id="title" value="АЙДАНА">
-
+<!-- 4U ТЕК ОСЫ ЖЕРДЕ, САЙТТА ҚАЛАДЫ -->
 <label><span class="u" style="background:#00b894">U1 - ПАЙДАЛЫ</span> Не пайда береді?</label>
+<input id="title" value="АЙДАНА">
 <input id="u1" value="Күніне 3 сағат уақытыңды үнемдейді">
 
 <label><span class="u" style="background:#0984e3">U2 - НАҚТЫ САН</span> Нақты дәлел:</label>
@@ -72,8 +70,8 @@ button{width:100%;padding:16px;border:none;border-radius:50px;font-size:17px;fon
 </div>
 
 <canvas id="c" width="420" height="740"></canvas>
-<button class="b1" onclick="startRecord()">🎬 4U ВИДЕО ЖАСАУ - ЖҮКТЕУ</button>
-<button class="b2" onclick="fillExample()">✨ Айданаға дайын 4U мысалын салу</button>
+<button class="b1" onclick="startRecord()">🎬 ВИДЕО ЖАСАУ - ЖҮКТЕУ</button>
+<button class="b2" onclick="fillExample()">✨ Дайын мысалды салу</button>
 
 <script>
 let template=1, duration=15, startTime=Date.now(), isRecording=false, previewMode=true;
@@ -87,8 +85,6 @@ function fillExample(){
   document.getElementById('u2').value='30 секундта жауап береді • 500+ адам қолданады';
   document.getElementById('u3').value='Тек бүгін ТЕГІН! Ертең 5000₸ болады!';
   document.getElementById('u4').value='Қазақстанда мұндай қазақша бот жоқ!';
-  document.getElementById('phone').value='+7 705 662 3133';
-  document.getElementById('btnText').value='ҚАЗІР ЖАЗ →';
 }
 function wrapText(text,x,y,maxW,lineH){
   let words=text.split(' '); let line=''; let yy=y;
@@ -103,20 +99,15 @@ function drawScene(){
   let u4=document.getElementById('u4').value||'';
   let phone=document.getElementById('phone').value||'';
   let btn=document.getElementById('btnText').value||'';
-
   let elapsed=(Date.now()-startTime)/1000;
   if(!isRecording && previewMode) elapsed=(Date.now()/1000)%duration;
   if(elapsed>duration) elapsed=duration;
   let progress=elapsed/duration;
   document.getElementById('bar').style.width=(progress*100)+'%';
-
-  // 4 бөлім = 4U
   let scene = progress<0.25?1:progress<0.5?2:progress<0.75?3:4;
   let anim=(elapsed%(duration/4))/(duration/4);
   let yOff=(1-Math.min(1,anim*2))*60;
   let alpha=Math.min(1,anim*2.5);
-
-  // U3 кезінде фон сары болады - назар аудару үшін
   let c=colors[template];
   let g=ctx.createLinearGradient(0,0,0,740);
   if(scene==3){ g.addColorStop(0,'#FFD700'); g.addColorStop(1,'#FF9A00'); }
@@ -125,33 +116,27 @@ function drawScene(){
   ctx.fillStyle='rgba(255,255,255,.15)';
   ctx.beginPath(); ctx.arc(360,60,110,0,7); ctx.fill();
   ctx.beginPath(); ctx.arc(-20,700,120,0,7); ctx.fill();
-
   ctx.textAlign='center'; ctx.globalAlpha=alpha;
 
+  // ✅ ТҮЗЕТІЛДІ: Мұнда енді U1, U2, U3, U4 деген жазу ЖОҚ. Тек таза жарнама тексті шығады
   if(scene==1){
-    ctx.fillStyle='#FFD700'; ctx.font='bold 18px sans-serif';
-    ctx.fillText('U1 • ПАЙДАЛЫ',210,170+yOff);
     ctx.fillStyle='white'; ctx.font='bold 52px sans-serif';
-    ctx.fillText(title,210,250+yOff);
+    ctx.fillText(title,210,260+yOff);
     ctx.font='24px sans-serif';
-    wrapText(u1,210,310+yOff,360,32);
+    wrapText(u1,210,330+yOff,360,32);
+    ctx.font='bold 20px sans-serif'; ctx.fillStyle='#FFD700';
+    ctx.fillText('★ ★ ★',210,440+yOff);
   } else if(scene==2){
-    ctx.fillStyle='#FFD700'; ctx.font='bold 18px sans-serif';
-    ctx.fillText('U2 • НАҚТЫ САН',210,170+yOff);
-    ctx.fillStyle='white'; ctx.font='bold 30px sans-serif';
-    wrapText(u2,210,270+yOff,360,38);
-    ctx.font='20px sans-serif'; ctx.fillText('📊 Бұл жай сөз емес, факт!',210,470+yOff);
+    ctx.fillStyle='white'; ctx.font='bold 32px sans-serif';
+    wrapText(u2,210,300+yOff,360,40);
+    ctx.font='20px sans-serif'; ctx.fillText('📊 Бұл жай сөз емес, факт!',210,480+yOff);
   } else if(scene==3){
-    ctx.fillStyle='#111'; ctx.font='bold 20px sans-serif';
-    ctx.fillText('U3 • АСЫҒЫС!',210,170+yOff);
-    ctx.font='bold 34px sans-serif';
-    wrapText(u3,210,270+yOff,360,42);
+    ctx.fillStyle='#111'; ctx.font='bold 34px sans-serif';
+    wrapText(u3,210,300+yOff,360,42);
     ctx.font='bold 55px sans-serif'; ctx.fillText('⏰',210,500+yOff);
   } else {
-    ctx.fillStyle='#FFD700'; ctx.font='bold 18px sans-serif';
-    ctx.fillText('U4 • ЕРЕКШЕЛІК',210,150+yOff);
     ctx.fillStyle='white'; ctx.font='bold 28px sans-serif';
-    wrapText(u4,210,220+yOff,360,34);
+    wrapText(u4,210,240+yOff,360,34);
     ctx.fillStyle='white'; ctx.fillRect(50,400,320,80);
     ctx.fillStyle='#111'; ctx.font='bold 24px sans-serif';
     ctx.fillText(btn,210,450+yOff);
@@ -175,12 +160,12 @@ function startRecord(){
   rec.onstop=()=>{
     let blob=new Blob(chunks,{type:'video/webm'});
     let a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-    a.download='4U-reklama-'+duration+'sec.webm'; a.click();
+    a.download='reklama-'+duration+'sec.webm'; a.click();
     isRecording=false; previewMode=true; startTime=Date.now();
-    alert('Дайын! '+duration+' секундтық 4U видео жүктелді ✅');
+    alert('Дайын! '+duration+' секундтық видео жүктелді ✅');
   };
   rec.start(); setTimeout(()=>rec.stop(),duration*1000);
-  alert(duration+' секунд жазылып жатыр... 4U жұмыс істеп жатыр ⏳');
+  alert(duration+' секунд жазылып жатыр... ⏳');
 }
 </script>
 </body>
