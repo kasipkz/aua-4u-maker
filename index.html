@@ -3,40 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kasip.kz</title>
+<title>Reklama Maker - Видео жасау</title>
 <style>
-  body{font-family:sans-serif;text-align:center;background:#111;color:white}
-  canvas{border-radius:20px;margin-top:20px;max-width:90%}
-  button{padding:15px 30px;font-size:18px;background:#00c853;color:white;border:none;border-radius:50px;margin-top:15px}
+  *{box-sizing:border-box;font-family:sans-serif}
+  body{margin:0;background:#111;color:white;padding:15px}
+  h1{text-align:center;font-size:24px}
+  .box{background:#222;padding:15px;border-radius:15px;margin-bottom:15px}
+  input,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;font-size:16px}
+  label{font-size:14px;opacity:.8}
+  canvas{width:100%;max-width:360px;display:block;margin:15px auto;border-radius:20px;background:#000}
+  button{width:100%;padding:16px;border:none;border-radius:50px;font-size:18px;font-weight:bold;cursor:pointer}
+  .btn1{background:#FFD700}
+  .btn2{background:#00C853;color:white;margin-top:10px}
+  .templates{display:flex;gap:10px}
+  .templates div{flex:1;padding:12px;border-radius:12px;text-align:center;cursor:pointer;border:2px solid transparent}
+  .active{border-color:yellow !important}
 </style>
 </head>
 <body>
-<h2>KASIP.KZ - Жұмыс бар!</h2>
-<canvas id="c" width="420" height="740"></canvas><br>
-<button onclick="start()">🎬 Видео жасау және жүктеу</button>
+<h1>🎬 REKLAMA MAKER</h1>
+
+<div class="box">
+  <label>Шаблон таңда:</label>
+  <div class="templates">
+    <div id="t1" onclick="setT(1)" style="background:linear-gradient(180deg,#6a11cb,#2575fc)">Айдана<br>Күлгін</div>
+    <div id="t2" onclick="setT(2)" style="background:#FF6B00">Kasip<br>Қызғылт сары</div>
+    <div id="t3" onclick="setT(3)" style="background:#00b894">Сауда<br>Жасыл</div>
+  </div>
+
+  <label>Тақырып (Аты):</label>
+  <input id="title" value="АЙДАНА" oninput="draw()">
+  <label>Сипаттама:</label>
+  <input id="desc" value="Сенің жеке көмекшің 24/7" oninput="draw()">
+  <label>Телефон / Сілтеме:</label>
+  <input id="phone" value="+7 705 662 3133" oninput="draw()">
+  <label>Батырмадағы текст:</label>
+  <input id="btnText" value="WhatsApp-қа жаз →" oninput="draw()">
+</div>
+
+<canvas id="c" width="420" height="740"></canvas>
+
+<button class="btn1" onclick="startRecord()">🎬 ВИДЕО ЖАСАУ ЖӘНЕ ЖҮКТЕУ</button>
+<button class="btn2" onclick="draw()">🔄 Алдын ала қарауды жаңарту</button>
+<p style="text-align:center;opacity:.6;font-size:13px">Видео 5 секунд болады, webm форматта жүктеледі</p>
 
 <script>
+let template = 1;
 let ctx = document.getElementById('c').getContext('2d');
 let x = 0;
+
+function setT(n){
+  template = n;
+  document.getElementById('t1').classList.remove('active');
+  document.getElementById('t2').classList.remove('active');
+  document.getElementById('t3').classList.remove('active');
+  document.getElementById('t'+n).classList.add('active');
+}
+setT(1);
+
 function draw(){
-  ctx.fillStyle = '#FF6B00'; ctx.fillRect(0,0,420,740);
-  ctx.fillStyle = 'white'; ctx.font = 'bold 48px sans-serif'; ctx.textAlign='center';
-  ctx.fillText('KASIP.KZ',210,150);
-  ctx.font = '28px sans-serif';
-  ctx.fillText('Жұмыс іздеп жүрсің бе?',210,230);
-  ctx.fillStyle = '#FFD700'; ctx.fillRect(60,300,300,80);
-  ctx.fillStyle = 'black'; ctx.font = 'bold 26px sans-serif';
-  ctx.fillText('Бүгін тіркел!',210,350);
+  let title = document.getElementById('title').value || 'АЙДАНА';
+  let desc = document.getElementById('desc').value || '';
+  let phone = document.getElementById('phone').value || '';
+  let btn = document.getElementById('btnText').value || '';
+
+  // фон
+  if(template==1){ let g=ctx.createLinearGradient(0,0,0,740); g.addColorStop(0,'#6a11cb'); g.addColorStop(1,'#2575fc'); ctx.fillStyle=g; }
+  if(template==2){ ctx.fillStyle='#FF6B00'; }
+  if(template==3){ ctx.fillStyle='#00b894'; }
+  ctx.fillRect(0,0,420,740);
+
+  // шеңбер
+  ctx.fillStyle='rgba(255,255,255,0.2)';
+  ctx.beginPath(); ctx.arc(380,50,100,0,7); ctx.fill();
+
+  ctx.textAlign='center';
+  ctx.fillStyle='white';
+  ctx.font='bold 46px sans-serif';
+  ctx.fillText(title,210,180);
+  ctx.font='22px sans-serif';
+  ctx.fillText(desc,210,230);
+
+  ctx.fillStyle='white';
+  ctx.fillRect(40,300,340,150);
+  ctx.fillStyle='#111'; ctx.font='bold 24px sans-serif';
+  ctx.fillText(btn,210,375);
+
   ctx.fillStyle='white'; ctx.font='20px sans-serif';
-  ctx.fillText('kasipkz.github.io',210,450);
+  ctx.fillText(phone,210,520);
+
   // қозғалатын шар
-  ctx.beginPath(); ctx.arc(x,550,30,'#fff',0,7); ctx.fill();
-  x+=5; if(x>420) x=0;
+  ctx.fillStyle='#FFD700';
+  ctx.beginPath(); ctx.arc(x,620,25,0,7); ctx.fill();
+  x+=4; if(x>420) x=0;
   requestAnimationFrame(draw);
 }
 draw();
 
-function start(){
+function startRecord(){
   let canvas = document.getElementById('c');
   let stream = canvas.captureStream(30);
   let rec = new MediaRecorder(stream,{mimeType:'video/webm'});
@@ -46,10 +110,12 @@ function start(){
     let blob=new Blob(chunks,{type:'video/webm'});
     let a=document.createElement('a');
     a.href=URL.createObjectURL(blob);
-    a.download='kasip-reklama.webm'; a.click();
+    a.download='reklama-video.webm'; a.click();
+    alert('Дайын! Видео жүктелді ✅');
   };
-  rec.start(); alert('3 секунд жазылып жатыр...');
-  setTimeout(()=>rec.stop(),3000);
+  rec.start();
+  setTimeout(()=>rec.stop(),5000);
+  alert('5 секунд жазылып жатыр... Күте тұр ⏳');
 }
 </script>
 </body>
