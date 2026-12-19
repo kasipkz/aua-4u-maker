@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kasip.kz</title>
+<style>
+  body{font-family:sans-serif;text-align:center;background:#111;color:white}
+  canvas{border-radius:20px;margin-top:20px;max-width:90%}
+  button{padding:15px 30px;font-size:18px;background:#00c853;color:white;border:none;border-radius:50px;margin-top:15px}
+</style>
+</head>
+<body>
+<h2>KASIP.KZ - Жұмыс бар!</h2>
+<canvas id="c" width="420" height="740"></canvas><br>
+<button onclick="start()">🎬 Видео жасау және жүктеу</button>
+
+<script>
+let ctx = document.getElementById('c').getContext('2d');
+let x = 0;
+function draw(){
+  ctx.fillStyle = '#FF6B00'; ctx.fillRect(0,0,420,740);
+  ctx.fillStyle = 'white'; ctx.font = 'bold 48px sans-serif'; ctx.textAlign='center';
+  ctx.fillText('KASIP.KZ',210,150);
+  ctx.font = '28px sans-serif';
+  ctx.fillText('Жұмыс іздеп жүрсің бе?',210,230);
+  ctx.fillStyle = '#FFD700'; ctx.fillRect(60,300,300,80);
+  ctx.fillStyle = 'black'; ctx.font = 'bold 26px sans-serif';
+  ctx.fillText('Бүгін тіркел!',210,350);
+  ctx.fillStyle='white'; ctx.font='20px sans-serif';
+  ctx.fillText('kasipkz.github.io',210,450);
+  // қозғалатын шар
+  ctx.beginPath(); ctx.arc(x,550,30,'#fff',0,7); ctx.fill();
+  x+=5; if(x>420) x=0;
+  requestAnimationFrame(draw);
+}
+draw();
+
+function start(){
+  let canvas = document.getElementById('c');
+  let stream = canvas.captureStream(30);
+  let rec = new MediaRecorder(stream,{mimeType:'video/webm'});
+  let chunks=[];
+  rec.ondataavailable=e=>chunks.push(e.data);
+  rec.onstop=()=>{
+    let blob=new Blob(chunks,{type:'video/webm'});
+    let a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='kasip-reklama.webm'; a.click();
+  };
+  rec.start(); alert('3 секунд жазылып жатыр...');
+  setTimeout(()=>rec.stop(),3000);
+}
+</script>
+</body>
+</html>
