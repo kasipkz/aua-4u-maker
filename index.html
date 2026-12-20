@@ -1,27 +1,118 @@
-# Отображение состояний проверки для всех фиксаций
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЧАТ-БОТ ЖАСАУ</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a1a;color:#fff;font-family:Arial,sans-serif;overflow:hidden}
+#stage{width:100vw;height:100vh;position:relative;overflow:hidden;background:linear-gradient(180deg,#1a0033,#4b00a0,#ff8c00)}
+.confetti{position:absolute;width:8px;height:8px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#logoTop{text-align:center;padding-top:14px;animation:wave 1.5s infinite}
+@keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#logoTop img{width:170px;filter:drop-shadow(0 0 10px rgba(255,255,255,.6))}
+#textBox{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);width:85%;text-align:center;z-index:5}
+#title{font-size:36px;font-weight:900;line-height:1.1;margin-bottom:12px}
+#desc{font-size:21px;line-height:1.5}
+#btn{margin:20px auto 0;background:#fff;color:#000;padding:14px 28px;border-radius:10px;font-weight:900;font-size:20px;display:none;cursor:pointer;width:fit-content}
+#phone{margin-top:14px;font-size:19px;font-weight:700}
+#speedLabel{position:fixed;right:84px;top:50%;transform:translateY(-50%);background:#000;color:#fff;padding:8px 12px;border-radius:10px;font-weight:900;z-index:101;font-size:14px;white-space:nowrap}
 
-Вы можете включить строгий режим для проверки подписи фиксации, чтобы пометить все фиксации и теги состоянием проверки подписи.
+/* ОСЫНДАЙ БАСПАУ - ОҢ ЖАҚТАҒЫ АҚ ЖОЛАҚ */
+#sideControl{position:fixed;right:10px;top:50%;transform:translateY(-50%);width:58px;height:320px;background:#fff;border-radius:30px;display:flex;flex-direction:column;align-items:center;padding:12px 0;z-index:100;box-shadow:0 8px 25px rgba(0,0,0,.4)}
+.icon{font-size:22px}
+#trackWrap{flex:1;width:100%;display:flex;justify-content:center;align-items:center;position:relative;margin:10px 0}
+#track{width:12px;height:100%;background:#e8e8e8;border-radius:99px;position:relative;overflow:hidden}
+#fill{position:absolute;bottom:0;left:0;width:100%;background:#00c853;height:33%;border-radius:99px}
+#speedRange{position:absolute;width:200px;height:50px;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;z-index:2}
+#speedRange::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;background:#00c853;border-radius:12px;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+#speedRange::-moz-range-thumb{width:40px;height:40px;background:#00c853;border-radius:12px;border:3px solid #fff}
+#panel{position:fixed;right:80px;top:50%;transform:translateY(-50%);background:#fff;color:#000;width:230px;padding:14px;border-radius:16px;display:none;z-index:101;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#panel button{width:100%;padding:10px;margin-top:8px;border:none;border-radius:10px;font-weight:800;cursor:pointer}
+#progress{position:fixed;bottom:18px;left:5%;width:90%;height:6px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+#progressBar{height:100%;background:#ffea00;width:0%}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="logoTop"><img src="logo.svg"></div>
+<div id="textBox">
+<div id="title">ЧАТ-БОТ ЖАСАУ</div>
+<div id="desc">Интернеттен клиент тауып,<br>сатылымыңызды арттырғыңыз келе ме?</div>
+<div id="btn">ХАБАРЛАСУ →</div>
+<div id="phone">+7 705 662 3133<br><span style="font-size:15px">Қазір жаз!</span></div>
+</div>
 
-## Сведения о строгом режиме
+<div id="speedLabel">1.0x</div>
 
-При работе на локальном компьютере GIT позволяет указывать автора изменений и удостоверение автора фиксаций. Из-за этого другие пользователи могут сомневаться в том, что фиксации и метки были на самом деле созданы вами. Чтобы решить эту проблему, можно подписывать фиксации и метки. Дополнительные сведения см. в разделе \[AUTOTITLE и [Подписание фиксаций](/ru/authentication/managing-commit-signature-verification/signing-commits)]\(/authentication/managing-commit-signature-verification/signing-tags). GitHub помечает подписанные фиксации и метки определенным состоянием проверки.
+<!-- ОҢ ЖАҚТАҒЫ БАСПАУ -->
+<div id="sideControl">
+<div class="icon">🔊</div>
+<div id="trackWrap">
+<div id="track"><div id="fill"></div></div>
+<input type="range" id="speedRange" min="0.5" max="2" step="0.1" value="1">
+</div>
+<div class="icon">🎵</div>
+<div class="icon" style="margin-top:8px;cursor:pointer" onclick="togglePanel()">⚙️</div>
+</div>
 
-По умолчанию фиксации и теги помечены как проверенные, если они подписаны с помощью ключа GPG, SSH или S/MIME, успешно проверенного. Если фиксация или метка имеют подпись, которую нельзя проверить, GitHub оставляет их в состоянии "Не проверено". Во всех остальных случаях состояние проверки не отображается.
+<div id="panel">
+<b>⚙️ Видео баптауы</b>
+<p style="font-size:13px;color:#666;margin:6px 0">Дауыс өзгермейді. Тек видео жылдамдығы өзгереді.</p>
+<button style="background:#e8f5e9" onclick="setSpeed(0.5)">🐢 Баяу - 0.5x</button>
+<button style="background:#e3f2fd" onclick="setSpeed(1)">▶️ Орташа - 1.0x</button>
+<button style="background:#fff3e0" onclick="setSpeed(1.5)">🐇 Тез - 1.5x</button>
+<button style="background:#f3e5f5" onclick="setSpeed(2)">⚡ Өте тез - 2x</button>
+<label style="display:flex;gap:8px;margin-top:10px;font-size:13px;font-weight:700"><input type="checkbox" id="autoSync" checked> ✅ Дауысқа қарай автоматты</label>
+</div>
 
-Однако вы можете повысить уверенность других пользователей в принадлежности ваших фиксаций и меток именно вам, включив строгий режим в параметрах GitHub. С включенным режимом бдения все фиксации и теги помечаются одним из трех состояний проверки:
+<div id="progress"><div id="progressBar"></div></div>
 
-| Состояние              | Description                                                                                                                                                                                                                                                        |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Проверено**          | Фиксация подписана, подпись успешно проверена, а пользователь, выполнивший фиксацию — единственный автор, который включил строгий режим.                                                                                                                           |
-| **Частично проверено** | Фиксация подписана, и подпись успешно проверена, но у фиксации есть автор, который: a) не является автором фиксации, и б) включил строгий режим. В этом случае подписывание фиксации не гарантирует согласие автора, поэтому фиксация проверяется только частично. |
-| **Непроверенные**      | Любое из следующих утверждений верно:<br>— фиксация подписана, но подпись невозможно проверить;<br>— фиксация не подписана, и автор фиксации включил строгий режим;<br>— фиксация не подписана, и автор включил строгий режим.<br>                                 |
-
-Вы должны включить только режим бдительности, если вы подписываете все фиксации и теги и используете адрес электронной почты, проверенный для вашей учетной записи GitHub в качестве адреса электронной почты фиксации. После включения этого режима все неподписанные фиксации или теги, создаваемые локально, и отправка на GitHub будет помечена как "Unverified".
-
-Вы можете проверить состояние проверки подписанных фиксаций или тегов на GitHub и просмотреть, почему подписи фиксации могут быть непроверены. Дополнительные сведения см. в разделе [Проверка состояния проверки сигнатуры фиксации и тега](/ru/authentication/troubleshooting-commit-signature-verification/checking-your-commit-and-tag-signature-verification-status).
-
-## Включение строгого режима
-
-1. В правом верхнем углу любой страницы на GitHubщелкните рисунок профиля, а затем выберите **<svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-gear" aria-label="gear" role="img"><path d="M8 0a8.2 8.2 0 0 1 .701.031C9.444.095 9.99.645 10.16 1.29l.288 1.107c.018.066.079.158.212.224.231.114.454.243.668.386.123.082.233.09.299.071l1.103-.303c.644-.176 1.392.021 1.82.63.27.385.506.792.704 1.218.315.675.111 1.422-.364 1.891l-.814.806c-.049.048-.098.147-.088.294.016.257.016.515 0 .772-.01.147.038.246.088.294l.814.806c.475.469.679 1.216.364 1.891a7.977 7.977 0 0 1-.704 1.217c-.428.61-1.176.807-1.82.63l-1.102-.302c-.067-.019-.177-.011-.3.071a5.909 5.909 0 0 1-.668.386c-.133.066-.194.158-.211.224l-.29 1.106c-.168.646-.715 1.196-1.458 1.26a8.006 8.006 0 0 1-1.402 0c-.743-.064-1.289-.614-1.458-1.26l-.289-1.106c-.018-.066-.079-.158-.212-.224a5.738 5.738 0 0 1-.668-.386c-.123-.082-.233-.09-.299-.071l-1.103.303c-.644.176-1.392-.021-1.82-.63a8.12 8.12 0 0 1-.704-1.218c-.315-.675-.111-1.422.363-1.891l.815-.806c.05-.048.098-.147.088-.294a6.214 6.214 0 0 1 0-.772c.01-.147-.038-.246-.088-.294l-.815-.806C.635 6.045.431 5.298.746 4.623a7.92 7.92 0 0 1 .704-1.217c.428-.61 1.176-.807 1.82-.63l1.102.302c.067.019.177.011.3-.071.214-.143.437-.272.668-.386.133-.066.194-.158.211-.224l.29-1.106C6.009.645 6.556.095 7.299.03 7.53.01 7.764 0 8 0Zm-.571 1.525c-.036.003-.108.036-.137.146l-.289 1.105c-.147.561-.549.967-.998 1.189-.173.086-.34.183-.5.29-.417.278-.97.423-1.529.27l-1.103-.303c-.109-.03-.175.016-.195.045-.22.312-.412.644-.573.99-.014.031-.021.11.059.19l.815.806c.411.406.562.957.53 1.456a4.709 4.709 0 0 0 0 .582c.032.499-.119 1.05-.53 1.456l-.815.806c-.081.08-.073.159-.059.19.162.346.353.677.573.989.02.03.085.076.195.046l1.102-.303c.56-.153 1.113-.008 1.53.27.161.107.328.204.501.29.447.222.85.629.997 1.189l.289 1.105c.029.109.101.143.137.146a6.6 6.6 0 0 0 1.142 0c.036-.003.108-.036.137-.146l.289-1.105c.147-.561.549-.967.998-1.189.173-.086.34-.183.5-.29.417-.278.97-.423 1.529-.27l1.103.303c.109.029.175-.016.195-.045.22-.313.411-.644.573-.99.014-.031.021-.11-.059-.19l-.815-.806c-.411-.406-.562-.957-.53-1.456a4.709 4.709 0 0 0 0-.582c-.032-.499.119-1.05.53-1.456l.815-.806c.081-.08.073-.159.059-.19a6.464 6.464 0 0 0-.573-.989c-.02-.03-.085-.076-.195-.046l-1.102.303c-.56.153-1.113.008-1.53-.27a4.44 4.44 0 0 0-.501-.29c-.447-.222-.85-.629-.997-1.189l-.289-1.105c-.029-.11-.101-.143-.137-.146a6.6 6.6 0 0 0-1.142 0ZM11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM9.5 8a1.5 1.5 0 1 0-3.001.001A1.5 1.5 0 0 0 9.5 8Z"></path></svg> Settings**.
-2. В разделе "Access" боковой панели щелкните **<svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-key" aria-label="key" role="img"><path d="M10.5 0a5.499 5.499 0 1 1-1.288 10.848l-.932.932a.749.749 0 0 1-.53.22H7v.75a.749.749 0 0 1-.22.53l-.5.5a.749.749 0 0 1-.53.22H5v.75a.749.749 0 0 1-.22.53l-.5.5a.749.749 0 0 1-.53.22h-2A1.75 1.75 0 0 1 0 14.25v-2c0-.199.079-.389.22-.53l4.932-4.932A5.5 5.5 0 0 1 10.5 0Zm-4 5.5c-.001.431.069.86.205 1.269a.75.75 0 0 1-.181.768L1.5 12.56v1.69c0 .138.112.25.25.25h1.69l.06-.06v-1.19a.75.75 0 0 1 .75-.75h1.19l.06-.06v-1.19a.75.75 0 0 1 .75-.75h1.19l1.023-1.025a.75.75 0 0 1 .768-.18A4 4 0 1 0 6.5 5.5ZM11 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg> SSH и ключи GPG**.
-3. В разделе "Режим vigilant" выберите **флаг без знака фиксаций в качестве непроверенных**.
+<script>
+const stage=document.getElementById('stage');
+const colors=['#ff0','#f0f','#0ff','#0f0','#f60','#fff'];
+for(let i=0;i<60;i++){let c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.top='-'+Math.random()*100+'px';c.style.background=colors[i%colors.length];c.style.animationDuration=(3+Math.random()*4)+'s';stage.appendChild(c);}
+const scenes=[
+{title:"ЧАТ-БОТ ЖАСАУ",desc:"Интернеттен клиент тауып,<br>сатылымыңызды арттырғыңыз келе ме?<br>Сайт, жарнама және дизайн — бәрін<br>біз сіз үшін жасаймыз",voice:"Интернеттен клиент тауып, сатылымыңызды арттырғыңыз келе ме? Сайт, жарнама және дизайн. Бәрін біз сіз үшін жасаймыз.",base:12000},
+{title:"",desc:"Жоба жеті күнде дайын болады.<br>Елуден астам жобаны сәтті тапсырдық,<br>клиенттеріміз қайта оралады",voice:"Жоба жеті күнде дайын болады. Елуден астам жобаны сәтті тапсырдық, клиенттеріміз қайта оралады.",base:9000},
+{title:"",desc:"Осы айда тапсырыс берсеңіз,<br>бағасы жиырма пайыз арзан!<br>Ұсыныс шектеулі, кейінге қалдырмаңыз",voice:"Осы айда тапсырыс берсеңіз, бағасы жиырма пайыз арзан! Ұсыныс шектеулі, кейінге қалдырмаңыз.",base:9000},
+{title:"",desc:"Тек бізде қазақша қолдау мен<br>тұрақты көмек бар. Бүгін хабарласыңыз,<br>бірге бастайық!",voice:"Тек бізде қазақша қолдау мен тұрақты көмек бар. Бүгін хабарласыңыз, бірге бастайық!",base:9000,showBtn:true}
+];
+let current=0,videoSpeed=1,autoSync=true,timer=null;
+function togglePanel(){let p=document.getElementById('panel');p.style.display=p.style.display==='block'?'none':'block';}
+document.getElementById('autoSync').onchange=function(){autoSync=this.checked;}
+function setSpeed(v){
+videoSpeed=v;
+document.getElementById('speedRange').value=v;
+document.getElementById('speedLabel').innerText=v.toFixed(1)+'x';
+document.getElementById('fill').style.height=((v-0.5)/1.5*100)+'%';
+playScene(current);
+}
+document.getElementById('speedRange').oninput=function(){setSpeed(parseFloat(this.value));}
+function speak(text,onEnd){
+speechSynthesis.cancel();
+let u=new SpeechSynthesisUtterance(text);u.lang='kk-KZ';u.rate=1;u.pitch=1;
+u.onend=()=>{if(autoSync) onEnd();};u.onerror=()=>{onEnd();};
+speechSynthesis.speak(u);
+if(!autoSync){setTimeout(onEnd,scenes[current].base/videoSpeed);}
+}
+function playScene(i){
+current=i;clearTimeout(timer);
+let s=scenes[i];
+document.getElementById('title').innerHTML=s.title;
+document.getElementById('desc').innerHTML=s.desc;
+document.getElementById('btn').style.display=s.showBtn?'block':'none';
+document.getElementById('progressBar').style.width=((i+1)/scenes.length*100)+'%';
+speak(s.voice,()=>{
+let next=(i+1)%scenes.length;
+if(autoSync) timer=setTimeout(()=>playScene(next),800);
+else playScene(next);
+});
+}
+document.getElementById('btn').onclick=()=>{window.location.href='https://wa.me/77056623133';};
+playScene(0);
+</script>
+</body>
+</html>
