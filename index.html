@@ -66,7 +66,6 @@ details.subacc>.grid{padding-bottom:10px}
 <details class="acc" open><summary><span>🎨 Дизайн (5, анимациясымен)</span></summary><div class="in"><div class="grid" id="designGrid"></div></div></details>
 <details class="acc"><summary><span>✨ Анимация</span></summary><div class="in"><div class="grid"><div class="t active" id="a1" onclick="setAnim(1)" style="background:#6a11cb"><span class="ai fall">🎉</span><br>Мереке</div><div class="t" id="a2" onclick="setAnim(2)" style="background:#FF6B00"><span class="ai hop">🏀</span><br>Секіріс</div><div class="t" id="a3" onclick="setAnim(3)" style="background:#00b894"><span class="ai pop">🎆</span><br>Салют</div><div class="t" id="a4" onclick="setAnim(4)" style="background:#e84393"><span class="ai beat">💖</span><br>Махаббат</div><div class="t" id="a5" onclick="setAnim(5)" style="background:#0984e3"><span class="ai twk">⭐</span><br>Жұлдыздар</div><div class="t" id="a6" onclick="setAnim(6)" style="background:#111"><span class="ai wav">🌊</span><br>Толқын</div></div></div></details>
 <details class="acc" open><summary><span>✍️ Жарнама мәтіні (4U әдісі)</span></summary><div class="in"><div class="msg" style="margin-top:0">Мәтін кәсіп пен ұзақтыққа қарай өзі жазылады.</div><label>Атауы (бизнес аты):</label><input id="title" value=""><label><span class="u" style="background:#00b894">U1 - ПАЙДАЛЫ</span></label><input id="u1" value=""><label><span class="u" style="background:#0984e3">U2 - НАҚТЫ САН</span></label><input id="u2" value=""><label><span class="u" style="background:#e17055">U3 - АСЫҒЫСТЫҚ</span></label><input id="u3" value=""><label><span class="u" style="background:#e84393">U4 - ЕРЕКШЕЛІК</span></label><input id="u4" value=""><label>Телефон:</label><input id="phone" value="+7 705 662 3133"><label>Кнопка:</label><input id="btnText" value=""></div></details>
-<details class="acc" open><summary><span>🎙️ Дауыс - видеоның ішіне жазылады</span></summary><div class="in"><div class="audio-box"><b>🤖 Ортақ робот дауыс - Айгүл:</b><br><label>Робот U1-U4 және кнопка мәтінін өзі оқиды. Тек премиум код барларға.</label><button class="b3" onclick="previewVoice()">🤖 Ортақ дауысты тыңдау</button><div id="voiceStatus" class="msg"></div></div><div class="audio-box"><b>1. Диктофон:</b><br><button class="b4" id="recBtn" onclick="toggleRec()">🎙️ Жазуды бастау</button><div id="recStatus" style="font-size:13px;margin-top:6px"></div><audio id="recAudio" controls></audio></div><div class="audio-box"><b>2. Дайын аудио жүктеу:</b><br><input type="file" id="voiceFile" accept="audio/*" onchange="loadVoiceFile(event)"><audio id="voiceAudio" controls></audio></div><label>Қай дауыс видеоға жазылсын?</label><select id="voiceMode"><option value="tts">🤖 Ортақ робот дауыс (Айгүл)</option><option value="rec">Диктофон дауысым</option><option value="file">Жүктелген дайын аудио</option><option value="none">Дауыссыз</option></select></div></details>
 <div class="box" style="border:2px solid #FFD700"><h3 style="text-align:center;margin:0">🎙️ Айгүлдің Дауысы - 500₸</h3><p style="font-size:13px;text-align:center;line-height:1.6">Өзің дауысыңды жазбайсың, ұялмайсың.<br><b>Теледидардағыдай әдемі қазақша дауыс</b> мәтініңді өзі оқып береді.<br>1 код = 3 видео</p><div style="background:rgba(255,215,0,.15);padding:12px;border-radius:12px;font-size:14px;line-height:1.6"><b>1.</b> Kaspi-ге 500₸ жібер: <b style="color:#FFD700;font-size:18px">+7 708 241 88 36</b><br><b>2.</b> Чекті WhatsApp-қа жібер:<br><a href="https://wa.me/77082418836?text=Сәлем! AUA 4U үшін 500₸ төледім" style="display:block;background:#25D366;color:white;text-align:center;padding:12px;border-radius:50px;text-decoration:none;font-weight:bold;margin-top:8px">📲 WhatsApp-қа чек жіберу</a><b>3.</b> Мен берген жеке кодты енгіз</div><label style="margin-top:12px;display:block">🔑 Жеке кодың:</label><input id="premiumInput" placeholder="Код: AUA-..."><button class="b1" onclick="checkPremium()">✅ Кодты тексеру</button><div id="premiumMsg" class="msg"></div><div id="premiumLeft" class="msg"></div></div>
 <details class="acc"><summary><span>🎵 Музыка</span></summary><div class="in"><label>Өз музыкаңды жүкте:</label><input type="file" id="musicFile" accept="audio/*" onchange="loadMusicFile(event)"><audio id="musicAudio" controls loop></audio><label>Музыка дауысы:</label><input type="range" id="musicVol" min="0" max="100" value="25" oninput="updateMusicVol()"></div></details>
 <details class="acc" open><summary><span>⏱ Ұзақтығы - 1 минут</span></summary><div class="in"><div style="text-align:center;font-weight:bold;padding:12px;background:#FFD700;color:#111;border-radius:12px">⏱ 60 сек - 1 минуттық жарнама</div><div class="progress"><div id="bar"></div></div></div></details>
@@ -74,12 +73,15 @@ details.subacc>.grid{padding-bottom:10px}
 <div id="karaokeBox" style="background:#000;padding:14px;border-radius:16px;margin:10px 0;text-align:center;min-height:60px"><div id="karaokeText" style="font-size:20px;font-weight:900;line-height:1.4;color:#FFD700">▶️ Бастау үшін төмендегі Play бас</div><div id="karaokeProgress" style="height:6px;background:#333;border-radius:99px;margin-top:10px;overflow:hidden"><div id="karaokeBar" style="height:100%;background:#FFD700;width:0%"></div></div></div>
 <div style="display:flex;gap:8px;align-items:center;background:#1e1e2e;padding:12px;border-radius:16px"><button onclick="seekVideo(-10)" style="flex:1;background:#333;color:#fff;padding:12px;border:none;border-radius:50px;font-weight:bold">⏪ -10 сек</button><button id="playBtn" onclick="togglePlay()" style="flex:1.5;background:#FFD700;color:#000;padding:14px;border:none;border-radius:50px;font-weight:900;font-size:18px">▶️ БАСТАУ</button><button onclick="seekVideo(10)" style="flex:1;background:#333;color:#fff;padding:12px;border:none;border-radius:50px;font-weight:bold">+10 сек ⏩</button></div>
 <input type="range" id="videoScrub" min="0" max="60" value="0" step="0.5" oninput="scrubVideo(this.value)" style="width:100%;margin:8px 0"><div style="text-align:center;font-size:12px;color:#aaa">👆 Осы жолақты қолмен жылжытып, видеоны өзің баста</div>
-<div style="background:#1e1e2e;padding:12px;border-radius:16px;margin:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button id="micBtn2" onclick="toggleRec()" style="flex:1;background:#e84393;color:white;padding:12px;border:none;border-radius:50px;font-weight:bold">🎙️ ДИКТАФОН</button><div id="recStatus2" style="flex:1;font-size:13px">Диктофон дайын</div><audio id="recAudio2" controls style="flex:1;min-width:140px"></audio></div>
-<button class="b1" style="background:#00b894;color:#fff" onclick="startAutoMontage()">✂️ АВТО МОНТАЖ - Дайын дауысымды видеоға салу</button>
+<div style="background:#1e1e2e;padding:14px;border-radius:16px;margin:10px 0"><b style="font-size:16px">🎙️ Дауысты таңда - Авто монтаж жасайды</b>
+<div style="background:rgba(255,215,0,.12);padding:12px;border-radius:12px;margin-top:10px;border:1px solid #FFD700"><b>🤖 1. Айгүлдің дауысы</b><br><span style="font-size:12px;opacity:.8">Мәтініңді өзі оқиды. Код керек.</span><br><button class="b3" onclick="previewVoice()" style="margin-top:8px">🤖 Айгүлді тыңдау</button><div id="voiceStatus" class="msg"></div><button onclick="setVoiceMode('tts')" id="btnTts" style="background:#FFD700;color:#000;padding:10px">✅ Айгүлді таңдау</button></div>
+<div style="background:rgba(232,67,147,.12);padding:12px;border-radius:12px;margin-top:10px;border:1px solid #e84393"><b>🎙️ 2. Өз дауысым - Диктофон</b><br><span style="font-size:12px;opacity:.8">Караокемен бірге оқып шық.</span><br><button class="b4" id="recBtn" onclick="toggleRec()" style="margin-top:8px">🎙️ Жазуды бастау</button><div id="recStatus" style="font-size:13px;margin-top:6px"></div><audio id="recAudio" controls></audio><button onclick="setVoiceMode('rec')" id="btnRec" style="background:#333;color:#fff;padding:10px">✅ Өз дауысымды таңдау</button></div>
+<div style="background:rgba(0,184,148,.12);padding:12px;border-radius:12px;margin-top:10px;border:1px solid #00b894"><b>📁 3. Сырттан дайын аудио</b><br><span style="font-size:12px;opacity:.8">WhatsApp / басқа жерден жазып алған дауысың.</span><br><input type="file" id="voiceFile" accept="audio/*" onchange="loadVoiceFile(event)" style="margin-top:8px"><audio id="voiceAudio" controls></audio><button onclick="setVoiceMode('file')" id="btnFile" style="background:#333;color:#fff;padding:10px">✅ Осы аудионы таңдау</button></div>
+<select id="voiceMode" style="display:none"><option value="tts">tts</option><option value="rec">rec</option><option value="file">file</option></select>
+<button style="background:#00b894;color:#fff;font-size:18px;padding:16px" onclick="startAutoMontage()">✂️ АВТО МОНТАЖ - Видео жасау</button>
 <div id="montageMsg" style="font-size:13px;text-align:center;color:#00ff88;margin-top:6px"></div>
-<button class="b1" onclick="startVideoWithMic()">🎬🎙️ ВИДЕО + ДИКТАФОН БІРГЕ</button>
-<button class="b1" onclick="startRecord()">🎬 ВИДЕО ЖАСАУ - ДАУЫСЫМЕН БІРГЕ</button>
 <div id="recMsg" class="msg"></div>
+</div>
 <script>
 const TTS_URL='https://giggykey.fokuskadam.workers.dev';
 const VOICE_LANG='kk-KZ', VOICE_RATE=1.0, VOICE_PITCH=1.1;
@@ -133,9 +135,9 @@ function initAudio(){if(!AC){AC=new (window.AudioContext||window.webkitAudioCont
 const elNodes={};
 function hookEl(id,gainVal){initAudio();let el=$(id);if(!elNodes[id]){let s=AC.createMediaElementSource(el);let g=AC.createGain();s.connect(g);g.connect(masterMix);elNodes[id]={s:s,g:g};}elNodes[id].g.gain.value=gainVal;return el;}
 function updateMusicVol(){if(elNodes.musicAudio) elNodes.musicAudio.g.gain.value=$('musicVol').value/100;}
-let mediaRec=null, recChunks=[], isRec=false, recBlob=null;
-async function toggleRec(){let btn=$('recBtn');if(!isRec){let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){$('recStatus').innerHTML='❌ Микрофонға рұқсат берілмеді.';return;}mediaRec=new MediaRecorder(stream);recChunks=[];mediaRec.ondataavailable=e=>recChunks.push(e.data);mediaRec.onstop=()=>{recBlob=new Blob(recChunks,{type:mediaRec.mimeType||'audio/webm'});let url=URL.createObjectURL(recBlob);$('recAudio').src=url;let r2=document.getElementById('recAudio2');if(r2) r2.src=url;let s2=document.getElementById('recStatus2');if(s2) s2.innerHTML='✅ Жазылды!';$('recStatus').innerHTML='✅ Жазылды!';$('voiceMode').value='rec';stream.getTracks().forEach(t=>t.stop());};mediaRec.start();isRec=true;btn.innerHTML='⏹️ Тоқтату';$('recStatus').innerHTML='<span class="rec-dot"></span> Жазылып жатыр...';let s2=document.getElementById('recStatus2');if(s2) s2.innerHTML='<span class="rec-dot"></span> Жазылып жатыр...';}else{mediaRec.stop();isRec=false;btn.innerHTML='🎙️ Қайта жазу';}}
-function loadVoiceFile(e){let f=e.target.files[0];if(!f) return;$('voiceAudio').src=URL.createObjectURL(f);$('voiceMode').value='file';}
+let mediaRec=null, recChunks=[], isRec=false, recBlob=null, fileBlob=null;
+async function toggleRec(){let btn=$('recBtn');if(!isRec){let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){$('recStatus').innerHTML='❌ Микрофонға рұқсат берілмеді.';return;}mediaRec=new MediaRecorder(stream);recChunks=[];mediaRec.ondataavailable=e=>recChunks.push(e.data);mediaRec.onstop=()=>{recBlob=new Blob(recChunks,{type:mediaRec.mimeType||'audio/webm'});let url=URL.createObjectURL(recBlob);$('recAudio').src=url;$('recStatus').innerHTML='✅ Жазылды!';$('voiceMode').value='rec';setVoiceMode('rec');stream.getTracks().forEach(t=>t.stop());};mediaRec.start();isRec=true;btn.innerHTML='⏹️ Тоқтату';$('recStatus').innerHTML='<span class="rec-dot"></span> Жазылып жатыр...';}else{mediaRec.stop();isRec=false;btn.innerHTML='🎙️ Қайта жазу';}}
+function loadVoiceFile(e){let f=e.target.files[0];if(!f) return;fileBlob=f;$('voiceAudio').src=URL.createObjectURL(f);$('voiceMode').value='file';setVoiceMode('file');}
 function loadMusicFile(e){let f=e.target.files[0];if(!f) return;$('musicAudio').src=URL.createObjectURL(f);}
 function cleanText(t){return t.replace(/→/g,' ').replace(/•/g,', ').replace(/₸/g,' теңге').replace(/%/g,' пайыз').replace(/★/g,' ').replace(/\s+/g,' ').trim();}
 function sceneTexts(){return [cleanText(val('u1')),cleanText(val('u2')),cleanText(val('u3')),cleanText(val('u4')+' '+val('btnText'))];}
@@ -199,37 +201,6 @@ function drawScene(){
   requestAnimationFrame(drawScene);
 }
 setProf(0,false);startTime=Date.now();drawScene();
-async function startRecord(){
-  if(!useOneVideo()) return;
-  previewMode=false;isRecording=true;startTime=Date.now();
-  initAudio();stopAllVoice();
-  let mode=$('voiceMode').value;
-  if(mode=='tts'){
-    let code=localStorage.getItem('aua_premium');
-    if(code){
-      try{let clips=await Promise.all(sceneTexts().map(getClip));let t=AC.currentTime+0.3;clips.forEach(b=>{let s=AC.createBufferSource();s.buffer=b;s.connect(masterMix);s.start(t);activeSrc.push(s);t+=b.duration+0.4;});}
-      catch(e){$('recMsg').innerText='⚠️ Giggy қате: '+e.message+' | Браузер дауысымен жазылады.';sceneTexts().forEach(tx=>speechSynthesis.speak(mkUtter(tx)));}
-    }else{sceneTexts().forEach(tx=>speechSynthesis.speak(mkUtter(tx)));}
-  } else if(mode=='rec' && recBlob){let el=$('recAudio');hookEl('recAudio',1);el.currentTime=0;el.play();}
-  else if(mode=='file' && $('voiceAudio').src){let el=$('voiceAudio');hookEl('voiceAudio',1);el.currentTime=0;el.play();}
-  if($('musicAudio').src){let el=$('musicAudio');hookEl('musicAudio',$('musicVol').value/100);el.currentTime=0;el.play();}
-  let canvas=$('c');let cs=canvas.captureStream(30);
-  recDest=AC.createMediaStreamDestination();masterMix.connect(recDest);
-  let combined=new MediaStream([...cs.getVideoTracks(),...recDest.stream.getAudioTracks()]);
-  let rec=new MediaRecorder(combined,{mimeType:'video/webm'});
-  let chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
-  rec.onstop=()=>{
-    let blob=new Blob(chunks,{type:'video/webm'});
-    let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aua4u-reklama-60sec.webm';a.click();
-    ['recAudio','voiceAudio','musicAudio'].forEach(id=>{let el=$(id);if(el) el.pause();});
-    stopAllVoice();speechSynthesis.cancel();
-    try{masterMix.disconnect(recDest);}catch(e){}
-    isRecording=false;previewMode=true;startTime=Date.now();
-    $('recMsg').innerText='✅ Дайын! Видео жүктелді.';updateLeft();
-  };
-  rec.start();setTimeout(()=>rec.stop(),duration*1000);
-  $('recMsg').innerText=duration+' секунд жазылып жатыр...';updateLeft();
-}
 let videoSpeed=1;
 function toggleSide(){
   let s=document.getElementById('sideControl');
@@ -243,41 +214,19 @@ function setSpeed(v){
   document.getElementById('speedRange').value=v;
   document.getElementById('miniLabel').innerText=v.toFixed(1)+'x';
   document.getElementById('fill').style.height=((v-0.5)/1.5*100)+'%';
-  duration=Math.round(60/v);
+  duration=Math.max(60,Math.round(60/v));
 }
 document.getElementById('speedRange').oninput=function(){setSpeed(parseFloat(this.value));};
-function autoSpeedFromText(){
-  let txt=val('u1')+' '+val('u2')+' '+val('u3')+' '+val('u4');
-  let len=txt.length;
-  let voiceSec=len/12; if(voiceSec<10) voiceSec=10;
-  let v=60/voiceSec; if(v<0.5) v=0.5; if(v>2) v=2; v=Math.round(v*10)/10;
-  setSpeed(v);
-}
+function autoSpeedFromText(){ duration=60; videoSpeed=1; document.getElementById('speedRange').value=1; document.getElementById('miniLabel').innerText='1.0x'; document.getElementById('fill').style.height='33%'; }
 ['u1','u2','u3','u4'].forEach(id=>{document.getElementById(id).addEventListener('input',autoSpeedFromText);});
-setTimeout(autoSpeedFromText,500);
-let micRec=null, micChunks=[], micBlob=null;
-async function startVideoWithMic(){
-  try{
-    let stream=await navigator.mediaDevices.getUserMedia({audio:true});
-    micChunks=[];
-    micRec=new MediaRecorder(stream);
-    micRec.ondataavailable=e=>micChunks.push(e.data);
-    micRec.onstop=()=>{
-      micBlob=new Blob(micChunks,{type:micRec.mimeType||'audio/webm'});
-      let url=URL.createObjectURL(micBlob);
-      document.getElementById('recAudio2').src=url;
-      document.getElementById('recStatus2').innerHTML='✅ Дауыс жазылды!';
-      document.getElementById('micBtn2').innerHTML='🎙️ ДИКТАФОН';
-      $('recAudio').src=url; recBlob=micBlob; $('voiceMode').value='rec';
-      stream.getTracks().forEach(t=>t.stop());
-    };
-    micRec.start();
-    document.getElementById('recStatus2').innerHTML='<span class="rec-dot"></span> 🔴 Видео + Дауыс жазылып жатыр...';
-    document.getElementById('micBtn2').innerHTML='⏹️ Тоқтату';
-  }catch(e){document.getElementById('recStatus2').innerHTML='❌ Микрофонға рұқсат бер!';return;}
-  setTimeout(()=>{startRecord();},300);
-  setTimeout(()=>{if(micRec && micRec.state==='recording') micRec.stop();},duration*1000);
+function setVoiceMode(m){
+  $('voiceMode').value=m;
+  ['btnTts','btnRec','btnFile'].forEach(id=>{ let el=document.getElementById(id); if(el){el.style.background='#333'; el.style.color='#fff';} });
+  if(m=='tts'){ $('btnTts').style.background='#FFD700'; $('btnTts').style.color='#000'; }
+  if(m=='rec'){ $('btnRec').style.background='#FFD700'; $('btnRec').style.color='#000'; }
+  if(m=='file'){ $('btnFile').style.background='#FFD700'; $('btnFile').style.color='#000'; }
 }
+let micRec=null, micChunks=[], micBlob=null;
 let isPaused=true, karaokeTimer=null;
 let karaokeWords=[], karaokeIdx=0;
 function startKaraoke(){
@@ -338,12 +287,11 @@ async function startMicOnly(){
     micRec.onstop=()=>{
       micBlob=new Blob(micChunks,{type:micRec.mimeType||'audio/webm'});
       let url=URL.createObjectURL(micBlob);
-      document.getElementById('recAudio2').src=url;
-      $('recAudio').src=url; recBlob=micBlob; $('voiceMode').value='rec';
+      $('recAudio').src=url; recBlob=micBlob; $('voiceMode').value='rec'; setVoiceMode('rec');
       stream.getTracks().forEach(t=>t.stop());
     };
     micRec.start();
-    document.getElementById('recStatus2').innerHTML='<span class="rec-dot"></span> 🔴 Дауыс жазылып жатыр...';
+    $('recStatus').innerHTML='<span class="rec-dot"></span> 🔴 Дауыс жазылып жатыр...';
   }catch(e){}
 }
 function stopMicOnly(){ if(micRec && micRec.state==='recording') micRec.stop(); }
@@ -354,48 +302,72 @@ setInterval(()=>{
     document.getElementById('videoScrub').value=el;
   }
 },500);
-// === АВТО МОНТАЖ ===
 async function startAutoMontage(){
-  if(!recBlob){alert('Алдымен диктофонмен дауысыңды жаз! 🎙️');return;}
   let msg=document.getElementById('montageMsg');
+  let mode=$('voiceMode').value;
+  initAudio(); stopAllVoice();
+  if(mode=='tts'){
+    let code=localStorage.getItem('aua_premium');
+    if(!code){ alert('Алдымен 500₸ төлеп, Айгүл кодын енгіз!'); return; }
+    msg.innerText='⏳ Айгүл дауысы дайындалып жатыр...';
+    try{
+      let clips=await Promise.all(sceneTexts().map(getClip));
+      let totalDur=0; clips.forEach(b=>{ totalDur+=b.duration+0.4; });
+      duration=Math.max(60,Math.round(totalDur));
+      document.getElementById('videoScrub').max=duration;
+      msg.innerText='✅ Айгүл дауысы: '+Math.round(totalDur)+' сек. Монтаж жүріп жатыр...';
+      previewMode=false; isRecording=true; startTime=Date.now();
+      let t=AC.currentTime+0.3;
+      clips.forEach(b=>{ let s=AC.createBufferSource(); s.buffer=b; s.connect(masterMix); s.start(t); activeSrc.push(s); t+=b.duration+0.4; });
+      if($('musicAudio').src){ let m=$('musicAudio'); hookEl('musicAudio',$('musicVol').value/100); m.currentTime=0; m.play(); }
+      isPaused=false; startKaraoke();
+      let canvas=$('c'); let cs=canvas.captureStream(30);
+      recDest=AC.createMediaStreamDestination(); masterMix.connect(recDest);
+      let combined=new MediaStream([...cs.getVideoTracks(),...recDest.stream.getAudioTracks()]);
+      let rec=new MediaRecorder(combined,{mimeType:'video/webm'});
+      let chunks=[]; rec.ondataavailable=e=>chunks.push(e.data);
+      rec.onstop=()=>{
+        let blob=new Blob(chunks,{type:'video/webm'});
+        let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='aua4u-aigul-auto-montaj.webm'; a.click();
+        if($('musicAudio').src) $('musicAudio').pause();
+        try{masterMix.disconnect(recDest);}catch(e){}
+        isRecording=false; previewMode=true; startTime=Date.now();
+        msg.innerText='✅ Дайын! Айгүл дауысымен авто монтаж жасалды!';
+      };
+      rec.start(); setTimeout(()=>rec.stop(), duration*1000); return;
+    }catch(e){ msg.innerText='⚠️ Giggy қате: '+e.message; return; }
+  }
+  let useBlob=null, useElId=null;
+  if(mode=='rec' && recBlob){ useBlob=recBlob; useElId='recAudio'; }
+  else if(mode=='file' && fileBlob){ useBlob=fileBlob; useElId='voiceAudio'; }
+  else if(mode=='file' && $('voiceAudio').src){ useElId='voiceAudio'; useBlob=null; }
+  else if(mode=='rec' && !recBlob){ alert('Алдымен диктофонмен дауысыңды жаз! 🎙️'); return; }
+  else if(mode=='file' && !fileBlob){ alert('Алдымен сырттан аудио жүкте! 📁'); return; }
   msg.innerText='⏳ Дауысың өлшеніп жатыр...';
-  initAudio();
-  let url=URL.createObjectURL(recBlob);
-  let tmpAudio=new Audio(url);
-  await new Promise(res=>{ tmpAudio.onloadedmetadata=()=>res(); });
-  let audioDur=tmpAudio.duration;
-  msg.innerText='✅ Дауысың: '+Math.round(audioDur)+' сек. Видео сол ұзақтыққа келтіріліп жатыр...';
-  duration=Math.round(audioDur);
+  let audioDur=60;
+  if(useBlob){ let url=URL.createObjectURL(useBlob); let tmp=new Audio(url); await new Promise(res=>{ tmp.onloadedmetadata=()=>res(); }); audioDur=tmp.duration; }
+  else if(useElId){ let tmp=$(useElId); audioDur=tmp.duration||60; }
+  duration=Math.max(60,Math.round(audioDur));
   document.getElementById('videoScrub').max=duration;
-  let allText=val('u1')+' '+val('u2')+' '+val('u3')+' '+val('u4');
-  let wordCount=allText.split(' ').length;
   previewMode=false; isRecording=true; startTime=Date.now();
-  stopAllVoice();
-  let el=$('recAudio');
-  hookEl('recAudio',1); el.currentTime=0; el.play();
+  let el=$(useElId); hookEl(useElId,1); el.currentTime=0; el.play();
   if($('musicAudio').src){ let m=$('musicAudio'); hookEl('musicAudio',$('musicVol').value/100); m.currentTime=0; m.play(); }
-  isPaused=false;
-  startKaraoke();
-  let canvas=$('c');
-  let cs=canvas.captureStream(30);
-  recDest=AC.createMediaStreamDestination();
-  masterMix.connect(recDest);
+  isPaused=false; startKaraoke();
+  let canvas=$('c'); let cs=canvas.captureStream(30);
+  recDest=AC.createMediaStreamDestination(); masterMix.connect(recDest);
   let combined=new MediaStream([...cs.getVideoTracks(),...recDest.stream.getAudioTracks()]);
   let rec=new MediaRecorder(combined,{mimeType:'video/webm'});
   let chunks=[]; rec.ondataavailable=e=>chunks.push(e.data);
   rec.onstop=()=>{
     let blob=new Blob(chunks,{type:'video/webm'});
-    let a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);
-    a.download='aua4u-auto-montaj.webm'; a.click();
-    ['recAudio','musicAudio'].forEach(id=>{let e2=$(id); if(e2) e2.pause();});
+    let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='aua4u-auto-montaj.webm'; a.click();
+    ['recAudio','voiceAudio','musicAudio'].forEach(id=>{let e2=$(id); if(e2) e2.pause();});
     try{masterMix.disconnect(recDest);}catch(e){}
     isRecording=false; previewMode=true; startTime=Date.now();
-    msg.innerText='✅ Дайын! Авто монтаж жасалды! Видео жүктелді.';
+    msg.innerText='✅ Дайын! Авто монтаж жасалды!';
   };
-  rec.start();
-  setTimeout(()=>rec.stop(), audioDur*1000);
-  msg.innerText='🔴 Авто монтаж жүріп жатыр... '+Math.round(audioDur)+' сек күт';
+  rec.start(); setTimeout(()=>rec.stop(), duration*1000);
+  msg.innerText='🔴 Авто монтаж жүріп жатыр... '+Math.round(duration)+' сек күт';
 }
 </script>
 </body>
