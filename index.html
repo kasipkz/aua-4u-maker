@@ -120,7 +120,7 @@ audio{width:100%;margin-top:6px}
 <div class="row">
   <button id="d10" onclick="setD(10)">10 сек</button>
   <button id="d15" onclick="setD(15)" class="sel">15 сек</button>
-  <button id="d30" onclick="setD(30)">30 сек</button>
+  <button id="d60" onclick="setD(60)">60 сек</button>
 </div>
 <div class="progress"><div id="bar"></div></div>
 </div>
@@ -136,7 +136,7 @@ audio{width:100%;margin-top:6px}
    GitHub Pages-те тұрсаң, TTS_URL-ға өз Cloudflare Worker адресіңді жаз.
    Мысалы: 'https://aua4u-tts.СЕНІҢ-АТЫҢ.workers.dev/api/tts'
    ============================================================ */
-https://dash.cloudflare.com/25f1d96bc90b249fb23ec1f2078a3013/workers/services/view/aua4u-tts/production/domains
+const TTS_URL='https://aua4u-tts.СЕНІҢ-АТЫҢ.workers.dev';
 const VOICE_LANG='kk-KZ', VOICE_RATE=1.0, VOICE_PITCH=1.1;
 
 const $=id=>document.getElementById(id);
