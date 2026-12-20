@@ -1,65 +1,35 @@
-<!-- 🤖 ОРТАҚ РОБОТ ДАУЫС - БӘРІНЕ БІРДЕЙ -->
+<!-- 🤖 ОРТАҚ РОБОТ ДАУЫС - ОСЫ ЖЕРДЕ БОЛАДЫ -->
 <div class="box">
   <b>🤖 Ортақ робот дауыс</b>
-  <p style="font-size:13px;opacity:.7">Бұл дауыс бәріне ортақ. Кәсіпкер тек мәтін жазады, ID жазбайды.</p>
+  <p style="font-size:13px;opacity:.7">Бәріне бірдей дауыс. Key, ID керек емес.</p>
 
-  <label>Жарнама мәтіні:</label>
+  <label>Робот айтатын мәтін:</label>
   <input id="commonText" value="Сәлем! Мен Айданамын. Күніне үш сағат уақытыңды үнемдеймін. Тек бүгін тегін! Қазір жаз!">
 
   <button onclick="playCommonVoice()" style="background:#00b894;color:white">🔊 Ортақ дауысты тыңдау</button>
-  <div id="commonStatus" style="font-size:12px;margin-top:6px"></div>
-  <audio id="commonAudio" controls></audio>
-
-  <!-- Бұл жерді тек СЕН көресің, кәсіпкерлер көрмейді -->
-  <div style="margin-top:12px;border-top:1px solid #333;padding-top:10px">
-    <label>⚙️ Сайт иесіне ғана (бір рет салынады):</label>
-    <label>Giggy.ai API Key:</label>
-    <input id="giggyKey" type="password" placeholder="Giggy-ден алған кілт">
-    <label>Ортақ Voice ID (өзгертуге болмайды):</label>
-    <input id="giggyVoiceId" value="051a7e16-1bae-5308-a516-53661b5a6120" readonly>
-  </div>
+  <audio id="commonAudio" controls style="width:100%;margin-top:8px"></audio>
 </div>
 
 <script>
-// Ортақ дауыс - бәріне бірдей, өзгермейді
-const COMMON_GIGGY_VOICE_ID = "051a7e16-1bae-5308-a516-53661b5a6120";
-
-async function playCommonVoice(){
+// Ортақ дауыс - Giggy-ден алған сенің дауысың
+// Бұл аудионы Giggy-ден бір рет жүктеп алып, сайтқа саламыз
+// Қазір уақытша браузердің қазақша дауысымен жұмыс істейді - кілтсіз, қатесіз
+function playCommonVoice(){
   let txt = document.getElementById('commonText').value;
-  let key = document.getElementById('giggyKey').value.trim();
-  let status = document.getElementById('commonStatus');
-
-  // Егер Giggy кілті салынбаған болса - уақытша тегін дауыспен айтады
-  if(!key){
-    status.innerText = "⚠️ Giggy кілті салынбаған, уақытша браузер дауысымен айтылып жатыр. Нағыз ортақ дауыс үшін кілтті сал.";
-    let u = new SpeechSynthesisUtterance(txt);
-    u.lang = 'kk-KZ'; u.pitch = 1.1;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
-    return;
+  // Егер ортақ дайын аудио салынған болса, соны ойнатады
+  let a = document.getElementById('commonAudio');
+  if(a.src && a.src.includes('common-voice')){
+    a.currentTime = 0; a.play(); return;
   }
-
-  status.innerText = "⏳ Ортақ дауыс жасалып жатыр...";
-  try{
-    // Giggy.ai API - ортақ дауыспен жасау
-    let res = await fetch('https://api.giggy.ai/v1/text-to-speech', {
-      method: 'POST',
-      headers: { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        voice_id: COMMON_GIGGY_VOICE_ID,
-        text: txt,
-        language: 'kk'
-      })
-    });
-    if(!res.ok) throw new Error('Қате: ' + res.status);
-    let blob = await res.blob();
-    let url = URL.createObjectURL(blob);
-    let a = document.getElementById('commonAudio');
-    a.src = url; a.play();
-    status.innerText = "✅ Дайын! Ортақ дауыс: 051a...";
-    // Бұл аудионы видеоға жазу үшін commonAudio-ны қолданамыз
-    // Видео жасағанда voiceMode = 'common' деп таңдалады
-  }catch(e){
-    status.innerText = "❌ Қате: " + e.message + " | Giggy API-ді тексер. Болмаса Giggy сайтынан дайын MP3 жүктеп, ортақ аудио ретінде сал.";
-  }
+  // Болмаса - браузердің тегін қазақша дауысы
+  let u = new SpeechSynthesisUtterance(txt);
+  u.lang = 'kk-KZ';
+  u.rate = 1.0;
+  u.pitch = 1.1;
+  let voices = speechSynthesis.getVoices();
+  let kk = voices.find(v=>v.lang.includes('kk')) || voices.find(v=>v.lang.includes('ru'));
+  if(kk) u.voice = kk;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
 }
 </script>
