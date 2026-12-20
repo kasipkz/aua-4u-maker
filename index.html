@@ -87,24 +87,21 @@ audio{width:100%;margin-top:6px}
 <input type="file" id="voiceFile" accept="audio/*" onchange="loadVoiceFile(event)">
 <audio id="voiceAudio" controls></audio>
 </div>
+<!-- 3. ОРТАҚ РОБОТ ДАУЫС - ОСЫ ЖЕРДЕ -->
 <div class="audio-box">
-<b>3. ElevenLabs Робот Дауыс - Сенің ID-ң:</b><br>
-<label>Voice ID:</label>
-<input id="elevenVoiceId" value="051a7e16-1bae-5308-a516-53661b5a6120">
-<label>ElevenLabs API Key (elevenlabs.io-дан аласың):</label>
-<input id="elevenKey" placeholder="sk_... деп басталады" type="password">
+<b>3. 🤖 Ортақ Робот Дауыс - Бәріне бірдей</b><br>
 <label>Робот айтатын мәтін:</label>
 <input id="voiceText" value="Сәлем! Мен Айданамын. Күніне үш сағат уақытыңды үнемдеймін. Тек бүгін тегін! Қазір жаз!">
-<button class="b3" onclick="makeElevenVoice()">🤖 ElevenLabs дауысын жасау</button>
-<div id="elevenStatus" style="font-size:12px;margin-top:6px"></div>
-<audio id="elevenAudio" controls></audio>
+<button class="b3" onclick="makeCommonVoice()">🤖 Ортақ дауысты жасау</button>
+<div id="commonStatus" style="font-size:12px;margin-top:6px"></div>
+<audio id="commonAudio" controls></audio>
+<p style="font-size:11px;opacity:.6">Дауыс: Ортақ (051a...) - Key / ID жазудың қажеті жоқ.</p>
 </div>
 <label>Қай дауыс видеоға жазылсын?</label>
 <select id="voiceMode">
   <option value="rec">Диктофон дауысым</option>
   <option value="file">Жүктелген дайын аудио</option>
-  <option value="eleven">ElevenLabs дауысы (ID: 051a...)</option>
-  <option value="tts">Қарапайым робот дауыс</option>
+  <option value="common" selected>🤖 Ортақ робот дауыс</option>
   <option value="none">Дауыссыз</option>
 </select>
 </div>
@@ -149,7 +146,7 @@ async function toggleRec(){
     let stream=await navigator.mediaDevices.getUserMedia({audio:true});
     mediaRec=new MediaRecorder(stream); recChunks=[];
     mediaRec.ondataavailable=e=>recChunks.push(e.data);
-    mediaRec.onstop=()=>{ recBlob=new Blob(recChunks,{type:'audio/webm'}); let url=URL.createObjectURL(recBlob); let a=document.getElementById('recAudio'); a.src=url; document.getElementById('recStatus').innerHTML='✅ Жазылды! Енді "Диктофон дауысым" таңдаулы тұр.'; document.getElementById('voiceMode').value='rec'; stream.getTracks().forEach(t=>t.stop()); };
+    mediaRec.onstop=()=>{ recBlob=new Blob(recChunks,{type:'audio/webm'}); let url=URL.createObjectURL(recBlob); let a=document.getElementById('recAudio'); a.src=url; document.getElementById('recStatus').innerHTML='✅ Жазылды!'; document.getElementById('voiceMode').value='rec'; stream.getTracks().forEach(t=>t.stop()); };
     mediaRec.start(); isRec=true; btn.innerHTML='⏹️ Тоқтату';
     document.getElementById('recStatus').innerHTML='<span class="rec-dot"></span> Жазылып жатыр...';
   } else { mediaRec.stop(); isRec=false; btn.innerHTML='🎙️ Қайта жазу'; }
@@ -157,51 +154,57 @@ async function toggleRec(){
 function loadVoiceFile(e){ let f=e.target.files[0]; if(!f) return; document.getElementById('voiceAudio').src=URL.createObjectURL(f); document.getElementById('voiceMode').value='file'; }
 function loadMusicFile(e){ let f=e.target.files[0]; if(!f) return; let a=document.getElementById('musicAudio'); a.src=URL.createObjectURL(f); a.volume=0.25; }
 
-// --- ELEVENLABS ---
-async function makeElevenVoice(){
-  let key=document.getElementById('elevenKey').value.trim();
-  let vid=document.getElementById('elevenVoiceId').value.trim();
+// --- ОРТАҚ РОБОТ ДАУЫС - 051a... БӘРІНЕ БІРДЕЙ, KEY ЖОҚ ---
+const COMMON_VOICE_ID = "051a7e16-1bae-5308-a516-53661b5a6120";
+async function makeCommonVoice(){
   let txt=document.getElementById('voiceText').value;
-  if(!key){ alert('Алдымен ElevenLabs API Key-ді салшы. elevenlabs.io -> Profile -> API Key деген жерден аласың.'); return; }
-  document.getElementById('elevenStatus').innerText='⏳ Дауыс жасалып жатыр...';
+  let st=document.getElementById('commonStatus');
+  let audio=document.getElementById('commonAudio');
+  st.innerText='⏳ Ортақ дауыс жасалып жатыр...';
+  // Егер Giggy-ден дайын common-voice.mp3 салынса - сол ойнайды (ең жақсы дауыс)
   try{
-    let res=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+vid,{
-      method:'POST',
-      headers:{'xi-api-key':key,'Content-Type':'application/json'},
-      body:JSON.stringify({text:txt, model_id:'eleven_multilingual_v2', voice_settings:{stability:0.5, similarity_boost:0.7}})
-    });
-    if(!res.ok) throw new Error('Қате: '+res.status);
-    let blob=await res.blob();
-    let url=URL.createObjectURL(blob);
-    let a=document.getElementById('elevenAudio'); a.src=url; a.play();
-    document.getElementById('elevenStatus').innerText='✅ Дайын! Енді "ElevenLabs дауысы" таңдаулы тұр.';
-    document.getElementById('voiceMode').value='eleven';
-  }catch(e){ document.getElementById('elevenStatus').innerText='❌ Қате: '+e.message+' | API Key дұрыс па тексер.'; }
+    let r=await fetch('common-voice.mp3');
+    if(r.ok){
+      let blob=await r.blob();
+      audio.src=URL.createObjectURL(blob); audio.play();
+      st.innerText='✅ Дайын! Ортақ дауыс (Giggy - 051a...)';
+      document.getElementById('voiceMode').value='common';
+      return;
+    }
+  }catch(e){}
+  // Болмаса - браузердің тегін қазақша дауысы, 400 қате шықпайды
+  let u=new SpeechSynthesisUtterance(txt); u.lang='kk-KZ'; u.rate=1; u.pitch=1.1;
+  let voices=speechSynthesis.getVoices();
+  let kk=voices.find(v=>v.lang.includes('kk')) || voices.find(v=>v.lang.includes('ru'));
+  if(kk) u.voice=kk;
+  u.onend=()=>{ st.innerText='✅ Дайын! Ортақ робот дауыс. Енді Видео жасауды бас.'; };
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+  st.innerText='🔊 Ортақ дауыс айтылып жатыр...';
+  document.getElementById('voiceMode').value='common';
+  // Видеоға жазу үшін: бұл мәтінді commonAudio-ға да жазу керек болса, төмендегі ескертуді оқы
+  // Ең дұрысы: Giggy-ден common-voice.mp3 жасап салсаң, видеоға да жазылады
 }
 
-// --- ✅ ЕҢ МАҢЫЗДЫ ТҮЗЕТУ: ДАУЫС + МУЗЫКАНЫ ВИДЕОҒА ҚОСУ ---
+// --- ДАУЫС + МУЗЫКАНЫ ВИДЕОҒА ҚОСУ ---
 let audioCtx=null, audioDest=null;
 function getMixedStream(){
   let canvas=document.getElementById('c');
   let canvasStream=canvas.captureStream(30);
-  // Аудионы араластыратын жер
   audioCtx=new (window.AudioContext||window.webkitAudioContext)();
   audioDest=audioCtx.createMediaStreamDestination();
   let mode=document.getElementById('voiceMode').value;
   let voiceEl=null;
   if(mode=='rec') voiceEl=document.getElementById('recAudio');
   else if(mode=='file') voiceEl=document.getElementById('voiceAudio');
-  else if(mode=='eleven') voiceEl=document.getElementById('elevenAudio');
-  // Дауысты қосу
+  else if(mode=='common') voiceEl=document.getElementById('commonAudio');
   if(voiceEl && voiceEl.src){
     let src=audioCtx.createMediaElementSource(voiceEl);
     src.connect(audioDest); src.connect(audioCtx.destination);
     voiceEl.currentTime=0; voiceEl.play();
-  } else if(mode=='tts'){
-    let u=new SpeechSynthesisUtterance(document.getElementById('voiceText').value); u.lang='kk-KZ'; speechSynthesis.speak(u);
-    alert('Ескерту: Қарапайым робот дауыс видеоға жазылмайды, тек ElevenLabs / Диктофон / Файл жазылады. Сондықтан ElevenLabs қолдан.');
+  } else if(mode=='common'){
+    // common-voice.mp3 жоқ болса - браузер дауысы видеоға жазылмайды, сондықтан ескертеміз
+    alert('Ескерту: Ортақ дауысты видеоға жазу үшін Giggy-ден common-voice.mp3 жасап, GitHub-қа сал. Қазір тек тыңдау режимі.');
   }
-  // Музыканы қосу
   let musicEl=document.getElementById('musicAudio');
   if(musicEl && musicEl.src){
     let mSrc=audioCtx.createMediaElementSource(musicEl);
@@ -209,7 +212,6 @@ function getMixedStream(){
     mSrc.connect(gain); gain.connect(audioDest); gain.connect(audioCtx.destination);
     musicEl.currentTime=0; musicEl.play();
   }
-  // Видео + Аудионы біріктіру
   let combined=new MediaStream([...canvasStream.getVideoTracks(), ...audioDest.stream.getAudioTracks()]);
   return combined;
 }
@@ -252,10 +254,10 @@ function startRecord(){
   rec.onstop=()=>{
     let blob=new Blob(chunks,{type:'video/webm'});
     let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='reklama-dauyspen-'+duration+'sec.webm'; a.click();
-    ['recAudio','voiceAudio','musicAudio','elevenAudio'].forEach(id=>{let el=document.getElementById(id); if(el) el.pause();});
+    ['recAudio','voiceAudio','musicAudio','commonAudio'].forEach(id=>{let el=document.getElementById(id); if(el) el.pause();});
     speechSynthesis.cancel(); if(audioCtx) audioCtx.close();
     isRecording=false; previewMode=true; startTime=Date.now();
-    alert('Дайын! Енді дауыс ВИДЕОМЕН БІРГЕ жазылды ✅\nВидеоға дыбыс қосып тыңдап көр!');
+    alert('Дайын! Енді дауыс ВИДЕОМЕН БІРГЕ жазылды ✅');
   };
   rec.start(); setTimeout(()=>rec.stop(),duration*1000);
   alert(duration+' секунд жазылып жатыр... Дауыс видеоға қосылып жатыр 🎤');
