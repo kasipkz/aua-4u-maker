@@ -4,309 +4,230 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AUA 4U - Жарнама Макер</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📣</text></svg>">
 <style>
 *{box-sizing:border-box;font-family:sans-serif}
 body{margin:0;background:#0a0a12;color:white;padding:12px}
+h1{text-align:center;font-size:22px}
 .box{background:#1e1e2e;padding:15px;border-radius:16px;margin-bottom:12px}
 input,select{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:none;font-size:15px}
 label{font-size:13px;opacity:.8}
 canvas{width:100%;max-width:360px;display:block;margin:12px auto;border-radius:20px;background:#000}
 button{width:100%;padding:14px;border:none;border-radius:50px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:6px}
-.b1{background:#FFD700}
-.b3{background:#00b894;color:white}
-.b4{background:#e84393;color:white}
+.b1{background:#FFD700}.b2{background:#fff;color:#111}.b3{background:#00b894;color:white}.b4{background:#e84393;color:white}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .t{padding:12px;border-radius:12px;text-align:center;cursor:pointer;font-size:12px;font-weight:bold;border:3px solid transparent;color:white}
 .active{border-color:#FFD700!important;transform:scale(1.03)}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row button{flex:1;padding:10px;font-size:13px;background:#333;color:white}
-.row .sel{background:#FFD700;color:black}
-.progress{height:6px;background:#333;border-radius:10px;overflow:hidden;margin:10px 0}
-.progress div{height:100%;background:#FFD700;width:0%}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1;padding:10px;font-size:13px;background:#333;color:white}.row .sel{background:#FFD700;color:black}
+.progress{height:6px;background:#333;border-radius:10px;overflow:hidden;margin:10px 0}.progress div{height:100%;background:#FFD700;width:0%}
 .u{padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold;color:white}
 .audio-box{background:rgba(255,255,255,.07);padding:12px;border-radius:12px;margin:8px 0}
 audio{width:100%;margin-top:6px}
+.rec-dot{width:12px;height:12px;background:red;border-radius:50%;display:inline-block;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
 .msg{font-size:13px;margin-top:8px;text-align:center;min-height:18px;color:#FFD700}
-.head{text-align:center;margin-bottom:10px}
+.head{text-align:center;margin-bottom:10px}.logo{width:110px;height:110px;border-radius:26px;box-shadow:0 0 24px rgba(177,75,255,.55)}.head h1{margin:8px 0 2px;font-size:22px}.sub{font-size:13px;color:#FFD700;margin:0}
+.sw{display:flex;align-items:center;gap:12px;background:#1e1e2e;padding:12px 15px;border-radius:16px;margin-bottom:12px;cursor:pointer;font-size:14px}
+.sw input{display:none}.sw .knob{width:46px;height:26px;background:#444;border-radius:20px;position:relative;transition:.2s;flex:none}
+.sw .knob::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+.knob{background:#00b894}.sw input:checked+.knob::after{left:23px}
+details.acc{background:#1e1e2e;border-radius:16px;margin-bottom:12px;padding:0 15px}
+details.acc>summary{padding:15px 0;font-weight:bold;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:'▾';font-size:18px;color:#FFD700;flex:none}
+details.acc[open]>summary::after{content:'▴'}
+details.acc>.in{padding-bottom:15px}
+details.subacc{background:rgba(255,255,255,.05);border-radius:12px;margin:8px 0;padding:0 10px}
+details.subacc>summary{padding:11px 0;font-size:13px;font-weight:bold;cursor:pointer}
+details.subacc>.grid{padding-bottom:10px}
+.pf{font-size:11px;padding:10px 6px;background:#2b2b44}
+.ai{display:inline-block;font-size:22px}
+.hop{animation:hop .8s infinite}.pop{animation:pop 1s infinite}.beat{animation:beat .9s infinite}.twk{animation:twk 1.2s infinite}.fall{animation:fall 1.4s infinite}.wav{animation:wav 1.2s infinite}
+@keyframes hop{50%{transform:translateY(-8px)}}@keyframes pop{50%{transform:scale(1.4) rotate(12deg)}}@keyframes beat{30%{transform:scale(1.35)}60%{transform:scale(1)}}@keyframes twk{50%{transform:rotate(25deg) scale(1.25);opacity:.6}}@keyframes fall{0%{transform:translateY(-8px);opacity:.3}60%{opacity:1}100%{transform:translateY(5px);opacity:.3}}@keyframes wav{50%{transform:translateX(7px)}}
 </style>
 </head>
 <body>
 <div class="head">
-<div style="font-size:50px">📣</div>
-<h1 style="margin:5px"><span style="color:#B565FF">AUA</span> <span style="color:#FFD000">4U</span> · Жарнама Макер</h1>
-<p style="color:#FFD700;font-size:13px;margin:0">Кәсібіңе сай жарнама роликті 4U әдісімен жаса!</p>
+<div style="font-size:60px">📣</div>
+<h1><span style="color:#B565FF">AUA</span> <span style="color:#FFD000">4U</span> · Жарнама Макер</h1>
+<p class="sub">Кәсібіңе сай жарнама роликті 4U әдісімен жаса!</p>
 </div>
-
-<div class="box">
-<label>🎨 Дизайн:</label>
-<div class="grid">
-<div class="t active" id="t1" onclick="setT(1)" style="background:linear-gradient(180deg,#6a11cb,#2575fc)">1. Айдана</div>
-<div class="t" id="t2" onclick="setT(2)" style="background:linear-gradient(180deg,#FF6B00,#FF9A00)">2. Kasip</div>
-<div class="t" id="t3" onclick="setT(3)" style="background:linear-gradient(180deg,#00b894,#00cec9)">3. Сауда</div>
-<div class="t" id="t4" onclick="setT(4)" style="background:linear-gradient(180deg,#111,#444)">4. Премиум</div>
-<div class="t" id="t5" onclick="setT(5)" style="background:linear-gradient(180deg,#e84393,#fd79a8)">5. Сұлулық</div>
-<div class="t" id="t6" onclick="setT(6)" style="background:linear-gradient(180deg,#0984e3,#74b9ff)">6. Бизнес</div>
-</div>
-<label><span class="u" style="background:#00b894">U1 - ПАЙДАЛЫ</span></label>
-<input id="title" value="АЙДАНА">
-<input id="u1" value="Күніне 3 сағат уақытыңды үнемдейді">
-<label><span class="u" style="background:#0984e3">U2 - НАҚТЫ САН</span></label>
-<input id="u2" value="30 секундта жауап береді • 500+ адам қолданады">
-<label><span class="u" style="background:#e17055">U3 - АСЫҒЫСТЫҚ</span></label>
-<input id="u3" value="Тек бүгін ТЕГІН! Ертең 5000 теңге болады!">
-<label><span class="u" style="background:#e84393">U4 - ЕРЕКШЕЛІК</span></label>
-<input id="u4" value="Қазақстанда мұндай қазақша бот жоқ!">
-<label>Телефон:</label>
-<input id="phone" value="+7 708 241 88 36">
-<label>Кнопка:</label>
-<input id="btnText" value="ҚАЗІР ЖАЗ →">
-</div>
-
-<div class="box">
-<label>🎙️ Дауыс</label>
-<div class="audio-box">
-<b>🎙️ Әдемі Диктор Дауысы - Айгүл:</b><br>
-<button class="b3" onclick="previewVoice()">🎙️ Дауысты тыңдау</button>
-<div id="voiceStatus" class="msg"></div>
-</div>
-<div class="audio-box">
-<b>1. Диктофон:</b><br>
-<button class="b4" id="recBtn" onclick="toggleRec()">🎙️ Жазуды бастау</button>
-<div id="recStatus" style="font-size:13px;margin-top:6px"></div>
-<audio id="recAudio" controls></audio>
-</div>
-<div class="audio-box">
-<b>2. Дайын аудио жүктеу:</b><br>
-<input type="file" id="voiceFile" accept="audio/*" onchange="loadVoiceFile(event)">
-<audio id="voiceAudio" controls></audio>
-</div>
-<label>Қай дауыс видеоға жазылсын?</label>
-<select id="voiceMode">
-<option value="tts">🎙️ Әдемі диктор дауысы</option>
-<option value="rec">Диктофон дауысым</option>
-<option value="file">Жүктелген дайын аудио</option>
-<option value="none">Дауыссыз</option>
-</select>
-</div>
-
+<label class="sw"><input type="checkbox" id="sndToggle" checked><span class="knob"></span><span>🔊 Батырма дыбысы</span></label>
+<details class="acc" id="accProf"><summary><span>💼 Кәсіп: <b id="profSum"></b></span></summary><div class="in"><input id="profSearch" placeholder="🔍 Кәсіпті іздеу..." oninput="renderProfs()"><div id="profList"></div><div class="audio-box"><b>➕ Тізімде жоқ кәсіп?</b><br><label>Кез келген кәсіптің атын жазып, саласын таңдаңыз:</label><input id="customName" placeholder="Мысалы: Гүл жеткізу"><select id="customCat"></select><button class="b3" onclick="addCustom()">➕ Қосу</button></div></div></details>
+<details class="acc" open><summary><span>🎨 Дизайн (5, анимациясымен)</span></summary><div class="in"><div class="grid" id="designGrid"></div></div></details>
+<details class="acc"><summary><span>✨ Анимация</span></summary><div class="in"><div class="grid"><div class="t active" id="a1" onclick="setAnim(1)" style="background:#6a11cb"><span class="ai fall">🎉</span><br>Мереке</div><div class="t" id="a2" onclick="setAnim(2)" style="background:#FF6B00"><span class="ai hop">🏀</span><br>Секіріс</div><div class="t" id="a3" onclick="setAnim(3)" style="background:#00b894"><span class="ai pop">🎆</span><br>Салют</div><div class="t" id="a4" onclick="setAnim(4)" style="background:#e84393"><span class="ai beat">💖</span><br>Махаббат</div><div class="t" id="a5" onclick="setAnim(5)" style="background:#0984e3"><span class="ai twk">⭐</span><br>Жұлдыздар</div><div class="t" id="a6" onclick="setAnim(6)" style="background:#111"><span class="ai wav">🌊</span><br>Толқын</div></div></div></details>
+<details class="acc" open><summary><span>✍️ Жарнама мәтіні (4U әдісі)</span></summary><div class="in"><div class="msg" style="margin-top:0">Мәтін кәсіп пен ұзақтыққа қарай өзі жазылады.</div><label>Атауы (бизнес аты):</label><input id="title" value=""><label><span class="u" style="background:#00b894">U1 - ПАЙДАЛЫ</span></label><input id="u1" value=""><label><span class="u" style="background:#0984e3">U2 - НАҚТЫ САН</span></label><input id="u2" value=""><label><span class="u" style="background:#e17055">U3 - АСЫҒЫСТЫҚ</span></label><input id="u3" value=""><label><span class="u" style="background:#e84393">U4 - ЕРЕКШЕЛІК</span></label><input id="u4" value=""><label>Телефон:</label><input id="phone" value="+7 705 662 3133"><label>Кнопка:</label><input id="btnText" value=""></div></details>
+<details class="acc" open><summary><span>🎙️ Дауыс - видеоның ішіне жазылады</span></summary><div class="in"><div class="audio-box"><b>🤖 Ортақ робот дауыс - Айгүл:</b><br><label>Робот U1-U4 және кнопка мәтінін өзі оқиды. Тек премиум код барларға.</label><button class="b3" onclick="previewVoice()">🤖 Ортақ дауысты тыңдау</button><div id="voiceStatus" class="msg"></div></div><div class="audio-box"><b>1. Диктофон:</b><br><button class="b4" id="recBtn" onclick="toggleRec()">🎙️ Жазуды бастау</button><div id="recStatus" style="font-size:13px;margin-top:6px"></div><audio id="recAudio" controls></audio></div><div class="audio-box"><b>2. Дайын аудио жүктеу:</b><br><input type="file" id="voiceFile" accept="audio/*" onchange="loadVoiceFile(event)"><audio id="voiceAudio" controls></audio></div><label>Қай дауыс видеоға жазылсын?</label><select id="voiceMode"><option value="tts">🤖 Ортақ робот дауыс (Айгүл)</option><option value="rec">Диктофон дауысым</option><option value="file">Жүктелген дайын аудио</option><option value="none">Дауыссыз</option></select></div></details>
 <div class="box" style="border:2px solid #FFD700">
-<h3 style="text-align:center;margin:0">🎙️ Әдемі Диктор Дауысы - 500₸</h3>
-<p style="font-size:13px;text-align:center;line-height:1.5">Өзің дауысыңды жазбайсың, ұялмайсың.<br><b>Теледидардағыдай әдемі қазақша дауыс</b> мәтініңді өзі оқып береді.<br>1 код = 3 видео</p>
-<div style="background:rgba(255,215,0,.15);padding:12px;border-radius:12px;font-size:14px;line-height:1.6">
-<b>1.</b> Kaspi-ге 500₸ жібер: <b style="color:#FFD700;font-size:18px">+7 708 241 88 36</b><br>
-<b>2.</b> Чекті WhatsApp-қа жібер:<br>
-<a href="https://wa.me/77082418836?text=Сәлем! AUA 4U үшін 500₸ төледім" style="display:block;background:#25D366;color:white;text-align:center;padding:12px;border-radius:50px;text-decoration:none;font-weight:bold;margin-top:8px">📲 WhatsApp-қа чек жіберу</a>
-<b>3.</b> Мен берген жеке кодты енгіз
-</div>
+<h3 style="text-align:center;margin:0">🎙️ Айгүлдің Дауысы - 500₸</h3>
+<p style="font-size:13px;text-align:center;line-height:1.6">Өзің дауысыңды жазбайсың, ұялмайсың.<br><b>Теледидардағыдай әдемі қазақша дауыс</b> мәтініңді өзі оқып береді.<br>1 код = 3 видео</p>
+<div style="background:rgba(255,215,0,.15);padding:12px;border-radius:12px;font-size:14px;line-height:1.6"><b>1.</b> Kaspi-ге 500₸ жібер: <b style="color:#FFD700;font-size:18px">+7 708 241 88 36</b><br><b>2.</b> Чекті WhatsApp-қа жібер:<br><a href="https://wa.me/77082418836?text=Сәлем! AUA 4U үшін 500₸ төледім" style="display:block;background:#25D366;color:white;text-align:center;padding:12px;border-radius:50px;text-decoration:none;font-weight:bold;margin-top:8px">📲 WhatsApp-қа чек жіберу</a><b>3.</b> Мен берген жеке кодты енгіз</div>
 <label style="margin-top:12px;display:block">🔑 Жеке кодың:</label>
 <input id="premiumInput" placeholder="Мысалы: AUA-7K9P-2M4Q">
 <button class="b1" onclick="checkPremium()">✅ Кодты тексеру</button>
-<div id="premiumMsg" class="msg"></div>
-<div id="premiumLeft" class="msg"></div>
+<div id="premiumMsg" class="msg"></div><div id="premiumLeft" class="msg"></div>
 </div>
-
-<div class="box">
-<label>🎵 Музыка:</label>
-<input type="file" id="musicFile" accept="audio/*" onchange="loadMusicFile(event)">
-<audio id="musicAudio" controls loop></audio>
-<label>Музыка дауысы:</label>
-<input type="range" id="musicVol" min="0" max="100" value="25">
-</div>
-
-<div class="box">
-<label>⏱ Ұзақтығы:</label>
-<div class="row">
-<button id="d15" onclick="setD(15)" class="sel">15 сек</button>
-<button id="d30" onclick="setD(30)">30 сек</button>
-<button id="d60" onclick="setD(60)">60 сек</button>
-</div>
-<div class="progress"><div id="bar"></div></div>
-</div>
-
+<details class="acc"><summary><span>🎵 Музыка</span></summary><div class="in"><label>Өз музыкаңды жүкте:</label><input type="file" id="musicFile" accept="audio/*" onchange="loadMusicFile(event)"><audio id="musicAudio" controls loop></audio><label>Музыка дауысы:</label><input type="range" id="musicVol" min="0" max="100" value="25" oninput="updateMusicVol()"></div></details>
+<details class="acc" open><summary><span>⏱ Ұзақтығы</span></summary><div class="in"><div class="row"><button id="d15" onclick="setD(15)" class="sel">15 сек</button><button id="d30" onclick="setD(30)">30 сек</button><button id="d60" onclick="setD(60)">60 сек</button></div><div class="progress"><div id="bar"></div></div></div></details>
 <canvas id="c" width="420" height="740"></canvas>
 <button class="b1" onclick="startRecord()">🎬 ВИДЕО ЖАСАУ - ДАУЫСЫМЕН БІРГЕ</button>
 <div id="recMsg" class="msg"></div>
-
 <script>
+const TTS_URL='https://giggykey.fokuskadam.workers.dev';
+const VOICE_LANG='kk-KZ', VOICE_RATE=1.0, VOICE_PITCH=1.1;
 const $=id=>document.getElementById(id);
 const val=id=>($(id).value||'').trim();
-const TTS_URL='https://giggykey.fokuskadam.workers.dev';
-let giggyCache={};
-let template=1, duration=15, startTime=Date.now(), isRecording=false, previewMode=true;
+// --- ПРЕМИУМ КОД: 1 код = 3 видео ---
+const CODES={"AUA-7K9P-2M4Q":3,"AUA-X3B8-N6T2":3,"AUA-Q9W2-K7P5":3,"AUA-M4Z8-R2K6":3,"AUA-T8N3-V5H9":3,"AUA-P2D7-F4J8":3,"AUA-H6S4-C9W3":3,"AUA-B8V2-L7N5":3,"AUA-J5F9-D3R8":3,"AUA-K2Y7-P8M4":3};
+function updateLeft(){let c=localStorage.getItem('aua_premium');if(!c){$('premiumLeft').innerText='';return;}let u=parseInt(localStorage.getItem('used_'+c)||'0');$('premiumLeft').innerText='Қалған видео: '+(3-u)+' / 3 | Код: '+c;}
+function checkPremium(){let code=$('premiumInput').value.trim().toUpperCase();let m=$('premiumMsg');if(!CODES[code]){m.innerText='❌ Код қате. Алдымен 500₸ төлеп, WhatsApp-қа чек жібер.';return;}let u=parseInt(localStorage.getItem('used_'+code)||'0');if(u>=3){m.innerText='❌ Бұл кодтың 3 видео лимиті бітті. Қайта 500₸ төлеңіз.';localStorage.removeItem('aua_premium');return;}localStorage.setItem('aua_premium',code);m.innerText='✅ Расталды! Қалған видео: '+(3-u)+' / 3';updateLeft();}
+function useOneVideo(){let c=localStorage.getItem('aua_premium');if(!c) return true;let u=parseInt(localStorage.getItem('used_'+c)||'0');if(u>=3){alert('❌ Бұл кодтың 3 видео лимиті бітті. Қайта 500₸ төлеңіз. WhatsApp: +7 708 241 88 36');localStorage.removeItem('aua_premium');updateLeft();return false;}localStorage.setItem('used_'+c,u+1);updateLeft();if(u+1>=3){setTimeout(()=>alert('⚠️ 3 видео бітті. Қайта төлеу үшін WhatsApp-қа жазыңыз: +7 708 241 88 36'),500);}return true;}
+updateLeft();
+let template=1, duration=15, animType=1, startTime=Date.now(), isRecording=false, previewMode=true;
 let ctx=$('c').getContext('2d');
 let colors={1:['#6a11cb','#2575fc'],2:['#FF6B00','#FF9A00'],3:['#00b894','#00cec9'],4:['#111','#444'],5:['#e84393','#fd79a8'],6:['#0984e3','#74b9ff']};
-let particles=[];
-for(let i=0;i<80;i++){particles.push({x:Math.random()*420,y:Math.random()*740,s:Math.random()*6+2,vy:Math.random()*2+1,c:['#FFD700','#FF6B00','#00ff88','#ff00aa','#fff'][Math.floor(Math.random()*5)]})}
-function setT(n){template=n;for(let i=1;i<=6;i++)$('t'+i).classList.remove('active');$('t'+n).classList.add('active');}
-function setD(d){duration=d;['d15','d30','d60'].forEach(id=>$(id).classList.remove('sel'));$('d'+d).classList.add('sel');}
-
-// --- ЖЕКЕ КОД: 1 код = 3 видео ---
-const CODES={
-"AUA-7K9P-2M4Q":3,"AUA-X3B8-N6T2":3,"AUA-Q9W2-K7P5":3,"AUA-M4Z8-R2K6":3,"AUA-T8N3-V5H9":3,
-"AUA-P2D7-F4J8":3,"AUA-H6S4-C9W3":3,"AUA-B8V2-L7N5":3,"AUA-J5F9-D3R8":3,"AUA-K2Y7-P8M4":3
+let particles=[];for(let i=0;i<80;i++){particles.push({x:Math.random()*420,y:Math.random()*740,s:Math.random()*6+2,vy:Math.random()*2+1,c:['#FFD700','#FF6B00','#00ff88','#ff00aa','#fff'][Math.floor(Math.random()*5)]})}
+function setAnim(n){animType=n;for(let i=1;i<=6;i++)$('a'+i).classList.remove('active');$('a'+n).classList.add('active');}
+function setD(d){duration=d;['d15','d30','d60'].forEach(id=>$(id).classList.remove('sel'));$('d'+d).classList.add('sel');fillTexts(false);}
+// --- КӘСІПТЕР ---
+const C={
+beauty:{n:"Сұлулық және күтім",ic:"💅",btn:"ЖАЗЫЛУ →",d:[["Нәзік","#e84393","#fd79a8",4],["Люкс","#2d1b3d","#b8860b",5],["Жас","#a29bfe","#e84393",1],["Гүл","#e056a0","#ff9ff3",3],["Неон","#6a11cb","#e84393",6]],t:{15:["Бір сағатта жаңа бейне – сіздікі!","Мыңнан астам риза клиент","Осы аптада жиырма пайыз жеңілдік!","Тек бізде – жеке күтім бағдарламасы"],30:["Шаш, тырнақ және бет күтімі бір жерде: уақытыңызды үнемдеп, жарқырап шығасыз","Он жылдық тәжірибе, мыңнан астам риза клиент және бес жүзден астам жағымды пікір","Осы аптада алғаш келгендерге жиырма пайыз жеңілдік, орындар шектеулі","Тек бізде әр клиентке жеке күтім бағдарламасы жасалады"],60:["Шаш, тырнақ, бет және дене күтімі бір салонда. Уақытыңызды үнемдеп, әдемі әрі сенімді болып шығасыз","Он жылдық тәжірибе, мыңнан астам риза клиент және бес жүзден астам жағымды пікір сөзімізді дәлелдейді","Осы аптада алғаш келген әр қонаққа жиырма пайыз жеңілдік! Орын саны шектеулі, бүгін жазылыңыз","Тек бізде әр клиентке жеке күтім бағдарламасы жасалады. Өзіңізге уақыт бөліңіз, біз күтіп тұрмыз!"]}},
+food:{n:"Тағам және сусын",ic:"🍽",btn:"ТАПСЫРЫС →",d:[["Кофе","#3e2723","#8d6e63",2],["Қызыл","#d32f2f","#ff7043",3],["Жылы","#FF6B00","#FF9A00",1],["Жасыл","#2e7d32","#66bb6a",5],["Түн","#1a1a2e","#c0392b",6]],t:{15:["Ыстық тағам – жиырма минутта дайын!","Күніне екі жүзден астам қонақ","Бүгін ғана – тәттіге жеңілдік!","Тек бізде – үй рецепті бойынша"],30:["Жаңа піскен, ыстық тағам: аш қалмай, уақытты үнемдеп тойыңыз","Күніне екі жүзден астам қонақ, тағамдар жиырма минутта дайын болады","Бүгін түскі асқа комбо ұсыныс, тек кешке дейін жарамды","Тек бізде әжелердің үй рецептімен пісірілген дәм"],60:["Үй тағамының дәмін қалайсыз ба? Күн сайын жаңа өнімнен дайындаймыз, сондықтан әрқашан жылы, дәмді және таза","Күніне екі жүзден астам қонақ келеді, тапсырыс жиырма минутта үстеліңізде болады, баға әркімге қолжетімді","Бүгін түскі асқа арнайы комбо: тағам, сусын, тәтті бір бағамен. Ұсыныс тек кешке дейін!","Тек бізде әжелердің үй рецептімен пісірілген дәм. Үстелді брондаңыз немесе жеткізуге тапсырыс беріңіз!"]}},
+shop:{n:"Сауда және дүкен",ic:"🛍",btn:"САТЫП АЛУ →",d:[["Стиль","#111111","#444444",5],["Жаз","#00b894","#55efc4",1],["Пудра","#e84393","#fd79a8",4],["Көк","#0984e3","#74b9ff",6],["Алтын","#b8860b","#d4a017",3]],t:{15:["Таңдау көп, бағасы қолжетімді!","Үш мыңнан астам тауар қоймада","Осы аптада елу пайызға дейін жеңілдік!","Тек бізде – жеті күнде қайтарасыз"],30:["Қажетті тауар бір дүкенде: уақытты да, ақшаны да үнемдейсіз","Үш мыңнан астам тауар қоймада, тапсырыс бір күнде жеткізіледі","Осы аптада елу пайызға дейін жеңілдік, тауар қоры шектеулі","Тек бізде таңдағаныңыз ұнамаса, жеті күнде қайтарып аласыз"],60:["Барлық қажетті тауар бір жерде: сапалы, әдемі және қолжетімді. Іздеп әуре болмай, дәл өзіңізге керегін таңдаңыз","Қоймада үш мыңнан астам тауар бар, көпшілігі бүгін-ақ жеткізіледі. Мыңнан астам тұрақты сатып алушымыз бар","Осы аптада елу пайызға дейін жеңілдік! Тауар қоры шектеулі, соңғы данасы біткенше асығыңыз","Тек бізде таңдағаныңыз ұнамаса, жеті күн ішінде ақшаңызды қайтарамыз. Қазір сатып алыңыз!"]}},
+health:{n:"Денсаулық және медицина",ic:"🏥",btn:"ЖАЗЫЛУ →",d:[["Таза","#0984e3","#74b9ff",6],["Жасыл","#00b894","#00cec9",5],["Сенім","#1e3c72","#2a5298",1],["Жұмсақ","#6c5ce7","#a29bfe",4],["Ақ-көк","#0652DD","#1289A7",3]],t:{15:["Дәл диагноз – дұрыс емнің бастауы","Он бес жылдық тәжірибе","Осы айда алғашқы кеңес жеңілдікпен!","Тек бізде – кезексіз қабылдау"],30:["Дәл диагноз, нақты ем және түсінікті кеңес: денсаулығыңыз дұрыс қолдарда","Дәрігерлердің тәжірибесі он бес жылдан асады, мыңнан астам емделуші сенім артты","Осы айда алғашқы кеңес жиырма пайыз жеңілдікпен, орындар шектеулі","Тек бізде алдын ала жазылсаңыз, кезексіз қабылдаймыз"],60:["Денсаулығыңызды кейінге қалдырмаңыз. Біз дәл диагноз қойып, нақты ем тағайындаймыз және бәрін түсінікті етіп түсіндіреміз","Дәрігерлеріміздің тәжірибесі он бес жылдан асады, мыңнан астам емделуші бізге сеніп, ем алды","Осы айда алғашқы кеңес жиырма пайыз жеңілдікпен! Қабылдау орындары шектеулі, қазір жазылыңыз","Тек бізде алдын ала жазылған әр емделушіні кезексіз қабылдаймыз. Уақытыңыз қымбат, біз оны сыйлаймыз!"]}},
+edu:{n:"Білім және курс",ic:"🎓",btn:"ЖАЗЫЛУ →",d:[["Білім","#6a11cb","#2575fc",5],["Жарқын","#f39c12","#e67e22",1],["Көк","#0984e3","#00cec9",3],["Жас","#00b894","#78a320",2],["Түн","#2c3e50","#4ca1af",6]],t:{15:["Білім алыңыз, табысқа жетіңіз!","Топта небәрі сегіз оқушы","Осы айда алғашқы сабақ тегін!","Тек бізде – нәтиже кепілдігі"],30:["Жаңа білім – жаңа мүмкіндік: оқып, жақсы жұмысқа немесе жоғары балға жетіңіз","Топта небәрі сегіз оқушы, үш айда көрінетін нәтиже","Осы айда тіркелгендерге алғашқы сабақ тегін, орын шектеулі","Тек бізде нәтиже болмаса, оқуды тегін жалғастырасыз"],60:["Білім – ең сенімді инвестиция. Жаңа дағды алып, жақсы жұмысқа, жоғары балға және өз мақсатыңызға жетіңіз","Топтарымызда небәрі сегіз оқушы, әрқайсысына жеке көңіл бөлінеді. Үш айда нақты нәтиже көресіз","Осы айда тіркелгендерге алғашқы сабақ тегін! Жаңа топқа орын саны шектеулі, кешіктірмеңіз","Тек бізде нәтиже болмаса, оқуды тегін жалғастырасыз. Біз өз сапамызға сенеміз, қазір жазылыңыз!"]}},
+repair:{n:"Құрылыс және жөндеу",ic:"🏗",btn:"ҚОҢЫРАУ →",d:[["Болат","#434343","#757f9a",2],["Сары","#f39c12","#d35400",1],["Көк","#1e3c72","#2a5298",6],["Қызыл","#c0392b","#e74c3c",3],["Жасыл","#134e5e","#71b280",5]],t:{15:["Жөндеу – бір рет, сапалы!","Жұмысқа бес жыл кепілдік","Осы айда есептеу тегін!","Тек бізде – баға өзгермейді"],30:["Жөндеуді басыңыз ауыртпай, кілтке дейін дайын етіп тапсырамыз","Жұмысқа бес жыл кепілдік және келісімшартта көрсетілген нақты мерзім","Осы айда шебер шығып, құнын тегін есептейді, орын шектеулі","Тек бізде баға келісімшартта бекітіледі және жұмыс барысында өзгермейді"],60:["Жөндеудің басын да, соңын да біз өз мойнымызға аламыз. Сіз тек нәтижеге қуанасыз, қалғанын шеберлер жасайды","Барлық жұмысқа бес жыл кепілдік береміз, мерзім мен баға келісімшартқа жазылады. Жүзден астам жоба тапсырдық","Осы айда шебер сізге келіп, жұмыс құнын тегін есептеп береді. Орындар шектеулі, қазір қоңырау шалыңыз","Тек бізде баға келісімшартта бекітіліп, жұмыс барысында еш өзгермейді. Сенімді шеберлер сізді күтеді!"]}},
+home:{n:"Үй қызметтері",ic:"🧹",btn:"ҚОҢЫРАУ →",d:[["Таза","#00b894","#00cec9",5],["Көк","#0984e3","#74b9ff",1],["Жылы","#f39c12","#e67e22",3],["Жасыл","#2e7d32","#66bb6a",6],["Күміс","#485563","#29323c",2]],t:{15:["Үй шаруасы – біздің қолымызда!","Екі сағатта жұмысты бастаймыз","Бүгін шақырсаңыз, жеңілдік!","Тек бізде – ұнамаса, қайта жасаймыз"],30:["Үй жұмыстарынан құтылыңыз: уақытыңызды отбасыңыз бен демалысқа жұмсаңыз","Қызметті екі сағат ішінде бастаймыз, бес жүзден астам үйге қызмет көрсеттік","Бүгін шақырсаңыз, бірінші тапсырысқа он бес пайыз жеңілдік","Тек бізде сапасы ұнамаса, жұмысты тегін қайта жасаймыз"],60:["Үй шаруасынан шаршадыңыз ба? Тазалық пен тәртіпті бізге тапсырыңыз, ал уақытыңызды отбасыңыз бен демалысқа жұмсаңыз","Шақырған күні, екі сағат ішінде жұмысты бастаймыз. Бес жүзден астам үй мен пәтерге қызмет көрсеттік","Бүгін шақырсаңыз, бірінші тапсырысқа он бес пайыз жеңілдік! Ұсыныс бүгінмен шектеледі, асығыңыз","Тек бізде жұмыс сапасы ұнамаса, оны тегін қайта жасаймыз. Қазір қоңырау шалыңыз!"]}},
+transport:{n:"Көлік және жеткізу",ic:"🚕",btn:"ШАҚЫРУ →",d:[["Сары","#e1a100","#f39c12",2],["Түн","#0f2027","#2c5364",6],["Жылдам","#d63031","#ff7675",3],["Көк","#0984e3","#74b9ff",1],["Жасыл","#00b894","#00cec9",5]],t:{15:["Жылдам, қауіпсіз, арзан жол!","Көлік үш минутта жетеді","Бірінші жолға жеңілдік!","Тек бізде – баға алдын ала белгілі"],30:["Қалаға да, қала сыртына да жылдам әрі қауіпсіз жеткіземіз","Көлік орта есеппен үш минутта жетеді, жүздеген сапарды күн сайын орындаймыз","Бірінші тапсырысқа жиырма пайыз жеңілдік, ұсыныс осы аптамен шектеледі","Тек бізде баға алдын ала белгілі, жасырын төлем мүлдем жоқ"],60:["Қалаға да, қала сыртына да жылдам, қауіпсіз және жайлы жеткіземіз. Көліктеріміз таза, жүргізушілер сыпайы","Көлік орта есеппен үш минутта жетеді. Күн сайын жүздеген сапарды сәтті орындаймыз, түнде де жұмыс істейміз","Бірінші тапсырысқа жиырма пайыз жеңілдік! Ұсыныс осы аптамен шектеледі, қазір тапсырыс беріңіз","Тек бізде баға алдын ала белгілі, жасырын төлем мүлдем жоқ. Қазір шақырыңыз, көлік жолда!"]}},
+auto:{n:"Автокөлік қызметі",ic:"🚗",btn:"ЖАЗЫЛУ →",d:[["Мотор","#232526","#414345",2],["Қызыл","#cb2d3e","#ef473a",3],["Көк","#1e3c72","#2a5298",6],["Сары","#e67e22","#f39c12",1],["Күміс","#485563","#29323c",5]],t:{15:["Көлігіңіз сенімді қолдарда!","Көп жұмыс үш сағатта дайын","Осы аптада диагностика тегін!","Тек бізде – жазбаша кепілдік"],30:["Ақаудың алдын алыңыз: үлкен шығыннан құтылып, жолда сенімді жүресіз","Көп жұмыс үш сағатта бітеді, шеберлердің тәжірибесі сегіз жылдан асады","Осы аптада компьютерлік диагностика тегін, орын шектеулі","Тек бізде әр жұмысқа жазбаша кепілдік береміз"],60:["Кішкентай ақау үлкен шығынға айналмай тұрып жөндетіңіз. Біз көлігіңізді тексеріп, дәл себебін тауып береміз","Көп жұмыс үш сағатта дайын болады, шеберлеріміздің тәжірибесі сегіз жылдан асады. Мыңнан астам көлік жөндедік","Осы аптада компьютерлік диагностика мүлдем тегін! Орындар шектеулі, бүгін-ақ жазылыңыз","Тек бізде әр жұмысқа жазбаша кепілдік береміз. Көлігіңіз сенімді қолдарда болсын!"]}},
+events:{n:"Той, мереке, өнер",ic:"💍",btn:"БРОНДАУ →",d:[["Алтын","#b8860b","#c9a227",4],["Раушан","#e84393","#ff9ff3",4],["Күлгін","#8e44ad","#c39bd3",5],["Қызыл","#8e1b3a","#d63031",3],["Көк","#2c3e8f","#6c8cff",1]],t:{15:["Той уайымсыз, сіз тек қуаныңыз!","Жүзден астам той өткіздік","Ерте брондаңыз – он бес пайыз жеңілдік!","Тек бізде – бәрі бір пакетте"],30:["Той мен мерекенің барлық уайымын бізге тапсырып, қонақтармен қуаныңыз","Жүзден астам тойды сәтті өткіздік, бір пакетте зал, тамақ және музыка бар","Ерте брондағанға он бес пайыз жеңілдік, қалаулы күндер тез толады","Тек бізде бәрі бір пакетте, бағасы алдын ала келісіледі"],60:["Той мен мерекенің барлық уайымын бізге тапсырыңыз. Сіз қонақтарыңызбен қуанасыз, ал бізде бәрі тәртіппен өтеді","Жүзден астам той мен мерекені сәтті өткіздік. Бір пакетке зал, тамақ, безендіру, жүргізуші және музыка кіреді","Ерте брондағанға он бес пайыз жеңілдік! Қалаулы күндер тез толады, күніңізді қазір бекітіңіз","Тек бізде бәрі бір пакетте, баға алдын ала келісіліп, еш өзгермейді. Арман тойыңызды бізбен жасаңыз!"]}},
+fitness:{n:"Спорт және фитнес",ic:"💪",btn:"ЖАЗЫЛУ →",d:[["Күш","#1a1a1a","#d63031",2],["Энергия","#FF6B00","#e84118",3],["Неон","#0f0c29","#6a11cb",6],["Жасыл","#11998e","#38b36a",1],["Көк","#0984e3","#6c5ce7",5]],t:{15:["Күшті де сау болыңыз!","Үш айда көрінетін нәтиже","Алғашқы жаттығу тегін!","Тек бізде – жеке бағдарлама"],30:["Артық салмақтан құтылып, күш пен қуатқа ие болыңыз","Үш айда көрінетін нәтиже, екі жүзден астам белсенді мүше жаттығады","Алғашқы жаттығу тегін, абонементке жиырма пайыз жеңілдік осы аймен шектеледі","Тек бізде әр адамға жеке бағдарлама жасалады"],60:["Артық салмақтан құтылып, күш пен қуатқа ие болыңыз. Біздің жаттықтырушылар әр қадамда сізбен бірге болады","Үш айда көрінетін нәтиже береміз. Бізде екі жүзден астам белсенді мүше жаттығады","Алғашқы жаттығу тегін, ал абонементке жиырма пайыз жеңілдік! Ұсыныс осы аймен шектеледі","Тек бізде әр адамға жеке бағдарлама жасалады. Ертеңге қалдырмаңыз, бүгін бастаңыз!"]}},
+digital:{n:"IT, дизайн, маркетинг",ic:"💻",btn:"ХАБАРЛАСУ →",d:[["Неон","#0f0c29","#6a11cb",6],["Көк","#2575fc","#6a11cb",5],["Қара","#111111","#2d3436",3],["Жасыл","#00b894","#0984e3",1],["Қызғылт","#e84393","#6c5ce7",4]],t:{15:["Онлайн клиент көбейтіңіз!","Жоба жеті күнде дайын","Осы айда жиырма пайыз арзан!","Тек бізде – қазақша қолдау"],30:["Интернеттен клиент тауып, сатылымды арттырыңыз, бәрін біз жасаймыз","Жоба жеті күнде дайын болады, елуден астам жоба тапсырдық","Осы айда тапсырыс берсеңіз, бағасы жиырма пайыз арзан","Тек бізде қазақша қолдау және тұрақты көмек бар"],60:["Интернеттен клиент тауып, сатылымыңызды арттырғыңыз келе ме? Сайт, жарнама және дизайн – бәрін біз сіз үшін жасаймыз","Жоба жеті күнде дайын болады. Елуден астам жобаны сәтті тапсырдық, клиенттеріміз қайта оралады","Осы айда тапсырыс берсеңіз, бағасы жиырма пайыз арзан! Ұсыныс шектеулі, кейінге қалдырмаңыз","Тек бізде қазақша қолдау мен тұрақты көмек бар. Бүгін хабарласыңыз, бірге бастайық!"]}},
+business:{n:"Заң, қаржы, кеңес",ic:"⚖️",btn:"КЕҢЕС АЛУ →",d:[["Сенім","#1e3c72","#2a5298",1],["Қара-алтын","#1a1a1a","#b8860b",5],["Жасыл","#134e5e","#71b280",2],["Көк","#0652DD","#1289A7",6],["Күлгін","#4b2e83","#8e6bbf",3]],t:{15:["Құжат пен қаржы – сенімді қолда!","Он жылдық тәжірибе","Осы аптада алғашқы кеңес тегін!","Тек бізде – түсінікті тілде"],30:["Құжат, салық және қаржы мәселесін бізге тапсырып, бизнесіңізге жұмыс жасаңыз","Он жылдық тәжірибе, үш жүзден астам шешілген іс","Осы аптада алғашқы кеңес тегін, орын шектеулі","Тек бізде күрделі мәселені түсінікті тілде түсіндіреміз"],60:["Құжат, салық және қаржы мәселелерін бізге тапсырыңыз. Қателік пен айыппұлдан сақтанып, бизнесіңізге ғана жұмыс жасаңыз","Он жылдық тәжірибе, үш жүзден астам сәтті шешілген іс. Әр жағдайға нақты жоспар ұсынамыз","Осы аптада алғашқы кеңес мүлдем тегін! Орындар шектеулі, бүгін-ақ хабарласыңыз","Тек бізде күрделі мәселені түсінікті тілде түсіндіреміз. Бір кеңес көп қатенің алдын алады!"]}},
+production:{n:"Өндіріс және ауыл шаруашылығы",ic:"🌾",btn:"ТАПСЫРЫС →",d:[["Дала","#2e7d32","#78a320",1],["Топырақ","#5d4037","#a1887f",2],["Алтын","#b07d1a","#c9a227",3],["Көк","#0984e3","#00cec9",5],["Қара","#2c3e50","#34495e",6]],t:{15:["Табиғи, таза, сапалы өнім!","Бес жылдан бері тұрақты жеткіземіз","Осы аптада көтерме бағамен!","Тек бізде – тікелей өндірушіден"],30:["Таза әрі сапалы өнім тікелей өндірушіден, делдалсыз және арзан","Бес жылдан бері тұрақты жеткіземіз, жүзден астам тұрақты тапсырысшымыз бар","Осы аптада көтерме тапсырысқа он пайыз жеңілдік","Тек бізде өнім өз шаруашылығымыздан, сапасына өзіміз жауап береміз"],60:["Таза әрі сапалы өнімді тікелей өндірушіден алыңыз. Делдал жоқ, сондықтан баға арзан, ал сапа жоғары","Бес жылдан бері тұрақты жеткіземіз. Жүзден астам тұрақты тапсырысшымыз бізге қайта-қайта оралады","Осы аптада көтерме тапсырысқа он пайыз жеңілдік! Өнім қоры шектеулі, асығыңыз","Тек бізде өнім өз шаруашылығымыздан, сапасына өзіміз жауап береміз. Қазір тапсырыс беріңіз!"]}},
+travel:{n:"Туризм және демалыс",ic:"✈️",btn:"БРОНДАУ →",d:[["Теңіз","#0984e3","#00cec9",6],["Күн","#f39c12","#e84393",1],["Тау","#2c3e50","#3498db",5],["Жасыл","#11998e","#38b36a",3],["Түн","#1a1a2e","#6a11cb",4]],t:{15:["Демалыс – уайымсыз, ыңғайлы!","Бес жүзден астам қанағатты қонақ","Ерте брондасаңыз, жиырма пайыз жеңілдік!","Тек бізде – бәрі бір бағада"],30:["Демалысты бізге тапсырыңыз: билет, қонақ үй және көліктің бәрі дайын","Бес жүзден астам қанағатты қонақ, жолдама үш күнде дайын болады","Осы айда ерте брондасаңыз, жиырма пайыз жеңілдік","Тек бізде бәрі бір бағада, жасырын төлем жоқ"],60:["Демалысты бізге тапсырыңыз! Билет, қонақ үй, көлік және экскурсия бәрі дайын, сіз тек жиналып, ләззат алыңыз","Бес жүзден астам қонағымыз қанағат алып қайтты. Жолдама үш күнде дайын болады, қолдау тәулік бойы","Осы айда ерте брондасаңыз, жиырма пайыз жеңілдік! Орын саны шектеулі, қазір бекітіңіз","Тек бізде бәрі бір бағада, жасырын төлем жоқ. Арман демалысыңызға бүгін қадам жасаңыз!"]}}
 };
-function updateLeft(){
-  let code=localStorage.getItem('aua_premium');
-  if(!code){ $('premiumLeft').innerText=''; return; }
-  let used=parseInt(localStorage.getItem('used_'+code)||'0');
-  $('premiumLeft').innerText='Қалған видео: '+(3-used)+' / 3 | Код: '+code;
-}
-function checkPremium(){
-  let code=$('premiumInput').value.trim().toUpperCase();
-  let msg=$('premiumMsg');
-  if(!CODES[code]){ msg.innerText='❌ Код қате. Алдымен 500₸ төлеп, WhatsApp-қа чек жібер.'; return; }
-  let used=parseInt(localStorage.getItem('used_'+code)||'0');
-  if(used>=3){ msg.innerText='❌ Бұл кодтың 3 видео лимиті бітті. Қайта 500₸ төлеңіз.'; localStorage.removeItem('aua_premium'); return; }
-  localStorage.setItem('aua_premium',code);
-  msg.innerText='✅ Расталды! Қалған видео: '+(3-used)+' / 3';
-  updateLeft();
-}
-function useOneVideo(){
-  let code=localStorage.getItem('aua_premium');
-  if(!code) return true;
-  let used=parseInt(localStorage.getItem('used_'+code)||'0');
-  if(used>=3){ alert('❌ Бұл кодтың 3 видео лимиті бітті. Қайта 500₸ төлеңіз. WhatsApp: +7 708 241 88 36'); localStorage.removeItem('aua_premium'); updateLeft(); return false; }
-  localStorage.setItem('used_'+code, used+1);
-  updateLeft();
-  if(used+1>=3){ setTimeout(()=>alert('⚠️ 3 видео бітті. Қайта төлеу үшін WhatsApp-қа жазыңыз: +7 708 241 88 36'),500); }
-  return true;
-}
-updateLeft();
-
-// --- АУДИО ---
-let AC=null, masterMix=null;
-function initAudio(){
-  if(!AC){ AC=new (window.AudioContext||window.webkitAudioContext)(); masterMix=AC.createGain(); masterMix.connect(AC.destination); }
-  if(AC.state==='suspended') AC.resume();
-}
-function cleanText(t){ return t.replace(/→/g,' ').replace(/•/g,', ').replace(/₸/g,' теңге').replace(/%/g,' пайыз').replace(/\s+/g,' ').trim(); }
-function sceneTexts(){ let u4=val('u4'); return [val('u1'),val('u2'),val('u3'),u4+'. '+val('btnText')].map(cleanText); }
-function speakCommon(text){
-  speechSynthesis.cancel();
-  let u=new SpeechSynthesisUtterance(text); u.lang='kk-KZ'; u.rate=1.0; u.pitch=1.1;
-  let vs=speechSynthesis.getVoices();
-  let v=vs.find(x=>x.lang&&x.lang.toLowerCase().includes('kk'))||vs.find(x=>x.lang&&x.lang.includes('ru'));
-  if(v) u.voice=v;
-  speechSynthesis.speak(u);
-}
-// GIGGY - Айгүлдің дауысы, тек премиумға
-async function getGiggyClip(text){
-  if(giggyCache[text]) return giggyCache[text];
-  let res=await fetch(TTS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text,lang:'kk'})});
-  if(!res.ok) throw new Error('Giggy қате: '+res.status);
-  let buf=await res.arrayBuffer();
+const PL={beauty:"💅 Сұлулық салоны;✂️ Шаштараз;💈 Барбершоп;💆 Массаж;💄 Макияж шебері;💅 Тырнақ шебері;👁 Кірпік шебері;🧖 Косметолог;🌸 СПА орталығы;🪒 Эпиляция шебері;🧴 Шаш бояу шебері",food:"🍽 Мейрамхана;☕ Кафе;🥐 Наубайхана;🍰 Торт шебері;🍕 Пиццерия;🍔 Фастфуд;🍣 Суши бар;🍖 Ет өнімдері;🍵 Шайхана;🛵 Тамақ жеткізу;🍦 Балмұздақ;👨‍🍳 Үйге аспазшы;🥛 Сүт өнімдері;🥟 Қазақ асханасы",shop:"👗 Киім дүкені;👟 Аяқ киім дүкені;👜 Сөмке дүкені;💍 Зергерлік дүкен;🛒 Азық-түлік дүкені;📱 Телефон дүкені;💻 Компьютер дүкені;🧸 Ойыншық дүкені;💐 Гүл дүкені;🎁 Сыйлық дүкені;📚 Кітап дүкені;🛋 Жиһаз дүкені;🧴 Парфюмерия;👶 Балалар киімі;🕶 Оптика;🛍 Онлайн дүкен",health:"🏥 Клиника;🦷 Тіс дәрігері;💊 Дәріхана;👁 Көз дәрігері;🩺 Терапевт;🧒 Балалар дәрігері;🧠 Психолог;🗣 Логопед;🐾 Ветеринар;🔬 Лаборатория;🦴 Мануал терапия",edu:"🎓 Оқу орталығы;📖 Репетитор;🌍 Тіл курстары;🧒 Балабақша;🎨 Сурет мектебі;🎵 Музыка мектебі;🚘 Автомектеп;💻 Бағдарламалау курсы;📐 Математика курсы;♟ Шахмат мектебі;📝 Тестке дайындық",repair:"🏗 Құрылыс компаниясы;🔨 Пәтер жөндеу;🧱 Құрылыс материалдары;🪟 Терезе мен есік;🔌 Электрик;🚿 Сантехник;🪚 Ағаш шебері;🏠 Үй салу;🏛 Интерьер дизайнері;❄️ Кондиционер орнату;🛠 Техника жөндеу;🎨 Сылақшы мен бояушы",home:"🧹 Тазалау қызметі;👔 Химчистка;🧺 Кір жуу;🧵 Тігінші;👞 Аяқ киім жөндеу;🔐 Слесарь;🪴 Бақшашы;👵 Бала күтуші;🧰 Үй шебері;🐕 Ит серуендету",transport:"🚕 Такси;🚚 Жүк тасымалы;📦 Курьер;🚌 Жолаушы тасымалы;🛻 Эвакуатор;📦 Көшіру қызметі",auto:"🚗 Автосервис;🧽 Көлік жуу;🛞 Шиномонтаж;🚘 Автосалон;🔧 Көлік бөлшектері;🎨 Көлік бояу;🔋 Аккумулятор дүкені;🪟 Көлік әйнегі;🔊 Көлік аудио",events:"💍 Той ұйымдастыру;🎤 Тамада;📸 Фотограф;🎥 Видеограф;🎂 Мереке ұйымдастыру;🎈 Балалар аниматоры;🎶 Диджей;💐 Той безендіру;🏛 Банкет залы;🎭 Өнер үйірмесі;🎸 Музыкант",fitness:"💪 Фитнес клуб;🧘 Йога студиясы;🥊 Бокс клубы;💃 Би студиясы;🏊 Бассейн;⚽ Футбол академиясы;🏋 Жеке жаттықтырушы;🤸 Гимнастика;🥋 Күрес секциясы",digital:"💻 Сайт жасау;📱 Қолданба жасау;📣 SMM маркетинг;🖌 Графикалық дизайнер;🎬 Видео монтаж;🖨 Баспахана;🤖 Чат-бот жасау;🛡 IT қызметі;🧑‍💻 Фрилансер;📈 Таргет жарнама",business:"⚖️ Заңгер;🧾 Бухгалтер;🏦 Қаржы қызметі;🛡 Сақтандыру;🏠 Риелтор;💼 Бизнес кеңесші;📋 Аударма бюросы;🏢 Кадр агенттігі;📝 Нотариус;🏘 Жылжымайтын мүлік",production:"🌾 Егін шаруашылығы;🐄 Мал шаруашылығы;🐝 Бал ара шаруашылығы;🍅 Жылыжай;🏭 Өндіріс орны;🪵 Ағаш өңдеу;🧵 Тігін цехы;🌱 Көшет питомнигі;🐔 Құс фермасы;🧀 Ірімшік цехы",travel:"✈️ Туристік агенттік;🏨 Қонақ үй;🏕 Демалыс базасы;🧭 Гид;🚐 Экскурсия;🏡 Үй жалға беру;🎟 Билет агенттігі"};
+const PROFS=[];Object.keys(PL).forEach(k=>PL[k].split(';').forEach(x=>{const i=x.indexOf(' ');PROFS.push({ic:x.slice(0,i),name:x.slice(i+1),c:k});}));
+let profIdx=0, designIdx=0, curColors=['#e84393','#fd79a8'], curProf=PROFS[0];
+function buildDesigns(){const g=$('designGrid');g.innerHTML='';C[curProf.c].d.forEach((x,i)=>{const d=document.createElement('div');d.className='t'+(i===designIdx?' active':'');d.style.background='linear-gradient(180deg,'+x[1]+','+x[2]+')';d.textContent=(i+1)+'. '+x[0];d.onclick=()=>setDesign(i);g.appendChild(d);});}
+function applyDesign(){const x=C[curProf.c].d[designIdx];curColors=[x[1],x[2]];setAnim(x[3]);}
+function fillTexts(all){const c=C[curProf.c],t=c.t[duration];$('u1').value=t[0];$('u2').value=t[1];$('u3').value=t[2];$('u4').value=t[3];if(all){$('title').value=curProf.name.toUpperCase();$('btnText').value=c.btn;}}
+function renderProfs(){const q=($('profSearch').value||'').trim().toLowerCase();const box=$('profList');box.innerHTML='';Object.keys(C).forEach(k=>{const items=[];PROFS.forEach((p,i)=>{if(p.c===k && (!q||p.name.toLowerCase().indexOf(q)>-1)) items.push(i);});if(!items.length) return;const det=document.createElement('details');det.className='subacc';det.open=!!q||curProf.c===k;const sm=document.createElement('summary');sm.textContent=C[k].ic+' '+C[k].n+' ('+items.length+')';det.appendChild(sm);const g=document.createElement('div');g.className='grid';items.forEach(i=>{const d=document.createElement('div');d.className='t pf'+(PROFS[i]===curProf?' active':'');d.append(PROFS[i].ic,document.createElement('br'),PROFS[i].name);d.onclick=()=>setProf(i,true);g.appendChild(d);});det.appendChild(g);box.appendChild(det);});if(!box.children.length){const m=document.createElement('div');m.className='msg';m.textContent='Табылмады. Төменнен өз кәсібіңізді қосыңыз.';box.appendChild(m);}}
+function setProf(i,close){profIdx=i;curProf=PROFS[i];designIdx=0;buildDesigns();applyDesign();fillTexts(true);$('profSum').textContent=curProf.ic+' '+curProf.name;renderProfs();if(close)$('accProf').open=false;}
+function setDesign(i){designIdx=i;buildDesigns();applyDesign();}
+function addCustom(){const n=val('customName');if(!n) return;const k=$('customCat').value;PROFS.push({ic:C[k].ic,name:n,c:k});$('customName').value='';$('profSearch').value='';setProf(PROFS.length-1,true);}
+(function(){const s=$('customCat');Object.keys(C).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=C[k].ic+' '+C[k].n;s.appendChild(o);});})();
+let sndOn=true;try{sndOn=localStorage.getItem('aua4u_snd')!=='0';}catch(e){}
+function clickSound(kind){if(!sndOn||isRecording) return;try{initAudio();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();const f=kind==='sel'?880:(kind==='tick'?520:660);o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+0.07);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.12,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+0.13);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+0.14);}catch(e){}}
+$('sndToggle').checked=sndOn;$('sndToggle').addEventListener('change',e=>{sndOn=e.target.checked;try{localStorage.setItem('aua4u_snd',sndOn?'1':'0');}catch(err){}if(sndOn) clickSound('sel');});
+document.addEventListener('click',e=>{const el=e.target;if(!el.closest) return;if(el.closest('.sw')) return;if(el.closest('.t')) clickSound('sel');else if(el.closest('button')) clickSound('btn');else if(el.closest('summary')) clickSound('tick');});
+let AC=null, masterMix=null, analyser=null, anData=null, recDest=null;
+function initAudio(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();masterMix=AC.createGain();analyser=AC.createAnalyser();analyser.fftSize=128;analyser.smoothingTimeConstant=0.75;masterMix.connect(analyser);masterMix.connect(AC.destination);anData=new Uint8Array(analyser.frequencyBinCount);}if(AC.state==='suspended') AC.resume();}
+const elNodes={};
+function hookEl(id,gainVal){initAudio();let el=$(id);if(!elNodes[id]){let s=AC.createMediaElementSource(el);let g=AC.createGain();s.connect(g);g.connect(masterMix);elNodes[id]={s:s,g:g};}elNodes[id].g.gain.value=gainVal;return el;}
+function updateMusicVol(){if(elNodes.musicAudio) elNodes.musicAudio.g.gain.value=$('musicVol').value/100;}
+let mediaRec=null, recChunks=[], isRec=false, recBlob=null;
+async function toggleRec(){let btn=$('recBtn');if(!isRec){let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){$('recStatus').innerHTML='❌ Микрофонға рұқсат берілмеді.';return;}mediaRec=new MediaRecorder(stream);recChunks=[];mediaRec.ondataavailable=e=>recChunks.push(e.data);mediaRec.onstop=()=>{recBlob=new Blob(recChunks,{type:mediaRec.mimeType||'audio/webm'});let url=URL.createObjectURL(recBlob);$('recAudio').src=url;$('recStatus').innerHTML='✅ Жазылды!';$('voiceMode').value='rec';stream.getTracks().forEach(t=>t.stop());};mediaRec.start();isRec=true;btn.innerHTML='⏹️ Тоқтату';$('recStatus').innerHTML='<span class="rec-dot"></span> Жазылып жатыр...';}else{mediaRec.stop();isRec=false;btn.innerHTML='🎙️ Қайта жазу';}}
+function loadVoiceFile(e){let f=e.target.files[0];if(!f) return;$('voiceAudio').src=URL.createObjectURL(f);$('voiceMode').value='file';}
+function loadMusicFile(e){let f=e.target.files[0];if(!f) return;$('musicAudio').src=URL.createObjectURL(f);}
+function cleanText(t){return t.replace(/→/g,' ').replace(/•/g,', ').replace(/₸/g,' теңге').replace(/%/g,' пайыз').replace(/★/g,' ').replace(/\s+/g,' ').trim();}
+function sceneTexts(){let u4=val('u4');return [val('u1'),val('u2'),val('u3'),u4+(/[.!?]$/.test(u4)?' ':'. ')+val('btnText')].map(cleanText);}
+let clipCache={};
+async function getClip(text){
+  if(clipCache[text]) return clipCache[text];
+  const res=await fetch(TTS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text,lang:'kk'})});
+  if(!res.ok){let m='';try{m=await res.text();}catch(e){} throw new Error('TTS '+res.status+' '+m.slice(0,100));}
+  const ab=await res.arrayBuffer();
   initAudio();
-  let audioBuf=await AC.decodeAudioData(buf);
-  giggyCache[text]=audioBuf;
-  return audioBuf;
+  const buf=await AC.decodeAudioData(ab.slice(0));
+  clipCache[text]=buf;return buf;
 }
+function pickVoice(){if(!('speechSynthesis' in window)) return null;let vs=speechSynthesis.getVoices();return vs.find(v=>v.lang && v.lang.toLowerCase().replace('_','-').startsWith('kk'))||null;}
+function mkUtter(t){let u=new SpeechSynthesisUtterance(t);u.lang=VOICE_LANG;u.rate=VOICE_RATE;u.pitch=VOICE_PITCH;let v=pickVoice();if(v) u.voice=v;return u;}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=()=>{};speechSynthesis.getVoices();}
+let activeSrc=[];
+function stopAllVoice(){activeSrc.forEach(s=>{try{s.stop()}catch(e){}});activeSrc=[];if('speechSynthesis' in window) speechSynthesis.cancel();}
 async function previewVoice(){
+  initAudio();stopAllVoice();
   let code=localStorage.getItem('aua_premium');
-  let txt=sceneTexts().join('. ');
-  $('voiceStatus').innerText='⏳ Дауыс дайындалып жатыр...';
-  if(code){
-    try{
-      let clips=[];
-      for(let t of sceneTexts()){ clips.push(await getGiggyClip(t)); }
-      initAudio();
-      let time=AC.currentTime+0.2;
-      clips.forEach(b=>{ let s=AC.createBufferSource(); s.buffer=b; s.connect(AC.destination); s.start(time); time+=b.duration+0.4; });
-      $('voiceStatus').innerText='🔊 Айгүлдің дауысы оқып жатыр...';
-      return;
-    }catch(e){ $('voiceStatus').innerText='⚠️ Giggy істемей тұр: '+e.message+' | Уақытша тегін дауыс.';
-    }
-  } else {
-    $('voiceStatus').innerText='ℹ️ Әдемі дауыс үшін 500₸ төлеп, код енгіз. Әзірге тегін дауыс тыңдайсың.';
-  }
-  speakCommon(txt);
+  if(!code){$('voiceStatus').innerText='ℹ️ Айгүлдің дауысы үшін 500₸ төлеп код енгіз. Әзірге тегін дауыс:';sceneTexts().forEach(tx=>speechSynthesis.speak(mkUtter(tx)));return;}
+  $('voiceStatus').innerText='⏳ Айгүл дайындалып жатыр...';
+  try{let clips=await Promise.all(sceneTexts().map(getClip));let t=AC.currentTime+0.15;clips.forEach(b=>{let s=AC.createBufferSource();s.buffer=b;s.connect(masterMix);s.start(t);activeSrc.push(s);t+=b.duration+0.5;});$('voiceStatus').innerText='🔊 Айгүл оқып жатыр...';}
+  catch(e){$('voiceStatus').innerText='⚠️ Giggy қате: '+e.message+' | Giggy.ai-де кредит бар ма тексер.';console.log(e);}
 }
-async function playGiggyForVideo(){
-  let code=localStorage.getItem('aua_premium');
-  if(!code) return false;
-  try{
-    initAudio();
-    let time=AC.currentTime+0.3;
-    for(let t of sceneTexts()){
-      let b=await getGiggyClip(t);
-      let s=AC.createBufferSource(); s.buffer=b; s.connect(masterMix); s.start(time);
-      time+=b.duration+0.4;
-    }
-    return true;
-  }catch(e){ console.log('Giggy video қате:',e); return false; }
-}
-let mediaRec=null, recChunks=[], isRec=false;
-async function toggleRec(){
-  let btn=$('recBtn');
-  if(!isRec){
-    let stream=await navigator.mediaDevices.getUserMedia({audio:true});
-    mediaRec=new MediaRecorder(stream); recChunks=[];
-    mediaRec.ondataavailable=e=>recChunks.push(e.data);
-    mediaRec.onstop=()=>{ let url=URL.createObjectURL(new Blob(recChunks,{type:'audio/webm'})); $('recAudio').src=url; $('recStatus').innerHTML='✅ Жазылды!'; $('voiceMode').value='rec'; stream.getTracks().forEach(t=>t.stop()); };
-    mediaRec.start(); isRec=true; btn.innerHTML='⏹️ Тоқтату'; $('recStatus').innerHTML='🔴 Жазылып жатыр...';
-  } else { mediaRec.stop(); isRec=false; btn.innerHTML='🎙️ Қайта жазу'; }
-}
-function loadVoiceFile(e){ let f=e.target.files[0]; if(!f) return; $('voiceAudio').src=URL.createObjectURL(f); $('voiceMode').value='file'; }
-function loadMusicFile(e){ let f=e.target.files[0]; if(!f) return; $('musicAudio').src=URL.createObjectURL(f); }
-function getMixedStream(){
-  let canvas=$('c'); let cs=canvas.captureStream(30);
-  initAudio(); let dest=AC.createMediaStreamDestination();
-  let mode=$('voiceMode').value; let ve=null;
-  if(mode=='rec') ve=$('recAudio'); else if(mode=='file') ve=$('voiceAudio');
-  if(ve&&ve.src){ let s=AC.createMediaElementSource(ve); s.connect(dest); s.connect(AC.destination); ve.currentTime=0; ve.play(); }
-  let me=$('musicAudio');
-  if(me&&me.src){ let s=AC.createMediaElementSource(me); let g=AC.createGain(); g.gain.value=$('musicVol').value/100; s.connect(g); g.connect(dest); g.connect(AC.destination); me.currentTime=0; me.play(); }
-  return new MediaStream([...cs.getVideoTracks(), ...dest.stream.getAudioTracks()]);
-}
-function wrapText(text,x,y,maxW,lineH){ let words=text.split(' '); let line=''; let yy=y; for(let w of words){ let test=line+w+' '; if(ctx.measureText(test).width>maxW){ ctx.fillText(line,x,yy); line=w+' '; yy+=lineH; } else line=test; } ctx.fillText(line,x,yy); }
+function wrapText(text,x,y,maxW,lineH){let words=text.split(' ');let line='';let yy=y;for(let w of words){let test=line+w+' ';if(ctx.measureText(test).width>maxW){ctx.fillText(line,x,yy);line=w+' ';yy+=lineH;}else line=test;}ctx.fillText(line,x,yy);}
 function drawScene(){
-  let title=val('title')||'AUA 4U'; let u1=val('u1'), u2=val('u2'), u3=val('u3'), u4=val('u4'); let phone=val('phone'), btn=val('btnText');
-  let elapsed=(Date.now()-startTime)/1000; if(!isRecording&&previewMode) elapsed=(Date.now()/1000)%duration; if(elapsed>duration) elapsed=duration;
-  let progress=elapsed/duration; $('bar').style.width=(progress*100)+'%';
+  let title=val('title')||'AUA 4U';let u1=val('u1'),u2=val('u2'),u3=val('u3'),u4=val('u4');let phone=val('phone'),btn=val('btnText');
+  let elapsed=(Date.now()-startTime)/1000;if(!isRecording&&previewMode) elapsed=(Date.now()/1000)%duration;if(elapsed>duration) elapsed=duration;
+  let progress=elapsed/duration;$('bar').style.width=(progress*100)+'%';
   let scene=progress<0.25?1:progress<0.5?2:progress<0.75?3:4;
-  let anim=(elapsed%(duration/4))/(duration/4); let time=Date.now()/1000; let alpha=Math.min(1,anim*2.5); let yOff=(1-Math.min(1,anim*2))*60;
-  let c=colors[template]; let g=ctx.createLinearGradient(0,0,0,740);
-  if(scene==3){ g.addColorStop(0,'#FFD700'); g.addColorStop(1,'#FF9A00'); } else { g.addColorStop(0,c[0]); g.addColorStop(1,c[1]); }
-  ctx.fillStyle=g; ctx.fillRect(0,0,420,740);
-  particles.forEach(p=>{ p.y+=p.vy; if(p.y>740){p.y=0;p.x=Math.random()*420;} ctx.fillStyle=p.c; ctx.fillRect(p.x,p.y,p.s,p.s); });
-  ctx.textAlign='center'; ctx.globalAlpha=alpha;
-  if(scene==1){ ctx.fillStyle='white'; ctx.font='bold 52px sans-serif'; ctx.fillText(title,210,260+yOff); ctx.font='24px sans-serif'; wrapText(u1,210,330+yOff,360,32); ctx.fillStyle='#FFD700'; ctx.font='bold 20px sans-serif'; ctx.fillText('★ ★ ★',210,440+yOff); }
-  else if(scene==2){ ctx.fillStyle='white'; ctx.font='bold 32px sans-serif'; wrapText(u2,210,300+yOff,360,40); ctx.font='20px sans-serif'; ctx.fillText('📊 Бұл жай сөз емес, факт!',210,480+yOff); }
-  else if(scene==3){ ctx.fillStyle='#111'; ctx.font='bold 34px sans-serif'; wrapText(u3,210,300+yOff,360,42); ctx.font='bold 55px sans-serif'; ctx.fillText('⏰',210,500+yOff); }
-  else { ctx.fillStyle='white'; ctx.font='bold 28px sans-serif'; wrapText(u4,210,240+yOff,360,34); ctx.fillStyle='white'; ctx.fillRect(50,400,320,80); ctx.fillStyle='#111'; ctx.font='bold 24px sans-serif'; ctx.fillText(btn,210,450+yOff); ctx.fillStyle='white'; ctx.font='bold 24px sans-serif'; ctx.fillText(phone,210,530+yOff); ctx.font='18px sans-serif'; ctx.fillText('Қазір жаз!',210,575+yOff); }
+  let anim=(elapsed%(duration/4))/(duration/4);let time=Date.now()/1000;let alpha=Math.min(1,anim*2.5);let yOff=(1-Math.min(1,anim*2))*60;
+  let g=ctx.createLinearGradient(0,0,0,740);
+  if(scene==3){g.addColorStop(0,'#FFD700');g.addColorStop(1,'#FF9A00');}else{g.addColorStop(0,curColors[0]);g.addColorStop(1,curColors[1]);}
+  ctx.fillStyle=g;ctx.fillRect(0,0,420,740);
+  particles.forEach(p=>{p.y+=p.vy;if(p.y>740){p.y=0;p.x=Math.random()*420;}ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s);});
+  // анимация элементтері
+  let ax=210+Math.sin(time*2)*20, ay=120;
+  ctx.font='28px sans-serif';ctx.textAlign='center';
+  if(animType==1) ctx.fillText('🎉 🎊 ✨',ax,ay);
+  else if(animType==2) ctx.fillText('🏀',210,ay+Math.abs(Math.sin(time*4))*30);
+  else if(animType==3) ctx.fillText('🎆 ✨ 🎇',ax,ay);
+  else if(animType==4) ctx.fillText('💖 💕 💖',ax,ay);
+  else if(animType==5) ctx.fillText('⭐ ✨ ⭐',ax,ay);
+  else ctx.fillText('🌊 ~~~ 🌊',ax,ay);
+  ctx.globalAlpha=alpha;
+  if(scene==1){ctx.fillStyle='white';ctx.font='bold 52px sans-serif';ctx.fillText(title,210,260+yOff);ctx.font='24px sans-serif';wrapText(u1,210,330+yOff,360,32);ctx.fillStyle='#FFD700';ctx.font='bold 20px sans-serif';ctx.fillText('★ ★ ★',210,440+yOff);}
+  else if(scene==2){ctx.fillStyle='white';ctx.font='bold 32px sans-serif';wrapText(u2,210,300+yOff,360,40);ctx.font='20px sans-serif';ctx.fillText('📊 Бұл жай сөз емес, факт!',210,480+yOff);}
+  else if(scene==3){ctx.fillStyle='#111';ctx.font='bold 34px sans-serif';wrapText(u3,210,300+yOff,360,42);ctx.font='bold 55px sans-serif';ctx.fillText('⏰',210,500+yOff);}
+  else{ctx.fillStyle='white';ctx.font='bold 28px sans-serif';wrapText(u4,210,240+yOff,360,34);ctx.fillStyle='white';ctx.fillRect(50,400,320,80);ctx.fillStyle='#111';ctx.font='bold 24px sans-serif';ctx.fillText(btn,210,450+yOff);ctx.fillStyle='white';ctx.font='bold 24px sans-serif';ctx.fillText(phone,210,530+yOff);ctx.font='18px sans-serif';ctx.fillText('Қазір жаз!',210,575+yOff);}
   ctx.globalAlpha=1;
-  for(let x=0;x<420;x+=8){ let h=Math.abs(Math.sin(x/18+time*3))*12+3; ctx.fillStyle='rgba(255,255,255,.35)'; ctx.fillRect(x,695-h/2,5,h); }
-  ctx.fillStyle='rgba(255,255,255,.3)'; ctx.fillRect(40,715,340,5); ctx.fillStyle='#FFD700'; ctx.fillRect(40,715,340*progress,5);
+  // эквалайзер
+  if(analyser&&anData){analyser.getByteFrequencyData(anData);for(let i=0;i<40;i++){let h=anData[i]/255*18+3;ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillRect(20+i*9.5,695-h,6,h);}}
+  else{for(let x=0;x<420;x+=8){let h=Math.abs(Math.sin(x/18+time*3))*12+3;ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(x,695-h/2,5,h);}}
+  ctx.fillStyle='rgba(255,255,255,.3)';ctx.fillRect(40,715,340,5);ctx.fillStyle='#FFD700';ctx.fillRect(40,715,340*progress,5);
   requestAnimationFrame(drawScene);
 }
-startTime=Date.now(); drawScene();
+setProf(0,false);startTime=Date.now();drawScene();
 async function startRecord(){
   if(!useOneVideo()) return;
-  previewMode=false; isRecording=true; startTime=Date.now();
-  // Дауыс: премиум болса Giggy (Айгүл), болмаса браузер
-  if($('voiceMode').value=='tts'){
-    let isPremium=localStorage.getItem('aua_premium');
-    if(isPremium){
-      let ok=await playGiggyForVideo();
-      if(!ok) speakCommon(sceneTexts()[0]);
-    } else {
-      speakCommon(sceneTexts()[0]);
+  previewMode=false;isRecording=true;startTime=Date.now();
+  initAudio();stopAllVoice();
+  let mode=$('voiceMode').value;
+  // Айгүлдің дауысы тек премиумға, видеоға да жазылады
+  if(mode=='tts'){
+    let code=localStorage.getItem('aua_premium');
+    if(code){
+      try{
+        let clips=await Promise.all(sceneTexts().map(getClip));
+        let t=AC.currentTime+0.3;
+        clips.forEach(b=>{let s=AC.createBufferSource();s.buffer=b;s.connect(masterMix);s.start(t);activeSrc.push(s);t+=b.duration+0.5;});
+      }catch(e){$('recMsg').innerText='⚠️ Giggy қате: '+e.message+' | Браузер дауысымен жазылады.';sceneTexts().forEach(tx=>speechSynthesis.speak(mkUtter(tx)));}
+    }else{
+      sceneTexts().forEach(tx=>speechSynthesis.speak(mkUtter(tx)));
     }
+  } else if(mode=='rec' && recBlob){
+    let el=$('recAudio');hookEl('recAudio',1);el.currentTime=0;el.play();
+  } else if(mode=='file' && $('voiceAudio').src){
+    let el=$('voiceAudio');hookEl('voiceAudio',1);el.currentTime=0;el.play();
   }
-  let combined=getMixedStream();
+  if($('musicAudio').src){let el=$('musicAudio');hookEl('musicAudio',$('musicVol').value/100);el.currentTime=0;el.play();}
+  let canvas=$('c');let cs=canvas.captureStream(30);
+  recDest=AC.createMediaStreamDestination();masterMix.connect(recDest);
+  let combined=new MediaStream([...cs.getVideoTracks(),...recDest.stream.getAudioTracks()]);
   let rec=new MediaRecorder(combined,{mimeType:'video/webm'});
-  let chunks=[]; rec.ondataavailable=e=>chunks.push(e.data);
+  let chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
   rec.onstop=()=>{
     let blob=new Blob(chunks,{type:'video/webm'});
-    let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='aua4u-reklama-'+duration+'sec.webm'; a.click();
-    ['recAudio','voiceAudio','musicAudio'].forEach(id=>{let el=$(id); if(el) el.pause();});
-    speechSynthesis.cancel(); if(AC) AC.close(); AC=null;
-    isRecording=false; previewMode=true; startTime=Date.now();
-    $('recMsg').innerText='✅ Дайын! Видео жүктелді.';
-    updateLeft();
+    let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aua4u-reklama-'+duration+'sec.webm';a.click();
+    ['recAudio','voiceAudio','musicAudio'].forEach(id=>{let el=$(id);if(el) el.pause();});
+    stopAllVoice();speechSynthesis.cancel();
+    try{masterMix.disconnect(recDest);}catch(e){}
+    isRecording=false;previewMode=true;startTime=Date.now();
+    $('recMsg').innerText='✅ Дайын! Видео жүктелді.';updateLeft();
   };
-  rec.start(); setTimeout(()=>rec.stop(),duration*1000);
-  $('recMsg').innerText=duration+' секунд жазылып жатыр...';
-  updateLeft();
+  rec.start();setTimeout(()=>rec.stop(),duration*1000);
+  $('recMsg').innerText=duration+' секунд жазылып жатыр...';updateLeft();
 }
 </script>
 </body>
