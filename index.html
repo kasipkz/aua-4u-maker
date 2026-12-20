@@ -1,35 +1,57 @@
-<!-- 🤖 ОРТАҚ РОБОТ ДАУЫС - ОСЫ ЖЕРДЕ БОЛАДЫ -->
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KasipKZ - Жарнама жасау</title>
+<style>
+body{background:#1a1a2e;color:white;font-family:sans-serif;padding:12px;margin:0}
+.box{background:#2a2a3e;border-radius:16px;padding:16px;margin-bottom:12px}
+input,select{width:100%;padding:12px;border-radius:12px;border:none;margin:8px 0;font-size:16px;box-sizing:border-box}
+button{width:100%;padding:14px;border:none;border-radius:30px;font-size:16px;font-weight:bold;margin:8px 0}
+.green{background:#00b894;color:white}
+.blue{background:#0984e3;color:white}
+label{font-size:14px;opacity:.8}
+</style></head><body>
+
+<h2>🎬 KasipKZ - Жарнама жасау</h2>
+
+<!-- 1 -->
 <div class="box">
-  <b>🤖 Ортақ робот дауыс</b>
-  <p style="font-size:13px;opacity:.7">Бәріне бірдей дауыс. Key, ID керек емес.</p>
-
-  <label>Робот айтатын мәтін:</label>
-  <input id="commonText" value="Сәлем! Мен Айданамын. Күніне үш сағат уақытыңды үнемдеймін. Тек бүгін тегін! Қазір жаз!">
-
-  <button onclick="playCommonVoice()" style="background:#00b894;color:white">🔊 Ортақ дауысты тыңдау</button>
-  <audio id="commonAudio" controls style="width:100%;margin-top:8px"></audio>
+<b>1. Мәтін / Шаблон:</b>
+<input id="adText" value="Сәлем! Мен Айданамын. Күніне үш сағат уақытыңды үнемдеймін. Тек бүгін тегін! Қазір жаз!">
 </div>
 
-<script>
-// Ортақ дауыс - Giggy-ден алған сенің дауысың
-// Бұл аудионы Giggy-ден бір рет жүктеп алып, сайтқа саламыз
-// Қазір уақытша браузердің қазақша дауысымен жұмыс істейді - кілтсіз, қатесіз
-function playCommonVoice(){
-  let txt = document.getElementById('commonText').value;
-  // Егер ортақ дайын аудио салынған болса, соны ойнатады
-  let a = document.getElementById('commonAudio');
-  if(a.src && a.src.includes('common-voice')){
-    a.currentTime = 0; a.play(); return;
-  }
-  // Болмаса - браузердің тегін қазақша дауысы
-  let u = new SpeechSynthesisUtterance(txt);
-  u.lang = 'kk-KZ';
-  u.rate = 1.0;
-  u.pitch = 1.1;
-  let voices = speechSynthesis.getVoices();
-  let kk = voices.find(v=>v.lang.includes('kk')) || voices.find(v=>v.lang.includes('ru'));
-  if(kk) u.voice = kk;
-  speechSynthesis.cancel();
-  speechSynthesis.speak(u);
-}
-</script>
+<!-- 2 -->
+<div class="box">
+<b>2. Дайын аудио жүктеу:</b><br>
+<label>Өз дауысыңды жүкте:</label>
+<input type="file" id="myAudio" accept="audio/*">
+</div>
+
+<!-- 3 - ОСЫ ЖЕРДЕ ОРТАҚ РОБОТ ДАУЫС БОЛАДЫ -->
+<div class="box">
+<b>3. 🤖 Ортақ Робот Дауыс - Бәріне бірдей</b><br>
+<label>Робот айтатын мәтін:</label>
+<input id="robotText" value="Сәлем! Мен Айданамын. Күніне үш сағат уақытыңды үнемдеймін. Тек бүгін тегін! Қазір жаз!">
+<button class="green" onclick="makeCommonVoice()">🤖 Ортақ дауысты жасау</button>
+<div id="voiceStatus" style="font-size:13px;margin:6px 0"></div>
+<audio id="robotAudio" controls style="width:100%"></audio>
+<p style="font-size:12px;opacity:.6">Дауыс: Ортақ (051a...) - бәріне бірдей. Key / ID жазудың қажеті жоқ.</p>
+</div>
+
+<!-- ҚАЙ ДАУЫС ВИДЕОҒА ЖАЗЫЛСЫН? -->
+<div class="box">
+<label>Қай дауыс видеоға жазылсын?</label>
+<select id="voiceForVideo">
+<option value="common">🤖 Ортақ робот дауыс (051a...)</option>
+<option value="my">🎤 Менің жүктеген аудиом</option>
+<option value="none">🔇 Дауыссыз</option>
+</select>
+</div>
+
+<!-- МУЗЫКА -->
+<div class="box">
+<b>🎵 Өз музыкаңды жүкте:</b><br>
+<input type="file" id="musicFile" accept="audio/*">
+</div>
+
+<button class="blue" onclick="makeVideo()">🎬 Видео жасау</button>
+<video id="outVideo" controls style="width:100%;border
