@@ -75,6 +75,8 @@ details.subacc>.grid{padding-bottom:10px}
 <div style="display:flex;gap:8px;align-items:center;background:#1e1e2e;padding:12px;border-radius:16px"><button onclick="seekVideo(-10)" style="flex:1;background:#333;color:#fff;padding:12px;border:none;border-radius:50px;font-weight:bold">⏪ -10 сек</button><button id="playBtn" onclick="togglePlay()" style="flex:1.5;background:#FFD700;color:#000;padding:14px;border:none;border-radius:50px;font-weight:900;font-size:18px">▶️ БАСТАУ</button><button onclick="seekVideo(10)" style="flex:1;background:#333;color:#fff;padding:12px;border:none;border-radius:50px;font-weight:bold">+10 сек ⏩</button></div>
 <input type="range" id="videoScrub" min="0" max="60" value="0" step="0.5" oninput="scrubVideo(this.value)" style="width:100%;margin:8px 0"><div style="text-align:center;font-size:12px;color:#aaa">👆 Осы жолақты қолмен жылжытып, видеоны өзің баста</div>
 <div style="background:#1e1e2e;padding:12px;border-radius:16px;margin:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button id="micBtn2" onclick="toggleRec()" style="flex:1;background:#e84393;color:white;padding:12px;border:none;border-radius:50px;font-weight:bold">🎙️ ДИКТАФОН</button><div id="recStatus2" style="flex:1;font-size:13px">Диктофон дайын</div><audio id="recAudio2" controls style="flex:1;min-width:140px"></audio></div>
+<button class="b1" style="background:#00b894;color:#fff" onclick="startAutoMontage()">✂️ АВТО МОНТАЖ - Дайын дауысымды видеоға салу</button>
+<div id="montageMsg" style="font-size:13px;text-align:center;color:#00ff88;margin-top:6px"></div>
 <button class="b1" onclick="startVideoWithMic()">🎬🎙️ ВИДЕО + ДИКТАФОН БІРГЕ</button>
 <button class="b1" onclick="startRecord()">🎬 ВИДЕО ЖАСАУ - ДАУЫСЫМЕН БІРГЕ</button>
 <div id="recMsg" class="msg"></div>
@@ -276,7 +278,6 @@ async function startVideoWithMic(){
   setTimeout(()=>{startRecord();},300);
   setTimeout(()=>{if(micRec && micRec.state==='recording') micRec.stop();},duration*1000);
 }
-// === КАРАОКЕ - БАЯУЛАТЫЛҒАН ===
 let isPaused=true, karaokeTimer=null;
 let karaokeWords=[], karaokeIdx=0;
 function startKaraoke(){
@@ -353,6 +354,49 @@ setInterval(()=>{
     document.getElementById('videoScrub').value=el;
   }
 },500);
+// === АВТО МОНТАЖ ===
+async function startAutoMontage(){
+  if(!recBlob){alert('Алдымен диктофонмен дауысыңды жаз! 🎙️');return;}
+  let msg=document.getElementById('montageMsg');
+  msg.innerText='⏳ Дауысың өлшеніп жатыр...';
+  initAudio();
+  let url=URL.createObjectURL(recBlob);
+  let tmpAudio=new Audio(url);
+  await new Promise(res=>{ tmpAudio.onloadedmetadata=()=>res(); });
+  let audioDur=tmpAudio.duration;
+  msg.innerText='✅ Дауысың: '+Math.round(audioDur)+' сек. Видео сол ұзақтыққа келтіріліп жатыр...';
+  duration=Math.round(audioDur);
+  document.getElementById('videoScrub').max=duration;
+  let allText=val('u1')+' '+val('u2')+' '+val('u3')+' '+val('u4');
+  let wordCount=allText.split(' ').length;
+  previewMode=false; isRecording=true; startTime=Date.now();
+  stopAllVoice();
+  let el=$('recAudio');
+  hookEl('recAudio',1); el.currentTime=0; el.play();
+  if($('musicAudio').src){ let m=$('musicAudio'); hookEl('musicAudio',$('musicVol').value/100); m.currentTime=0; m.play(); }
+  isPaused=false;
+  startKaraoke();
+  let canvas=$('c');
+  let cs=canvas.captureStream(30);
+  recDest=AC.createMediaStreamDestination();
+  masterMix.connect(recDest);
+  let combined=new MediaStream([...cs.getVideoTracks(),...recDest.stream.getAudioTracks()]);
+  let rec=new MediaRecorder(combined,{mimeType:'video/webm'});
+  let chunks=[]; rec.ondataavailable=e=>chunks.push(e.data);
+  rec.onstop=()=>{
+    let blob=new Blob(chunks,{type:'video/webm'});
+    let a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='aua4u-auto-montaj.webm'; a.click();
+    ['recAudio','musicAudio'].forEach(id=>{let e2=$(id); if(e2) e2.pause();});
+    try{masterMix.disconnect(recDest);}catch(e){}
+    isRecording=false; previewMode=true; startTime=Date.now();
+    msg.innerText='✅ Дайын! Авто монтаж жасалды! Видео жүктелді.';
+  };
+  rec.start();
+  setTimeout(()=>rec.stop(), audioDur*1000);
+  msg.innerText='🔴 Авто монтаж жүріп жатыр... '+Math.round(audioDur)+' сек күт';
+}
 </script>
 </body>
 </html>
