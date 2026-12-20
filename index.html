@@ -82,14 +82,15 @@ details.subacc>.grid{padding-bottom:10px}
 <div id="montageMsg" style="font-size:13px;text-align:center;color:#00ff88;margin-top:6px"></div>
 <div id="recMsg" class="msg"></div>
 <div id="previewBox" style="display:none;background:#000;padding:12px;border-radius:16px;margin-top:12px"><b>👀 Дайын видеоны қарап ал:</b><video id="finalPreview" controls playsinline style="width:100%;border-radius:12px;margin-top:8px;background:#000"></video>
-<div style="background:#1e1e2e;padding:12px;border-radius:12px;margin-top:10px"><b>🎚️ Қолмен теңестіру:</b><br>
+<div style="background:#1e1e2e;padding:12px;border-radius:12px;margin-top:10px"><b>🎚️ Қолмен теңестіру - Дауыс + Мәтін:</b><br>
 <label>🎬 Видео жылдамдығы: <b id="vSpeedLabel">1.0x</b></label>
 <input type="range" id="videoSpeedSync" min="0.5" max="2" step="0.1" value="1" oninput="syncPreview()"><span style="font-size:12px;color:#aaa">Видео дауыстан қалып бара жатса - баяулат, озып кетсе - жылдамдат</span><br><br>
 <label>🎙️ Аудио жылдамдығы: <b id="aSpeedLabel">1.0x</b></label>
 <input type="range" id="audioSpeedSync" min="0.5" max="2" step="0.1" value="1" oninput="syncPreview()"><span style="font-size:12px;color:#aaa">Дауыс видеодан қалып бара жатса - жылдамдат, озып кетсе - баяулат</span><br><br>
 <label>⏱️ Дауысты жылжыту: <b id="offsetLabel">0 сек</b></label>
 <input type="range" id="audioOffset" min="-5" max="5" step="0.5" value="0" oninput="syncPreview()"><span style="font-size:12px;color:#aaa">Дауыс ерте шығып жатса +, кеш шығып жатса -</span></div>
-<button onclick="downloadFinalVideo()" style="background:#FFD700;color:#000;font-size:18px;padding:16px;margin-top:10px">⬇️ ДАЙЫН БОЛДЫ - ЖҮКТЕУ</button>
+<div style="display:flex;gap:8px;margin-top:10px"><button onclick="checkVideo()" style="flex:1;background:#fff;color:#000;padding:14px">👀 КӨРУ / ТЕКСЕРУ</button><button onclick="downloadFinalVideo()" id="downloadBtn" style="flex:1;background:#FFD700;color:#000;padding:14px;opacity:.4">⬇️ ЖҮКТЕУ</button></div>
+<div id="checkMsg" style="font-size:13px;text-align:center;color:#FFD700;margin-top:8px">Алдымен КӨРУ басып, тексеріп ал!</div>
 <button onclick="redoMontage()" style="background:#333;color:#fff;padding:12px">🔄 Қайта монтаж жасау</button></div>
 </div>
 <script>
@@ -312,7 +313,7 @@ setInterval(()=>{
     document.getElementById('videoScrub').value=el;
   }
 },500);
-// === АЛДЫН АЛА ҚАРАУ + ҚОЛМЕН ТЕҢЕСТІРУ ===
+// === АЛДЫН АЛА ҚАРАУ + КӨРУ / ЖҮКТЕУ - БІРДЕН ЖҮКТЕЛМЕЙДІ ===
 let finalBlob=null;
 function syncPreview(){
   let v=parseFloat(document.getElementById('videoSpeedSync').value);
@@ -330,15 +331,32 @@ function showPreview(blob){
   let pv=document.getElementById('finalPreview');
   pv.src=URL.createObjectURL(blob);
   document.getElementById('previewBox').style.display='block';
+  document.getElementById('downloadBtn').style.opacity='.4';
+  document.getElementById('checkMsg').innerText='Алдымен КӨРУ басып, тексеріп ал!';
   document.getElementById('previewBox').scrollIntoView({behavior:'smooth'});
-  document.getElementById('montageMsg').innerText='👀 Алдымен қарап ал! Ұнамаса жүгірткімен теңестір, сосын жүкте!';
+  document.getElementById('montageMsg').innerText='👀 Дайын! Бірден жүктелмейді. Алдымен КӨРУ басып тексер!';
+}
+function checkVideo(){
+  let pv=document.getElementById('finalPreview');
+  if(!pv.src){ alert('Алдымен АВТО МОНТАЖ жаса!'); return; }
+  pv.currentTime=0; pv.play();
+  document.getElementById('checkMsg').innerText='👀 Қарап жатырсың... Дауыс мәтінге дәл келді ме? Караокеге қара!';
+  isPaused=false; startKaraoke();
+  pv.onpause=()=>{ isPaused=true; clearInterval(karaokeTimer); };
+  pv.onended=()=>{
+    document.getElementById('downloadBtn').style.opacity='1';
+    document.getElementById('checkMsg').innerText='✅ Көрдің! Енді ұнаса ЖҮКТЕУ бас, ұнамаса жүгірткімен теңестіріп, Қайта монтаж жаса!';
+  };
 }
 function downloadFinalVideo(){
   if(!finalBlob){ alert('Алдымен АВТО МОНТАЖ жаса!'); return; }
+  if(document.getElementById('downloadBtn').style.opacity!='1'){
+    if(!confirm('Видеоны әлі толық көрмедің! Тексермей жүктейсің бе?')) return;
+  }
   let a=document.createElement('a');
   a.href=URL.createObjectURL(finalBlob);
   a.download='aua4u-daiyn-video.webm'; a.click();
-  document.getElementById('montageMsg').innerText='✅ Жүктелді!';
+  document.getElementById('checkMsg').innerText='✅ Жүктелді!';
 }
 function redoMontage(){
   document.getElementById('previewBox').style.display='none';
@@ -358,8 +376,7 @@ async function startAutoMontage(){
     try{
       let clips=await Promise.all(sceneTexts().map(getClip));
       let totalDur=0; clips.forEach(b=>{ totalDur+=b.duration+0.4; });
-      // Видео жылдамдығы қолмен теңестірілген
-      duration=Math.max(30, Math.round(totalDur / vSync));
+      duration=Math.max(60, Math.round(totalDur / vSync));
       document.getElementById('videoScrub').max=duration;
       msg.innerText='✅ Айгүл дауысы: '+Math.round(totalDur)+' сек. Монтаж жүріп жатыр...';
       previewMode=false; isRecording=true; startTime=Date.now();
@@ -394,9 +411,7 @@ async function startAutoMontage(){
   let audioDur=60;
   if(useBlob){ let url=URL.createObjectURL(useBlob); let tmp=new Audio(url); await new Promise(res=>{ tmp.onloadedmetadata=()=>res(); }); audioDur=tmp.duration; }
   else if(useElId){ let tmp=$(useElId); audioDur=tmp.duration||60; }
-  // Видео жылдамдығы + аудио жылдамдығы қолмен теңестірілген
-  duration=Math.max(30, Math.round((audioDur/aSync) / vSync));
-  if(duration<60) duration=60;
+  duration=Math.max(60, Math.round((audioDur/aSync) / vSync));
   document.getElementById('videoScrub').max=duration;
   previewMode=false; isRecording=true; startTime=Date.now();
   let el=$(useElId); hookEl(useElId,1); el.playbackRate=aSync; el.currentTime=0;
