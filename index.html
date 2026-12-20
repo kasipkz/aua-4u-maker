@@ -43,22 +43,24 @@ details.subacc>.grid{padding-bottom:10px}
 .ai{display:inline-block;font-size:22px}
 .hop{animation:hop .8s infinite}.pop{animation:pop 1s infinite}.beat{animation:beat .9s infinite}.twk{animation:twk 1.2s infinite}.fall{animation:fall 1.4s infinite}.wav{animation:wav 1.2s infinite}
 @keyframes hop{50%{transform:translateY(-8px)}}@keyframes pop{50%{transform:scale(1.4) rotate(12deg)}}@keyframes beat{30%{transform:scale(1.35)}60%{transform:scale(1)}}@keyframes twk{50%{transform:rotate(25deg) scale(1.25);opacity:.6}}@keyframes fall{0%{transform:translateY(-8px);opacity:.3}60%{opacity:1}100%{transform:translateY(5px);opacity:.3}}@keyframes wav{50%{transform:translateX(7px)}}
-/* === ЖАҢА: ОҢ ЖАҚТАҒЫ ВЕРТИКАЛЬ БАСПАУ === */
-#sideControl{position:fixed;right:10px;top:50%;transform:translateY(-50%);width:58px;height:320px;background:#fff;border-radius:30px;display:flex;flex-direction:column;align-items:center;padding:12px 0;z-index:999;box-shadow:0 8px 25px rgba(0,0,0,.4);color:#000}
+/* === КІШКЕНТАЙ БАТЫРМА - ЭКРАНДЫ ЖАППАЙДЫ === */
+#miniBtn{position:fixed;right:10px;top:50%;transform:translateY(-50%);width:48px;height:48px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;z-index:1001;box-shadow:0 4px 12px rgba(0,0,0,.4);cursor:pointer}
+#miniLabel{position:absolute;top:-6px;right:-4px;background:#000;color:#fff;font-size:10px;padding:2px 5px;border-radius:10px}
+#sideControl{position:fixed;right:10px;top:50%;transform:translateY(-50%);width:58px;height:320px;background:#fff;border-radius:30px;display:none;flex-direction:column;align-items:center;padding:12px 0;z-index:1000;box-shadow:0 8px 25px rgba(0,0,0,.4);color:#000}
+#sideControl.open{display:flex}
 #trackWrap{flex:1;display:flex;justify-content:center;align-items:center;position:relative;width:100%}
 #track{width:12px;height:100%;background:#e8e8e8;border-radius:99px;position:relative;overflow:hidden}
 #fill{position:absolute;bottom:0;left:0;width:100%;background:#00c853;height:33%}
 #speedRange{position:absolute;width:200px;height:50px;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;z-index:2}
 #speedRange::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;background:#00c853;border-radius:12px;border:3px solid #fff}
-#speedLabel{position:fixed;right:84px;top:50%;transform:translateY(-50%);background:#000;color:#fff;padding:8px 12px;border-radius:10px;font-weight:900;z-index:999;font-size:14px}
-#panel2{position:fixed;right:80px;top:50%;transform:translateY(-50%);background:#fff;color:#000;width:230px;padding:14px;border-radius:16px;display:none;z-index:1000}
+#panel2{position:fixed;right:80px;top:50%;transform:translateY(-50%);background:#fff;color:#000;width:230px;padding:14px;border-radius:16px;display:none;z-index:1002}
 #panel2 button{width:100%;padding:10px;margin-top:8px;border:none;border-radius:10px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
-<!-- ЖАҢА: БАСПАУ -->
-<div id="speedLabel">1.0x</div>
-<div id="sideControl"><div>🔊</div><div id="trackWrap"><div id="track"><div id="fill"></div></div><input type="range" id="speedRange" min="0.5" max="2" step="0.1" value="1"></div><div>🎵</div><div style="margin-top:8px;cursor:pointer" onclick="togglePanel2()">⚙️</div></div>
+<!-- КІШКЕНТАЙ БАТЫРМА -->
+<div id="miniBtn" onclick="toggleSide()">⚙️<span id="miniLabel">1.0x</span></div>
+<div id="sideControl"><div style="text-align:center;cursor:pointer" onclick="toggleSide()">✖️</div><div>🔊</div><div id="trackWrap"><div id="track"><div id="fill"></div></div><input type="range" id="speedRange" min="0.5" max="2" step="0.1" value="1"></div><div>🎵</div><div style="margin-top:8px;cursor:pointer" onclick="togglePanel2()">⚙️</div></div>
 <div id="panel2"><b>⚙️ Видео баптауы</b><p style="font-size:13px;color:#666;margin:6px 0">Дауыс өзгермейді. Тек видео жылдамдығы.</p><button style="background:#e8f5e9" onclick="setSpeed(0.5)">🐢 Баяу - 0.5x</button><button style="background:#e3f2fd" onclick="setSpeed(1)">▶️ Орташа - 1.0x</button><button style="background:#fff3e0" onclick="setSpeed(1.5)">🐇 Тез - 1.5x</button><button style="background:#f3e5f5" onclick="setSpeed(2)">⚡ Өте тез - 2x</button><label style="display:flex;gap:8px;margin-top:10px;font-size:13px;font-weight:700"><input type="checkbox" id="autoSync" checked> ✅ Дауысқа қарай автоматты</label></div>
 
 <div class="head">
@@ -238,13 +240,19 @@ async function startRecord(){
   rec.start();setTimeout(()=>rec.stop(),duration*1000);
   $('recMsg').innerText=duration+' секунд жазылып жатыр...';updateLeft();
 }
-// === ЖАҢА: ВЕРТИКАЛЬ ЖЫЛДАМДЫҚ БАСПАУ ===
+// === КІШКЕНТАЙ БАТЫРМА ===
 let videoSpeed=1;
+function toggleSide(){
+  let s=document.getElementById('sideControl');
+  let m=document.getElementById('miniBtn');
+  if(s.classList.contains('open')){s.classList.remove('open');m.style.display='flex';}
+  else{s.classList.add('open');m.style.display='none';}
+}
 function togglePanel2(){let p=document.getElementById('panel2');p.style.display=p.style.display==='block'?'none':'block';}
 function setSpeed(v){
   videoSpeed=v;
   document.getElementById('speedRange').value=v;
-  document.getElementById('speedLabel').innerText=v.toFixed(1)+'x';
+  document.getElementById('miniLabel').innerText=v.toFixed(1)+'x';
   document.getElementById('fill').style.height=((v-0.5)/1.5*100)+'%';
   duration=Math.round(60/v);
 }
