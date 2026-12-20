@@ -40,7 +40,6 @@ details.subacc{background:rgba(255,255,255,.05);border-radius:12px;margin:8px 0;
 details.subacc>summary{padding:11px 0;font-size:13px;font-weight:bold;cursor:pointer}
 details.subacc>.grid{padding-bottom:10px}
 .pf{font-size:11px;padding:10px 6px;background:#2b2b44}
-.ai{display:inline-block;font-size:22px}
 #miniBtn{position:fixed;right:10px;top:50%;transform:translateY(-50%);width:48px;height:48px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;z-index:1001;box-shadow:0 4px 12px rgba(0,0,0,.4);cursor:pointer}
 #miniLabel{position:absolute;top:-6px;right:-4px;background:#000;color:#fff;font-size:10px;padding:2px 5px;border-radius:10px}
 #sideControl{position:fixed;right:10px;top:50%;transform:translateY(-50%);width:58px;height:320px;background:#fff;border-radius:30px;display:none;flex-direction:column;align-items:center;padding:12px 0;z-index:1000;box-shadow:0 8px 25px rgba(0,0,0,.4);color:#000}
@@ -64,7 +63,7 @@ details.subacc>.grid{padding-bottom:10px}
 <details class="acc" open><summary><span>🎨 Дизайн</span></summary><div class="in"><div class="grid" id="designGrid"></div></div></details>
 <details class="acc"><summary><span>✨ Мәтін анимациясы</span></summary><div class="in"><div class="grid"><div class="t active" id="a1" onclick="setAnim(1)" style="background:#6a11cb">⬆️<br>Төменнен көтерілу</div><div class="t" id="a2" onclick="setAnim(2)" style="background:#FF6B00">🔍<br>Үлкейіп шығу</div><div class="t" id="a3" onclick="setAnim(3)" style="background:#00b894">✨<br>Баяу анықталу</div><div class="t" id="a4" onclick="setAnim(4)" style="background:#e84393">⬅️<br>Солдан кіру</div><div class="t" id="a5" onclick="setAnim(5)" style="background:#0984e3">⬇️<br>Жоғарыдан түсу</div><div class="t" id="a6" onclick="setAnim(6)" style="background:#111">⏸️<br>Анимациясыз</div></div><div style="font-size:12px;color:#aaa;text-align:center;margin-top:8px">Фон тып-тыныш. Анимация тек мәтінге, 0.5 сек шығып, сосын тоқтайды.</div></div></details>
 <details class="acc" open><summary><span>✍️ Жарнама мәтіні (4U әдісі)</span></summary><div class="in"><div class="msg" style="margin-top:0">Мәтін дауысқа бекітіледі. Сандарды санмен жаза бер - дауыс әріппен, таза қазақша оқиды.</div><label>Атауы (бизнес аты):</label><input id="title" value=""><label><span class="u" style="background:#00b894">U1 - ПАЙДАЛЫ</span></label><input id="u1" value=""><label><span class="u" style="background:#0984e3">U2 - НАҚТЫ САН</span></label><input id="u2" value=""><label><span class="u" style="background:#e17055">U3 - АСЫҒЫСТЫҚ</span></label><input id="u3" value=""><label><span class="u" style="background:#e84393">U4 - ЕРЕКШЕЛІК</span></label><input id="u4" value=""><label>Телефон:</label><input id="phone" value="+7 705 662 3133"><label>Кнопка:</label><input id="btnText" value=""></div></details>
-<div class="box" style="border:2px solid #00b894"><h3 style="text-align:center;margin:0">🎙️ Таза Қазақ Дауысы - ТЕГІН</h3><p style="font-size:13px;text-align:center;line-height:1.6">Өзің дауысыңды жазбайсың, ұялмайсың.<br><b>Теледидардағыдай әдемі қазақша дауыс</b> мәтініңді өзі оқып береді.<br>Код / төлем керек емес!</p><button class="b3" onclick="previewVoice()">🎙️ Таза қазақ дауысын тыңдау</button><div id="voiceStatus" class="msg"></div></div>
+<div class="box" style="border:2px solid #FFD700"><h3 style="text-align:center;margin:0">🎙️ Айгүлдің Дауысы - 500₸</h3><p style="font-size:13px;text-align:center;line-height:1.6">Өзің дауысыңды жазбайсың, ұялмайсың.<br><b>Теледидардағыдай әдемі қазақша дауыс</b> мәтініңді өзі оқып береді.<br>1 код = 3 видео</p><div style="background:rgba(255,215,0,.15);padding:12px;border-radius:12px;font-size:14px;line-height:1.6"><b>1.</b> Kaspi-ге 500₸ жібер: <b style="color:#FFD700;font-size:18px">+7 708 241 88 36</b><br><b>2.</b> Чекті WhatsApp-қа жібер:<br><a href="https://wa.me/77082418836?text=Сәлем! AUA 4U үшін 500₸ төледім" style="display:block;background:#25D366;color:white;text-align:center;padding:12px;border-radius:50px;text-decoration:none;font-weight:bold;margin-top:8px">📲 WhatsApp-қа чек жіберу</a><b>3.</b> Мен берген жеке кодты енгіз</div><label style="margin-top:12px;display:block">🔑 Жеке кодың:</label><input id="premiumInput" placeholder="Код: AUA-..."><button class="b1" onclick="checkPremium()">✅ Кодты тексеру</button><div id="premiumMsg" class="msg"></div><div id="premiumLeft" class="msg"></div><label style="margin-top:12px;display:block">🎙️ Дауыс түрін таңда:</label><select id="voiceType" onchange="localStorage.setItem('aua_voice',this.value)"><option value="aigul">👩 Айгүл - Әйел дауысы (негізгі)</option><option value="erzhan">👨 Ержан - Ер дауысы</option><option value="aya">👧 Ая - Бала дауысы</option><option value="google">🤖 Google - Тегін (сынақ)</option></select><button class="b3" onclick="previewVoice()" style="margin-top:8px">🎙️ Таңдалған дауысты тыңдау</button><div id="voiceStatus" class="msg"></div></div>
 <details class="acc"><summary><span>🎵 Музыка</span></summary><div class="in"><label>Өз музыкаңды жүкте:</label><input type="file" id="musicFile" accept="audio/*" onchange="loadMusicFile(event)"><audio id="musicAudio" controls loop></audio><label>Музыка дауысы:</label><input type="range" id="musicVol" min="0" max="100" value="25" oninput="updateMusicVol()"></div></details>
 <details class="acc" open><summary><span>⏱ Ұзақтығы - Дауысқа қарай</span></summary><div class="in"><div style="text-align:center;font-weight:bold;padding:12px;background:#FFD700;color:#111;border-radius:12px">⏱ Дауыс қанша сек болса - видео сонша. Бос орын жоқ!</div><div class="progress"><div id="bar"></div></div></div></details>
 <canvas id="c" width="420" height="740"></canvas>
@@ -72,11 +71,11 @@ details.subacc>.grid{padding-bottom:10px}
 <div style="display:flex;gap:8px;align-items:center;background:#1e1e2e;padding:12px;border-radius:16px"><button onclick="seekVideo(-10)" style="flex:1;background:#333;color:#fff;padding:12px;border:none;border-radius:50px;font-weight:bold">⏪ -10 сек</button><button id="playBtn" onclick="togglePlay()" style="flex:1.5;background:#FFD700;color:#000;padding:14px;border:none;border-radius:50px;font-weight:900;font-size:18px">▶️ БАСТАУ</button><button onclick="seekVideo(10)" style="flex:1;background:#333;color:#fff;padding:12px;border:none;border-radius:50px;font-weight:bold">+10 сек ⏩</button></div>
 <input type="range" id="videoScrub" min="0" max="60" value="0" step="0.5" oninput="scrubVideo(this.value)" style="width:100%;margin:8px 0"><div style="text-align:center;font-size:12px;color:#aaa">👆 Осы жолақты қолмен жылжытып, видеоны өзің баста</div>
 <div style="background:#1e1e2e;padding:14px;border-radius:16px;margin:10px 0"><b style="font-size:16px">🎙️ Дауысты таңда - Авто монтаж жасайды</b>
-<div style="background:rgba(255,215,0,.12);padding:12px;border-radius:12px;margin-top:10px;border:1px solid #FFD700"><b>🤖 1. Таза қазақ дауысы</b><br><span style="font-size:12px;opacity:.8">Мәтініңді өзі оқиды. Тегін.</span><br><button class="b3" onclick="previewVoice()" style="margin-top:8px">🤖 Дауысты тыңдау</button><div id="voiceStatus2" class="msg"></div><button onclick="setVoiceMode('tts')" id="btnTts" style="background:#FFD700;color:#000;padding:10px">✅ Бұл дауысты таңдау</button></div>
+<div style="background:rgba(255,215,0,.12);padding:12px;border-radius:12px;margin-top:10px;border:1px solid #FFD700"><b>🤖 1. Айгүлдің дауысы</b><br><span style="font-size:12px;opacity:.8">Мәтініңді өзі оқиды. Код керек. Дауыс түрін жоғарыдан таңда.</span><br><button class="b3" onclick="previewVoice()" style="margin-top:8px">🤖 Дауысты тыңдау</button><div id="voiceStatus2" class="msg"></div><button onclick="setVoiceMode('tts')" id="btnTts" style="background:#FFD700;color:#000;padding:10px">✅ Айгүлді таңдау</button></div>
 <div style="background:rgba(232,67,147,.12);padding:12px;border-radius:12px;margin-top:10px;border:1px solid #e84393"><b>🎙️ 2. Өз дауысым - Диктофон</b><br><span style="font-size:12px;opacity:.8">Караокемен бірге оқып шық.</span><br><button class="b4" id="recBtn" onclick="toggleRec()" style="margin-top:8px">🎙️ Жазуды бастау</button><div id="recStatus" style="font-size:13px;margin-top:6px"></div><audio id="recAudio" controls></audio><button onclick="setVoiceMode('rec')" id="btnRec" style="background:#333;color:#fff;padding:10px">✅ Өз дауысымды таңдау</button></div>
 <div style="background:rgba(0,184,148,.12);padding:12px;border-radius:12px;margin-top:10px;border:1px solid #00b894"><b>📁 3. Сырттан дайын аудио</b><br><span style="font-size:12px;opacity:.8">WhatsApp / басқа жерден жазып алған дауысың.</span><br><input type="file" id="voiceFile" accept="audio/*" onchange="loadVoiceFile(event)" style="margin-top:8px"><audio id="voiceAudio" controls></audio><button onclick="setVoiceMode('file')" id="btnFile" style="background:#333;color:#fff;padding:10px">✅ Осы аудионы таңдау</button></div>
 <select id="voiceMode" style="display:none"><option value="tts">tts</option><option value="rec">rec</option><option value="file">file</option></select>
-<button style="background:#00b894;color:#fff;font-size:18px;padding:16px" onclick="startAutoMontage()">✂️ АВТО МОНТАЖ - Видео жасау</button>
+<button style="background:#00b894;color:#fff;font-size:18px;padding:16px" onclick="startAutoMontage()">✂️ АВТО МОНТАЖ - Видео жасау (Кодпен)</button>
 <div id="montageMsg" style="font-size:13px;text-align:center;color:#00ff88;margin-top:6px"></div>
 <div id="recMsg" class="msg"></div>
 <div id="previewBox" style="display:none;background:#000;padding:12px;border-radius:16px;margin-top:12px"><b>👀 Дайын видеоны қарап ал:</b><video id="finalPreview" controls playsinline style="width:100%;border-radius:12px;margin-top:8px;background:#000"></video>
@@ -87,14 +86,23 @@ details.subacc>.grid{padding-bottom:10px}
 <input type="range" id="audioSpeedSync" min="0.5" max="2" step="0.1" value="1" oninput="syncPreview()"><span style="font-size:12px;color:#aaa">Дауыс видеодан қалып бара жатса - жылдамдат, озып кетсе - баяулат</span><br><br>
 <label>⏱️ Дауысты жылжыту: <b id="offsetLabel">0 сек</b></label>
 <input type="range" id="audioOffset" min="-5" max="5" step="0.5" value="0" oninput="syncPreview()"><span style="font-size:12px;color:#aaa">Дауыс ерте шығып жатса +, кеш шығып жатса -</span></div>
-<div style="display:flex;gap:8px;margin-top:10px"><button onclick="checkVideo()" style="flex:1;background:#fff;color:#000;padding:14px">👀 КӨРУ / ТЕКСЕРУ</button><button onclick="downloadFinalVideo()" id="downloadBtn" style="flex:1;background:#FFD700;color:#000;padding:14px;opacity:.4">⬇️ ЖҮКТЕУ</button></div>
+<div style="display:flex;gap:8px;margin-top:10px"><button onclick="checkVideo()" style="flex:1;background:#fff;color:#000;padding:14px">👀 КӨРУ / ТЕКСЕРУ</button><button onclick="downloadFinalVideo()" id="downloadBtn" style="flex:1;background:#FFD700;color:#000;padding:14px;opacity:.4">⬇️ ЖҮКТЕУ (Кодпен)</button></div>
 <div id="checkMsg" style="font-size:13px;text-align:center;color:#FFD700;margin-top:8px">Алдымен КӨРУ басып, тексеріп ал!</div>
 <button onclick="redoMontage()" style="background:#333;color:#fff;padding:12px">🔄 Қайта монтаж жасау</button></div>
 </div>
 <script>
+const TTS_URL='https://giggykey.fokuskadam.workers.dev';
 const VOICE_LANG='kk-KZ', VOICE_RATE=1.0, VOICE_PITCH=1.1;
+const VOICE_MAP={aigul:'aigul',erzhan:'erzhan',aya:'aya'};
 const $=id=>document.getElementById(id);
 const val=id=>($(id).value||'').trim();
+const CODES={"AUA-M5N8-P3K9":3,"AUA-7K9P-2M4Q":3,"AUA-X3B8-N6T2":3,"AUA-Q9W2-K7P5":3,"AUA-M4Z8-R2K6":3,"AUA-T8N3-V5H9":3,"AUA-P2D7-F4J8":3,"AUA-H6S4-C9W3":3,"AUA-B8V2-L7N5":3,"AUA-J5F9-D3R8":3,"AUA-K2Y7-P8M4":3,"AUA-A1B2-C3D4":3,"AUA-E5F6-G7H8":3,"AUA-J9K1-L2M3":3,"AUA-N4P5-Q6R7":3,"AUA-S8T9-U1V2":3,"AUA-W3X4-Y5Z6":3,"AUA-A7B8-C9D1":3,"AUA-E2F3-G4H5":3,"AUA-J6K7-L8M9":3,"AUA-N1P2-Q3R4":3,"AUA-S5T6-U7V8":3,"AUA-W9X1-Y2Z3":3,"AUA-A4B5-C6D7":3,"AUA-E8F9-G1H2":3,"AUA-J3K4-L5M6":3,"AUA-N7P8-Q9R1":3,"AUA-S2T3-U4V5":3,"AUA-W6X7-Y8Z9":3,"AUA-A1C2-E3G4":3,"AUA-H5J6-K7L8":3,"AUA-M9N1-P2Q3":3,"AUA-R4S5-T6U7":3,"AUA-V8W9-X1Y2":3,"AUA-Z3A4-B5C6":3,"AUA-D7E8-F9G1":3,"AUA-H2J3-K4L5":3,"AUA-M6N7-P8Q9":3,"AUA-R1S2-T3U4":3,"AUA-V5W6-X7Y8":3,"AUA-Z9A1-B2C3":3,"AUA-D4E5-F6G7":3,"AUA-H8J9-K1L2":3,"AUA-M3N4-P5Q6":3,"AUA-R7S8-T9U1":3,"AUA-V2W3-X4Y5":3,"AUA-Z6A7-B8C9":3,"AUA-D1E2-F3G4":3,"AUA-H5J6-K7L8":3,"AUA-K8L9-M1N2":3};
+function updateLeft(){let c=localStorage.getItem('aua_premium');if(!c){$('premiumLeft').innerText='';return;}let u=parseInt(localStorage.getItem('used_'+c)||'0');$('premiumLeft').innerText='Қалған видео: '+(3-u)+' / 3 | Код: '+c;}
+function checkPremium(){let code=$('premiumInput').value.trim().toUpperCase();let m=$('premiumMsg');if(!CODES[code]){m.innerText='❌ Код қате. Алдымен 500₸ төлеп, WhatsApp-қа чек жібер.';return;}let u=parseInt(localStorage.getItem('used_'+code)||'0');if(u>=3){m.innerText='❌ Бұл кодтың 3 видео лимиті бітті. Қайта 500₸ төлеңіз.';localStorage.removeItem('aua_premium');return;}localStorage.setItem('aua_premium',code);m.innerText='✅ Расталды! Қалған видео: '+(3-u)+' / 3';updateLeft();}
+function useOneVideo(){let c=localStorage.getItem('aua_premium');if(!c) return false;let u=parseInt(localStorage.getItem('used_'+c)||'0');if(u>=3){alert('❌ Бұл кодтың 3 видео лимиті бітті. Қайта 500₸ төлеңіз. WhatsApp: +7 708 241 88 36');localStorage.removeItem('aua_premium');updateLeft();return false;}localStorage.setItem('used_'+c,u+1);updateLeft();if(u+1>=3){setTimeout(()=>alert('⚠️ 3 видео бітті. Қайта төлеу үшін WhatsApp-қа жазыңыз: +7 708 241 88 36'),500);}return true;}
+function needCode(){let c=localStorage.getItem('aua_premium');if(!c){alert('⚠️ Алдымен 500₸ төлеп, код енгіз!\n\nKaspi: +7 708 241 88 36\nЧекті WhatsApp-қа жібер, код аласың.\n1 код = 3 видео');let el=$('premiumInput');if(el) el.scrollIntoView({behavior:'smooth'});return false;}return true;}
+updateLeft();
+if(localStorage.getItem('aua_voice')) $('voiceType').value=localStorage.getItem('aua_voice');
 let template=1, duration=60, animType=1, startTime=Date.now(), isRecording=false, previewMode=true;
 let sceneDurations=[15,15,15,15];
 let ctx=$('c').getContext('2d');
@@ -164,8 +172,7 @@ function cleanText(t){
 }
 function sceneTexts(){return [cleanText(val('u1')),cleanText(val('u2')),cleanText(val('u3')),cleanText(val('u4')+' '+val('btnText'))];}
 let clipCache={};
-async function getClip(text){
-  if(clipCache[text]) return clipCache[text];
+async function googleClip(text){
   initAudio();
   let parts=text.match(/.{1,180}(\s|$)/g) || [text];
   let buffers=[];
@@ -180,8 +187,23 @@ async function getClip(text){
   let out=AC.createBuffer(1,totalLen,22050);
   let off=0;
   buffers.forEach(b=>{ out.copyToChannel(b.getChannelData(0),0,off); off+=b.length; });
-  clipCache[text]=out;
   return out;
+}
+async function getClip(text){
+  let vType=localStorage.getItem('aua_voice')||'aigul';
+  let key=vType+'_'+text;
+  if(clipCache[key]) return clipCache[key];
+  initAudio();
+  let buf=null;
+  if(vType=='google'){
+    buf=await googleClip(text);
+  }else{
+    let res=await fetch(TTS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text,lang:'kk-KZ',language:'kk-KZ',voice:VOICE_MAP[vType]||'aigul',voice_id:VOICE_MAP[vType]||'aigul',speaker:VOICE_MAP[vType]||'aigul'})});
+    if(!res.ok) throw new Error('TTS '+res.status);
+    let ab=await res.arrayBuffer();
+    buf=await AC.decodeAudioData(ab.slice(0));
+  }
+  clipCache[key]=buf; return buf;
 }
 function pickVoice(){if(!('speechSynthesis' in window)) return null;let vs=speechSynthesis.getVoices();return vs.find(v=>v.lang && v.lang.toLowerCase().replace('_','-').startsWith('kk'))||null;}
 function mkUtter(t){let u=new SpeechSynthesisUtterance(t);u.lang=VOICE_LANG;u.rate=VOICE_RATE;u.pitch=VOICE_PITCH;let v=pickVoice();if(v) u.voice=v;return u;}
@@ -190,9 +212,9 @@ let activeSrc=[];
 function stopAllVoice(){activeSrc.forEach(s=>{try{s.stop()}catch(e){}});activeSrc=[];if('speechSynthesis' in window) speechSynthesis.cancel();}
 async function previewVoice(){
   initAudio();stopAllVoice();
-  $('voiceStatus').innerText='⏳ Таза қазақ дауысы дайындалып жатыр...';
-  try{let clips=await Promise.all(sceneTexts().map(getClip));let t=AC.currentTime+0.15;clips.forEach(b=>{let s=AC.createBufferSource();s.buffer=b;s.connect(masterMix);s.start(t);activeSrc.push(s);t+=b.duration+0.2;});$('voiceStatus').innerText='🔊 Таза қазақша оқып жатыр...';}
-  catch(e){$('voiceStatus').innerText='⚠️ Қате: '+e.message;console.log(e);}
+  $('voiceStatus').innerText='⏳ Дауыс дайындалып жатыр...';
+  try{let clips=await Promise.all(sceneTexts().map(getClip));let t=AC.currentTime+0.15;clips.forEach(b=>{let s=AC.createBufferSource();s.buffer=b;s.connect(masterMix);s.start(t);activeSrc.push(s);t+=b.duration+0.2;});$('voiceStatus').innerText='🔊 Оқып жатыр...';let v2=$('voiceStatus2'); if(v2) v2.innerText='🔊 Оқып жатыр...';}
+  catch(e){$('voiceStatus').innerText='⚠️ Қате: '+e.message+' | Giggy-де кредит бар ма тексер.';console.log(e);}
 }
 function wrapText(text,x,y,maxW,lineH){let words=text.split(' ');let line='';let yy=y;for(let w of words){let test=line+w+' ';if(ctx.measureText(test).width>maxW){ctx.fillText(line,x,yy);line=w+' ';yy+=lineH;}else line=test;}ctx.fillText(line,x,yy);}
 function drawScene(){
@@ -202,7 +224,6 @@ function drawScene(){
   let acc=0, scene=1, sceneStart=0;
   for(let i=0;i<4;i++){ if(elapsed < acc+sceneDurations[i]){ scene=i+1; sceneStart=acc; break; } acc+=sceneDurations[i]; if(i==3){ scene=4; sceneStart=acc-sceneDurations[3]; } }
   let anim=(elapsed-sceneStart)/sceneDurations[scene-1]; if(anim>1) anim=1; if(anim<0) anim=0;
-  let time=Date.now()/1000;
   ctx.clearRect(0,0,420,740);
   let g=ctx.createLinearGradient(0,0,0,740);
   if(scene==3){g.addColorStop(0,'#FFD700');g.addColorStop(1,'#FF9A00');}else{g.addColorStop(0,curColors[0]);g.addColorStop(1,curColors[1]);}
@@ -391,19 +412,22 @@ function checkVideo(){
 }
 function downloadFinalVideo(){
   if(!finalBlob){ alert('Алдымен АВТО МОНТАЖ жаса!'); return; }
+  if(!needCode()) return;
+  if(!useOneVideo()) return;
   if(document.getElementById('downloadBtn').style.opacity!='1'){
     if(!confirm('Видеоны әлі толық көрмедің! Тексермей жүктейсің бе?')) return;
   }
   let a=document.createElement('a');
   a.href=URL.createObjectURL(finalBlob);
   a.download='aua4u-daiyn-video.webm'; a.click();
-  document.getElementById('checkMsg').innerText='✅ Жүктелді!';
+  document.getElementById('checkMsg').innerText='✅ Жүктелді! Қалған видео: '+$('premiumLeft').innerText;
 }
 function redoMontage(){
   document.getElementById('previewBox').style.display='none';
   startAutoMontage();
 }
 async function startAutoMontage(){
+  if(!needCode()) return;
   let msg=document.getElementById('montageMsg');
   let mode=$('voiceMode').value;
   let vSync=parseFloat(document.getElementById('videoSpeedSync').value||1);
@@ -411,7 +435,7 @@ async function startAutoMontage(){
   let aOff=parseFloat(document.getElementById('audioOffset').value||0);
   initAudio(); stopAllVoice();
   if(mode=='tts'){
-    msg.innerText='⏳ Таза қазақ дауысы дайындалып жатыр... Мәтін дауысқа бекітілуде...';
+    msg.innerText='⏳ Айгүл дауысы дайындалып жатыр... Мәтін дауысқа бекітілуде...';
     try{
       let clips=await Promise.all(sceneTexts().map(getClip));
       sceneDurations=clips.map(b=> b.duration + 0.2);
@@ -424,7 +448,7 @@ async function startAutoMontage(){
       }
       duration=Math.round(totalDur);
       document.getElementById('videoScrub').max=duration;
-      msg.innerText='✅ Таза қазақ дауысы: '+Math.round(totalDur)+' сек. Монтаж жүріп жатыр...';
+      msg.innerText='✅ Дауыс: '+Math.round(totalDur)+' сек. Монтаж жүріп жатыр...';
       previewMode=false; isRecording=true; startTime=Date.now();
       let delay=Math.max(0, aOff);
       let t=AC.currentTime+0.3+delay;
