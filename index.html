@@ -65,10 +65,10 @@ details.subacc>.grid{padding-bottom:10px}
 <details class="acc" id="accProf"><summary><span>💼 Кәсіп: <b id="profSum"></b></span></summary><div class="in"><input id="profSearch" placeholder="🔍 Кәсіпті іздеу..." oninput="renderProfs()"><div id="profList"></div><div class="audio-box"><b>➕ Тізімде жоқ кәсіп?</b><br><label>Кез келген кәсіптің атын жазып, саласын таңдаңыз:</label><input id="customName" placeholder="Мысалы: Гүл жеткізу"><select id="customCat"></select><button class="b3" onclick="addCustom()">➕ Қосу</button></div></div></details>
 <details class="acc" open><summary><span>🎨 Дизайн (5, анимациясымен)</span></summary><div class="in"><div class="grid" id="designGrid"></div></div></details>
 <details class="acc"><summary><span>✨ Анимация</span></summary><div class="in"><div class="grid"><div class="t active" id="a1" onclick="setAnim(1)" style="background:#6a11cb"><span class="ai fall">🎉</span><br>Мереке</div><div class="t" id="a2" onclick="setAnim(2)" style="background:#FF6B00"><span class="ai hop">🏀</span><br>Секіріс</div><div class="t" id="a3" onclick="setAnim(3)" style="background:#00b894"><span class="ai pop">🎆</span><br>Салют</div><div class="t" id="a4" onclick="setAnim(4)" style="background:#e84393"><span class="ai beat">💖</span><br>Махаббат</div><div class="t" id="a5" onclick="setAnim(5)" style="background:#0984e3"><span class="ai twk">⭐</span><br>Жұлдыздар</div><div class="t" id="a6" onclick="setAnim(6)" style="background:#111"><span class="ai wav">🌊</span><br>Толқын</div></div></div></details>
-<details class="acc" open><summary><span>✍️ Жарнама мәтіні (4U әдісі)</span></summary><div class="in"><div class="msg" style="margin-top:0">Мәтін кәсіп пен ұзақтыққа қарай өзі жазылады.</div><label>Атауы (бизнес аты):</label><input id="title" value=""><label><span class="u" style="background:#00b894">U1 - ПАЙДАЛЫ</span></label><input id="u1" value=""><label><span class="u" style="background:#0984e3">U2 - НАҚТЫ САН</span></label><input id="u2" value=""><label><span class="u" style="background:#e17055">U3 - АСЫҒЫСТЫҚ</span></label><input id="u3" value=""><label><span class="u" style="background:#e84393">U4 - ЕРЕКШЕЛІК</span></label><input id="u4" value=""><label>Телефон:</label><input id="phone" value="+7 705 662 3133"><label>Кнопка:</label><input id="btnText" value=""></div></details>
+<details class="acc" open><summary><span>✍️ Жарнама мәтіні (4U әдісі)</span></summary><div class="in"><div class="msg" style="margin-top:0">Мәтін дауысқа бекітіледі. Мәтін көп болса - дауыс өзі жылдамдап, 1 минутқа толық сияды.</div><label>Атауы (бизнес аты):</label><input id="title" value=""><label><span class="u" style="background:#00b894">U1 - ПАЙДАЛЫ</span></label><input id="u1" value=""><label><span class="u" style="background:#0984e3">U2 - НАҚТЫ САН</span></label><input id="u2" value=""><label><span class="u" style="background:#e17055">U3 - АСЫҒЫСТЫҚ</span></label><input id="u3" value=""><label><span class="u" style="background:#e84393">U4 - ЕРЕКШЕЛІК</span></label><input id="u4" value=""><label>Телефон:</label><input id="phone" value="+7 705 662 3133"><label>Кнопка:</label><input id="btnText" value=""></div></details>
 <div class="box" style="border:2px solid #FFD700"><h3 style="text-align:center;margin:0">🎙️ Айгүлдің Дауысы - 500₸</h3><p style="font-size:13px;text-align:center;line-height:1.6">Өзің дауысыңды жазбайсың, ұялмайсың.<br><b>Теледидардағыдай әдемі қазақша дауыс</b> мәтініңді өзі оқып береді.<br>1 код = 3 видео</p><div style="background:rgba(255,215,0,.15);padding:12px;border-radius:12px;font-size:14px;line-height:1.6"><b>1.</b> Kaspi-ге 500₸ жібер: <b style="color:#FFD700;font-size:18px">+7 708 241 88 36</b><br><b>2.</b> Чекті WhatsApp-қа жібер:<br><a href="https://wa.me/77082418836?text=Сәлем! AUA 4U үшін 500₸ төледім" style="display:block;background:#25D366;color:white;text-align:center;padding:12px;border-radius:50px;text-decoration:none;font-weight:bold;margin-top:8px">📲 WhatsApp-қа чек жіберу</a><b>3.</b> Мен берген жеке кодты енгіз</div><label style="margin-top:12px;display:block">🔑 Жеке кодың:</label><input id="premiumInput" placeholder="Код: AUA-..."><button class="b1" onclick="checkPremium()">✅ Кодты тексеру</button><div id="premiumMsg" class="msg"></div><div id="premiumLeft" class="msg"></div></div>
 <details class="acc"><summary><span>🎵 Музыка</span></summary><div class="in"><label>Өз музыкаңды жүкте:</label><input type="file" id="musicFile" accept="audio/*" onchange="loadMusicFile(event)"><audio id="musicAudio" controls loop></audio><label>Музыка дауысы:</label><input type="range" id="musicVol" min="0" max="100" value="25" oninput="updateMusicVol()"></div></details>
-<details class="acc" open><summary><span>⏱ Ұзақтығы - 1 минут</span></summary><div class="in"><div style="text-align:center;font-weight:bold;padding:12px;background:#FFD700;color:#111;border-radius:12px">⏱ 60 сек - 1 минуттық жарнама</div><div class="progress"><div id="bar"></div></div></div></details>
+<details class="acc" open><summary><span>⏱ Ұзақтығы - Дауысқа қарай</span></summary><div class="in"><div style="text-align:center;font-weight:bold;padding:12px;background:#FFD700;color:#111;border-radius:12px">⏱ Дауыс қанша сек болса - видео сонша. Бос орын жоқ!</div><div class="progress"><div id="bar"></div></div></div></details>
 <canvas id="c" width="420" height="740"></canvas>
 <div id="karaokeBox" style="background:#000;padding:14px;border-radius:16px;margin:10px 0;text-align:center;min-height:60px"><div id="karaokeText" style="font-size:20px;font-weight:900;line-height:1.4;color:#FFD700">▶️ Бастау үшін төмендегі Play бас</div><div id="karaokeProgress" style="height:6px;background:#333;border-radius:99px;margin-top:10px;overflow:hidden"><div id="karaokeBar" style="height:100%;background:#FFD700;width:0%"></div></div></div>
 <div style="display:flex;gap:8px;align-items:center;background:#1e1e2e;padding:12px;border-radius:16px"><button onclick="seekVideo(-10)" style="flex:1;background:#333;color:#fff;padding:12px;border:none;border-radius:50px;font-weight:bold">⏪ -10 сек</button><button id="playBtn" onclick="togglePlay()" style="flex:1.5;background:#FFD700;color:#000;padding:14px;border:none;border-radius:50px;font-weight:900;font-size:18px">▶️ БАСТАУ</button><button onclick="seekVideo(10)" style="flex:1;background:#333;color:#fff;padding:12px;border:none;border-radius:50px;font-weight:bold">+10 сек ⏩</button></div>
@@ -104,6 +104,7 @@ function checkPremium(){let code=$('premiumInput').value.trim().toUpperCase();le
 function useOneVideo(){let c=localStorage.getItem('aua_premium');if(!c) return true;let u=parseInt(localStorage.getItem('used_'+c)||'0');if(u>=3){alert('❌ Бұл кодтың 3 видео лимиті бітті. Қайта 500₸ төлеңіз. WhatsApp: +7 708 241 88 36');localStorage.removeItem('aua_premium');updateLeft();return false;}localStorage.setItem('used_'+c,u+1);updateLeft();if(u+1>=3){setTimeout(()=>alert('⚠️ 3 видео бітті. Қайта төлеу үшін WhatsApp-қа жазыңыз: +7 708 241 88 36'),500);}return true;}
 updateLeft();
 let template=1, duration=60, animType=1, startTime=Date.now(), isRecording=false, previewMode=true;
+let sceneDurations=[15,15,15,15];
 let ctx=$('c').getContext('2d');
 let colors={1:['#6a11cb','#2575fc'],2:['#FF6B00','#FF9A00'],3:['#00b894','#00cec9'],4:['#111','#444'],5:['#e84393','#fd79a8'],6:['#0984e3','#74b9ff']};
 let particles=[];for(let i=0;i<80;i++){particles.push({x:Math.random()*420,y:Math.random()*740,s:Math.random()*6+2,vy:Math.random()*2+1,c:['#FFD700','#FF6B00','#00ff88','#ff00aa','#fff'][Math.floor(Math.random()*5)]})}
@@ -180,8 +181,9 @@ function drawScene(){
   let title=val('title')||'AUA 4U';let u1=val('u1'),u2=val('u2'),u3=val('u3'),u4=val('u4');let phone=val('phone'),btn=val('btnText');
   let elapsed=(Date.now()-startTime)/1000;if(!isRecording&&previewMode) elapsed=(Date.now()/1000)%duration;if(elapsed>duration) elapsed=duration;
   let progress=elapsed/duration;$('bar').style.width=(progress*100)+'%';
-  let scene=progress<0.25?1:progress<0.5?2:progress<0.75?3:4;
-  let anim=(elapsed%(duration/4))/(duration/4);
+  let acc=0, scene=1, sceneStart=0;
+  for(let i=0;i<4;i++){ if(elapsed < acc+sceneDurations[i]){ scene=i+1; sceneStart=acc; break; } acc+=sceneDurations[i]; if(i==3){ scene=4; sceneStart=acc-sceneDurations[3]; } }
+  let anim=(elapsed-sceneStart)/sceneDurations[scene-1]; if(anim>1) anim=1; if(anim<0) anim=0;
   let alpha=1;
   let yOff=(1-Math.min(1,anim*2))*30;
   let time=Date.now()/1000;
@@ -201,10 +203,14 @@ function drawScene(){
   ctx.globalAlpha=alpha;
   let titleSize=52;ctx.font='bold '+titleSize+'px sans-serif';
   while(ctx.measureText(title).width>370 && titleSize>28){titleSize-=2;ctx.font='bold '+titleSize+'px sans-serif';}
-  if(scene==1){ctx.fillStyle='white';ctx.fillText(title,210,260+yOff);ctx.font='24px sans-serif';wrapText(u1,210,330+yOff,360,32);}
-  else if(scene==2){ctx.fillStyle='white';ctx.font='bold 28px sans-serif';wrapText(u2,210,280+yOff,360,36);ctx.font='20px sans-serif';ctx.fillText('📊 Бұл жай сөз емес, факт!',210,560+yOff);}
-  else if(scene==3){ctx.fillStyle='#111';ctx.font='bold 34px sans-serif';wrapText(u3,210,300+yOff,360,42);}
-  else{ctx.fillStyle='white';ctx.font='bold 28px sans-serif';wrapText(u4,210,240+yOff,360,34);ctx.fillStyle='white';ctx.fillRect(50,400,320,80);ctx.fillStyle='#111';ctx.font='bold 24px sans-serif';ctx.fillText(btn,210,450+yOff);ctx.fillStyle='white';ctx.font='bold 24px sans-serif';ctx.fillText(phone,210,530+yOff);ctx.font='18px sans-serif';ctx.fillText('Қазір жаз!',210,575+yOff);}
+  let fs1=u1.length>80?20:u1.length>50?22:24;
+  let fs2=u2.length>80?22:u2.length>50?24:28;
+  let fs3=u3.length>80?24:u3.length>50?28:34;
+  let fs4=u4.length>80?22:u4.length>50?24:28;
+  if(scene==1){ctx.fillStyle='white';ctx.fillText(title,210,260+yOff);ctx.font=fs1+'px sans-serif';wrapText(u1,210,330+yOff,360,30);}
+  else if(scene==2){ctx.fillStyle='white';ctx.font='bold '+fs2+'px sans-serif';wrapText(u2,210,280+yOff,360,34);ctx.font='20px sans-serif';ctx.fillText('📊 Бұл жай сөз емес, факт!',210,560+yOff);}
+  else if(scene==3){ctx.fillStyle='#111';ctx.font='bold '+fs3+'px sans-serif';wrapText(u3,210,300+yOff,360,40);}
+  else{ctx.fillStyle='white';ctx.font='bold '+fs4+'px sans-serif';wrapText(u4,210,240+yOff,360,32);ctx.fillStyle='white';ctx.fillRect(50,400,320,80);ctx.fillStyle='#111';ctx.font='bold 24px sans-serif';ctx.fillText(btn,210,450+yOff);ctx.fillStyle='white';ctx.font='bold 24px sans-serif';ctx.fillText(phone,210,530+yOff);ctx.font='18px sans-serif';ctx.fillText('Қазір жаз!',210,575+yOff);}
   ctx.globalAlpha=1;
   if(analyser&&anData){analyser.getByteFrequencyData(anData);for(let i=0;i<40;i++){let h=anData[i]/255*18+3;ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillRect(20+i*9.5,695-h,6,h);}}
   else{for(let x=0;x<420;x+=8){let h=Math.abs(Math.sin(x/18+time*3))*12+3;ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(x,695-h/2,5,h);}}
@@ -241,26 +247,30 @@ let micRec=null, micChunks=[], micBlob=null;
 let isPaused=true, karaokeTimer=null;
 let karaokeWords=[], karaokeIdx=0;
 function startKaraoke(){
-  let curText=val('u1')+' '+val('u2')+' '+val('u3')+' '+val('u4');
-  karaokeWords=curText.split(' ');
-  karaokeIdx=0;
+  let allWords=[];
+  [val('u1'),val('u2'),val('u3'),val('u4')].forEach((txt,si)=>{ txt.split(' ').forEach(w=> allWords.push({w:w, scene:si+1})); });
+  karaokeWords=allWords;
   clearInterval(karaokeTimer);
-  let karaokeSpeed=(duration*1000)/karaokeWords.length;
-  if(karaokeSpeed<600) karaokeSpeed=600;
-  if(karaokeSpeed>1500) karaokeSpeed=1500;
   karaokeTimer=setInterval(()=>{
     if(isPaused) return;
-    if(karaokeIdx>=karaokeWords.length) karaokeIdx=0;
+    let elapsed=(Date.now()-startTime)/1000;
+    let acc=0, curScene=1;
+    for(let i=0;i<4;i++){ if(elapsed < acc+sceneDurations[i]){ curScene=i+1; break; } acc+=sceneDurations[i]; }
+    let sceneWords=allWords.filter(x=>x.scene==curScene);
+    let startOfScene=sceneDurations.slice(0,curScene-1).reduce((a,b)=>a+b,0);
+    let inScene=elapsed-startOfScene;
+    let idx=Math.floor(inScene / sceneDurations[curScene-1] * sceneWords.length);
+    if(idx>=sceneWords.length) idx=sceneWords.length-1;
+    if(idx<0) idx=0;
     let html='';
-    karaokeWords.forEach((w,i)=>{
-      if(i<karaokeIdx) html+='<span style="color:#fff">'+w+'</span> ';
-      else if(i===karaokeIdx) html+='<span style="color:#FFD700;font-size:24px;background:#e84393;padding:2px 8px;border-radius:8px">'+w+'</span> ';
-      else html+='<span style="color:#888">'+w+'</span> ';
+    sceneWords.forEach((obj,i)=>{
+      if(i<idx) html+='<span style="color:#fff">'+obj.w+'</span> ';
+      else if(i==idx) html+='<span style="color:#FFD700;font-size:24px;background:#e84393;padding:2px 8px;border-radius:8px">'+obj.w+'</span> ';
+      else html+='<span style="color:#888">'+obj.w+'</span> ';
     });
     document.getElementById('karaokeText').innerHTML=html;
-    document.getElementById('karaokeBar').style.width=(karaokeIdx/karaokeWords.length*100)+'%';
-    karaokeIdx++;
-  },karaokeSpeed);
+    document.getElementById('karaokeBar').style.width=(elapsed/duration*100)+'%';
+  },200);
 }
 function togglePlay(){
   let btn=document.getElementById('playBtn');
@@ -313,7 +323,6 @@ setInterval(()=>{
     document.getElementById('videoScrub').value=el;
   }
 },500);
-// === АЛДЫН АЛА ҚАРАУ + КӨРУ / ЖҮКТЕУ - БІРДЕН ЖҮКТЕЛМЕЙДІ ===
 let finalBlob=null;
 function syncPreview(){
   let v=parseFloat(document.getElementById('videoSpeedSync').value);
@@ -372,17 +381,32 @@ async function startAutoMontage(){
   if(mode=='tts'){
     let code=localStorage.getItem('aua_premium');
     if(!code){ alert('Алдымен 500₸ төлеп, Айгүл кодын енгіз!'); return; }
-    msg.innerText='⏳ Айгүл дауысы дайындалып жатыр...';
+    msg.innerText='⏳ Айгүл дауысы дайындалып жатыр... Мәтін дауысқа бекітілуде...';
     try{
       let clips=await Promise.all(sceneTexts().map(getClip));
-      let totalDur=0; clips.forEach(b=>{ totalDur+=b.duration+0.4; });
-      duration=Math.max(60, Math.round(totalDur / vSync));
+      sceneDurations=clips.map(b=> b.duration + 0.5);
+      let totalDur=sceneDurations.reduce((a,b)=>a+b,0);
+      let voiceRate=1;
+      if(totalDur>60){
+        voiceRate=totalDur/60;
+        sceneDurations=sceneDurations.map(d=> d/voiceRate);
+        totalDur=60;
+      }
+      duration=Math.round(totalDur);
       document.getElementById('videoScrub').max=duration;
-      msg.innerText='✅ Айгүл дауысы: '+Math.round(totalDur)+' сек. Монтаж жүріп жатыр...';
+      msg.innerText='✅ Айгүл дауысы: '+Math.round(totalDur)+' сек. Дауыс жылдамдығы: '+voiceRate.toFixed(2)+'x. Монтаж жүріп жатыр...';
       previewMode=false; isRecording=true; startTime=Date.now();
       let delay=Math.max(0, aOff);
       let t=AC.currentTime+0.3+delay;
-      clips.forEach(b=>{ let s=AC.createBufferSource(); s.buffer=b; s.playbackRate.value=aSync; s.connect(masterMix); s.start(t); activeSrc.push(s); t+=b.duration/aSync+0.4; });
+      clips.forEach((b,i)=>{
+        let s=AC.createBufferSource();
+        s.buffer=b;
+        s.playbackRate.value=voiceRate * aSync;
+        s.connect(masterMix);
+        s.start(t);
+        activeSrc.push(s);
+        t+=sceneDurations[i] / aSync;
+      });
       if($('musicAudio').src){ let m=$('musicAudio'); hookEl('musicAudio',$('musicVol').value/100); m.currentTime=0; m.play(); }
       isPaused=false; startKaraoke();
       let canvas=$('c'); let cs=canvas.captureStream(30);
@@ -396,7 +420,7 @@ async function startAutoMontage(){
         if($('musicAudio').src) $('musicAudio').pause();
         try{masterMix.disconnect(recDest);}catch(e){}
         isRecording=false; previewMode=true; startTime=Date.now();
-        msg.innerText='👀 Дайын! Қарап ал, теңестір, сосын жүкте!';
+        msg.innerText='👀 Дайын! Мәтін дауысқа бекітілді. Қарап ал, сосын жүкте!';
       };
       rec.start(); setTimeout(()=>rec.stop(), duration*1000); return;
     }catch(e){ msg.innerText='⚠️ Giggy қате: '+e.message; return; }
@@ -411,10 +435,13 @@ async function startAutoMontage(){
   let audioDur=60;
   if(useBlob){ let url=URL.createObjectURL(useBlob); let tmp=new Audio(url); await new Promise(res=>{ tmp.onloadedmetadata=()=>res(); }); audioDur=tmp.duration; }
   else if(useElId){ let tmp=$(useElId); audioDur=tmp.duration||60; }
-  duration=Math.max(60, Math.round((audioDur/aSync) / vSync));
+  let voiceRate2=1;
+  if(audioDur>60){ voiceRate2=audioDur/60; audioDur=60; }
+  sceneDurations=[audioDur/4, audioDur/4, audioDur/4, audioDur/4];
+  duration=Math.round(audioDur);
   document.getElementById('videoScrub').max=duration;
   previewMode=false; isRecording=true; startTime=Date.now();
-  let el=$(useElId); hookEl(useElId,1); el.playbackRate=aSync; el.currentTime=0;
+  let el=$(useElId); hookEl(useElId,1); el.playbackRate=aSync*voiceRate2; el.currentTime=0;
   if(aOff>0){ setTimeout(()=>el.play(), aOff*1000); } else { el.play(); }
   if($('musicAudio').src){ let m=$('musicAudio'); hookEl('musicAudio',$('musicVol').value/100); m.currentTime=0; m.play(); }
   isPaused=false; startKaraoke();
