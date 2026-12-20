@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AUA 4U - Жарнама Макер</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📣</text></svg>">
 <style>
 *{box-sizing:border-box;font-family:sans-serif}
 body{margin:0;background:#0a0a12;color:white;padding:12px}
@@ -48,8 +47,7 @@ details.subacc>.grid{padding-bottom:10px}
 </head>
 <body>
 <div class="head">
-<div style="font-size:60px">📣</div>
-<h1><span style="color:#B565FF">AUA</span> <span style="color:#FFD000">4U</span> · Жарнама Макер</h1>
+<img class="logo" alt="AUA 4U" src="data:image/svg+xml,[STRIPPED] 4U · Жарнама Макер</h1>
 <p class="sub">Кәсібіңе сай жарнама роликті 4U әдісімен жаса!</p>
 </div>
 <label class="sw"><input type="checkbox" id="sndToggle" checked><span class="knob"></span><span>🔊 Батырма дыбысы</span></label>
@@ -63,7 +61,7 @@ details.subacc>.grid{padding-bottom:10px}
 <p style="font-size:13px;text-align:center;line-height:1.6">Өзің дауысыңды жазбайсың, ұялмайсың.<br><b>Теледидардағыдай әдемі қазақша дауыс</b> мәтініңді өзі оқып береді.<br>1 код = 3 видео</p>
 <div style="background:rgba(255,215,0,.15);padding:12px;border-radius:12px;font-size:14px;line-height:1.6"><b>1.</b> Kaspi-ге 500₸ жібер: <b style="color:#FFD700;font-size:18px">+7 708 241 88 36</b><br><b>2.</b> Чекті WhatsApp-қа жібер:<br><a href="https://wa.me/77082418836?text=Сәлем! AUA 4U үшін 500₸ төледім" style="display:block;background:#25D366;color:white;text-align:center;padding:12px;border-radius:50px;text-decoration:none;font-weight:bold;margin-top:8px">📲 WhatsApp-қа чек жіберу</a><b>3.</b> Мен берген жеке кодты енгіз</div>
 <label style="margin-top:12px;display:block">🔑 Жеке кодың:</label>
-<input id="premiumInput" placeholder="Мысалы: AUA-7K9P-2M4Q">
+<input id="premiumInput" placeholder="Код: AUA-...">
 <button class="b1" onclick="checkPremium()">✅ Кодты тексеру</button>
 <div id="premiumMsg" class="msg"></div><div id="premiumLeft" class="msg"></div>
 </div>
@@ -77,7 +75,6 @@ const TTS_URL='https://giggykey.fokuskadam.workers.dev';
 const VOICE_LANG='kk-KZ', VOICE_RATE=1.0, VOICE_PITCH=1.1;
 const $=id=>document.getElementById(id);
 const val=id=>($(id).value||'').trim();
-// --- ПРЕМИУМ КОД: 1 код = 3 видео ---
 const CODES={"AUA-7K9P-2M4Q":3,"AUA-X3B8-N6T2":3,"AUA-Q9W2-K7P5":3,"AUA-M4Z8-R2K6":3,"AUA-T8N3-V5H9":3,"AUA-P2D7-F4J8":3,"AUA-H6S4-C9W3":3,"AUA-B8V2-L7N5":3,"AUA-J5F9-D3R8":3,"AUA-K2Y7-P8M4":3};
 function updateLeft(){let c=localStorage.getItem('aua_premium');if(!c){$('premiumLeft').innerText='';return;}let u=parseInt(localStorage.getItem('used_'+c)||'0');$('premiumLeft').innerText='Қалған видео: '+(3-u)+' / 3 | Код: '+c;}
 function checkPremium(){let code=$('premiumInput').value.trim().toUpperCase();let m=$('premiumMsg');if(!CODES[code]){m.innerText='❌ Код қате. Алдымен 500₸ төлеп, WhatsApp-қа чек жібер.';return;}let u=parseInt(localStorage.getItem('used_'+code)||'0');if(u>=3){m.innerText='❌ Бұл кодтың 3 видео лимиті бітті. Қайта 500₸ төлеңіз.';localStorage.removeItem('aua_premium');return;}localStorage.setItem('aua_premium',code);m.innerText='✅ Расталды! Қалған видео: '+(3-u)+' / 3';updateLeft();}
@@ -89,7 +86,6 @@ let colors={1:['#6a11cb','#2575fc'],2:['#FF6B00','#FF9A00'],3:['#00b894','#00cec
 let particles=[];for(let i=0;i<80;i++){particles.push({x:Math.random()*420,y:Math.random()*740,s:Math.random()*6+2,vy:Math.random()*2+1,c:['#FFD700','#FF6B00','#00ff88','#ff00aa','#fff'][Math.floor(Math.random()*5)]})}
 function setAnim(n){animType=n;for(let i=1;i<=6;i++)$('a'+i).classList.remove('active');$('a'+n).classList.add('active');}
 function setD(d){duration=d;['d15','d30','d60'].forEach(id=>$(id).classList.remove('sel'));$('d'+d).classList.add('sel');fillTexts(false);}
-// --- КӘСІПТЕР ---
 const C={
 beauty:{n:"Сұлулық және күтім",ic:"💅",btn:"ЖАЗЫЛУ →",d:[["Нәзік","#e84393","#fd79a8",4],["Люкс","#2d1b3d","#b8860b",5],["Жас","#a29bfe","#e84393",1],["Гүл","#e056a0","#ff9ff3",3],["Неон","#6a11cb","#e84393",6]],t:{15:["Бір сағатта жаңа бейне – сіздікі!","Мыңнан астам риза клиент","Осы аптада жиырма пайыз жеңілдік!","Тек бізде – жеке күтім бағдарламасы"],30:["Шаш, тырнақ және бет күтімі бір жерде: уақытыңызды үнемдеп, жарқырап шығасыз","Он жылдық тәжірибе, мыңнан астам риза клиент және бес жүзден астам жағымды пікір","Осы аптада алғаш келгендерге жиырма пайыз жеңілдік, орындар шектеулі","Тек бізде әр клиентке жеке күтім бағдарламасы жасалады"],60:["Шаш, тырнақ, бет және дене күтімі бір салонда. Уақытыңызды үнемдеп, әдемі әрі сенімді болып шығасыз","Он жылдық тәжірибе, мыңнан астам риза клиент және бес жүзден астам жағымды пікір сөзімізді дәлелдейді","Осы аптада алғаш келген әр қонаққа жиырма пайыз жеңілдік! Орын саны шектеулі, бүгін жазылыңыз","Тек бізде әр клиентке жеке күтім бағдарламасы жасалады. Өзіңізге уақыт бөліңіз, біз күтіп тұрмыз!"]}},
 food:{n:"Тағам және сусын",ic:"🍽",btn:"ТАПСЫРЫС →",d:[["Кофе","#3e2723","#8d6e63",2],["Қызыл","#d32f2f","#ff7043",3],["Жылы","#FF6B00","#FF9A00",1],["Жасыл","#2e7d32","#66bb6a",5],["Түн","#1a1a2e","#c0392b",6]],t:{15:["Ыстық тағам – жиырма минутта дайын!","Күніне екі жүзден астам қонақ","Бүгін ғана – тәттіге жеңілдік!","Тек бізде – үй рецепті бойынша"],30:["Жаңа піскен, ыстық тағам: аш қалмай, уақытты үнемдеп тойыңыз","Күніне екі жүзден астам қонақ, тағамдар жиырма минутта дайын болады","Бүгін түскі асқа комбо ұсыныс, тек кешке дейін жарамды","Тек бізде әжелердің үй рецептімен пісірілген дәм"],60:["Үй тағамының дәмін қалайсыз ба? Күн сайын жаңа өнімнен дайындаймыз, сондықтан әрқашан жылы, дәмді және таза","Күніне екі жүзден астам қонақ келеді, тапсырыс жиырма минутта үстеліңізде болады, баға әркімге қолжетімді","Бүгін түскі асқа арнайы комбо: тағам, сусын, тәтті бір бағамен. Ұсыныс тек кешке дейін!","Тек бізде әжелердің үй рецептімен пісірілген дәм. Үстелді брондаңыз немесе жеткізуге тапсырыс беріңіз!"]}},
@@ -162,12 +158,16 @@ function drawScene(){
   let elapsed=(Date.now()-startTime)/1000;if(!isRecording&&previewMode) elapsed=(Date.now()/1000)%duration;if(elapsed>duration) elapsed=duration;
   let progress=elapsed/duration;$('bar').style.width=(progress*100)+'%';
   let scene=progress<0.25?1:progress<0.5?2:progress<0.75?3:4;
-  let anim=(elapsed%(duration/4))/(duration/4);let time=Date.now()/1000;let alpha=Math.min(1,anim*2.5);let yOff=(1-Math.min(1,anim*2))*60;
+  let anim=(elapsed%(duration/4))/(duration/4);
+  let alpha=1;
+  if(anim<0.15) alpha=anim/0.15; else if(anim>0.85) alpha=(1-anim)/0.15;
+  if(alpha<0) alpha=0; if(alpha>1) alpha=1;
+  let yOff=(1-Math.min(1,anim*2))*30;
+  let time=Date.now()/1000;
   let g=ctx.createLinearGradient(0,0,0,740);
   if(scene==3){g.addColorStop(0,'#FFD700');g.addColorStop(1,'#FF9A00');}else{g.addColorStop(0,curColors[0]);g.addColorStop(1,curColors[1]);}
   ctx.fillStyle=g;ctx.fillRect(0,0,420,740);
   particles.forEach(p=>{p.y+=p.vy;if(p.y>740){p.y=0;p.x=Math.random()*420;}ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s);});
-  // анимация элементтері
   let ax=210+Math.sin(time*2)*20, ay=120;
   ctx.font='28px sans-serif';ctx.textAlign='center';
   if(animType==1) ctx.fillText('🎉 🎊 ✨',ax,ay);
@@ -177,12 +177,13 @@ function drawScene(){
   else if(animType==5) ctx.fillText('⭐ ✨ ⭐',ax,ay);
   else ctx.fillText('🌊 ~~~ 🌊',ax,ay);
   ctx.globalAlpha=alpha;
-  if(scene==1){ctx.fillStyle='white';ctx.font='bold 52px sans-serif';ctx.fillText(title,210,260+yOff);ctx.font='24px sans-serif';wrapText(u1,210,330+yOff,360,32);ctx.fillStyle='#FFD700';ctx.font='bold 20px sans-serif';ctx.fillText('★ ★ ★',210,440+yOff);}
+  let titleSize=52;ctx.font='bold '+titleSize+'px sans-serif';
+  while(ctx.measureText(title).width>370 && titleSize>28){titleSize-=2;ctx.font='bold '+titleSize+'px sans-serif';}
+  if(scene==1){ctx.fillStyle='white';ctx.fillText(title,210,260+yOff);ctx.font='24px sans-serif';wrapText(u1,210,330+yOff,360,32);ctx.fillStyle='#FFD700';ctx.font='bold 20px sans-serif';ctx.fillText('★ ★ ★',210,440+yOff);}
   else if(scene==2){ctx.fillStyle='white';ctx.font='bold 32px sans-serif';wrapText(u2,210,300+yOff,360,40);ctx.font='20px sans-serif';ctx.fillText('📊 Бұл жай сөз емес, факт!',210,480+yOff);}
   else if(scene==3){ctx.fillStyle='#111';ctx.font='bold 34px sans-serif';wrapText(u3,210,300+yOff,360,42);ctx.font='bold 55px sans-serif';ctx.fillText('⏰',210,500+yOff);}
   else{ctx.fillStyle='white';ctx.font='bold 28px sans-serif';wrapText(u4,210,240+yOff,360,34);ctx.fillStyle='white';ctx.fillRect(50,400,320,80);ctx.fillStyle='#111';ctx.font='bold 24px sans-serif';ctx.fillText(btn,210,450+yOff);ctx.fillStyle='white';ctx.font='bold 24px sans-serif';ctx.fillText(phone,210,530+yOff);ctx.font='18px sans-serif';ctx.fillText('Қазір жаз!',210,575+yOff);}
   ctx.globalAlpha=1;
-  // эквалайзер
   if(analyser&&anData){analyser.getByteFrequencyData(anData);for(let i=0;i<40;i++){let h=anData[i]/255*18+3;ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillRect(20+i*9.5,695-h,6,h);}}
   else{for(let x=0;x<420;x+=8){let h=Math.abs(Math.sin(x/18+time*3))*12+3;ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(x,695-h/2,5,h);}}
   ctx.fillStyle='rgba(255,255,255,.3)';ctx.fillRect(40,715,340,5);ctx.fillStyle='#FFD700';ctx.fillRect(40,715,340*progress,5);
@@ -194,23 +195,14 @@ async function startRecord(){
   previewMode=false;isRecording=true;startTime=Date.now();
   initAudio();stopAllVoice();
   let mode=$('voiceMode').value;
-  // Айгүлдің дауысы тек премиумға, видеоға да жазылады
   if(mode=='tts'){
     let code=localStorage.getItem('aua_premium');
     if(code){
-      try{
-        let clips=await Promise.all(sceneTexts().map(getClip));
-        let t=AC.currentTime+0.3;
-        clips.forEach(b=>{let s=AC.createBufferSource();s.buffer=b;s.connect(masterMix);s.start(t);activeSrc.push(s);t+=b.duration+0.5;});
-      }catch(e){$('recMsg').innerText='⚠️ Giggy қате: '+e.message+' | Браузер дауысымен жазылады.';sceneTexts().forEach(tx=>speechSynthesis.speak(mkUtter(tx)));}
-    }else{
-      sceneTexts().forEach(tx=>speechSynthesis.speak(mkUtter(tx)));
-    }
-  } else if(mode=='rec' && recBlob){
-    let el=$('recAudio');hookEl('recAudio',1);el.currentTime=0;el.play();
-  } else if(mode=='file' && $('voiceAudio').src){
-    let el=$('voiceAudio');hookEl('voiceAudio',1);el.currentTime=0;el.play();
-  }
+      try{let clips=await Promise.all(sceneTexts().map(getClip));let t=AC.currentTime+0.3;clips.forEach(b=>{let s=AC.createBufferSource();s.buffer=b;s.connect(masterMix);s.start(t);activeSrc.push(s);t+=b.duration+0.5;});}
+      catch(e){$('recMsg').innerText='⚠️ Giggy қате: '+e.message+' | Браузер дауысымен жазылады.';sceneTexts().forEach(tx=>speechSynthesis.speak(mkUtter(tx)));}
+    }else{sceneTexts().forEach(tx=>speechSynthesis.speak(mkUtter(tx)));}
+  } else if(mode=='rec' && recBlob){let el=$('recAudio');hookEl('recAudio',1);el.currentTime=0;el.play();}
+  else if(mode=='file' && $('voiceAudio').src){let el=$('voiceAudio');hookEl('voiceAudio',1);el.currentTime=0;el.play();}
   if($('musicAudio').src){let el=$('musicAudio');hookEl('musicAudio',$('musicVol').value/100);el.currentTime=0;el.play();}
   let canvas=$('c');let cs=canvas.captureStream(30);
   recDest=AC.createMediaStreamDestination();masterMix.connect(recDest);
