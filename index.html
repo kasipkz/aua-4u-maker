@@ -129,7 +129,7 @@ async function toggleRec(){let btn=$('recBtn');if(!isRec){let stream;try{stream=
 function loadVoiceFile(e){let f=e.target.files[0];if(!f) return;$('voiceAudio').src=URL.createObjectURL(f);$('voiceMode').value='file';}
 function loadMusicFile(e){let f=e.target.files[0];if(!f) return;$('musicAudio').src=URL.createObjectURL(f);}
 function cleanText(t){return t.replace(/→/g,' ').replace(/•/g,', ').replace(/₸/g,' теңге').replace(/%/g,' пайыз').replace(/★/g,' ').replace(/\s+/g,' ').trim();}
-function sceneTexts(){let u4=val('u4');return [val('u1'),val('u2'),val('u3'),u4+(/[.!?]$/.test(u4)?' ':'. ')+val('btnText')].map(cleanText);}
+function sceneTexts(){let u4=val('u4');return [cleanText(val('u1')+' '+val('u2')+' '+val('u3')+' '+u4+' '+val('btnText'))];}
 let clipCache={};
 async function getClip(text){
   if(clipCache[text]) return clipCache[text];
@@ -150,7 +150,7 @@ async function previewVoice(){
   let code=localStorage.getItem('aua_premium');
   if(!code){$('voiceStatus').innerText='ℹ️ Айгүлдің дауысы үшін 500₸ төлеп код енгіз. Әзірге тегін дауыс:';sceneTexts().forEach(tx=>speechSynthesis.speak(mkUtter(tx)));return;}
   $('voiceStatus').innerText='⏳ Айгүл дайындалып жатыр...';
-  try{let clips=await Promise.all(sceneTexts().map(getClip));let t0=AC.currentTime+0.15;let sceneLen=duration/4;clips.forEach((b,i)=>{let s=AC.createBufferSource();s.buffer=b;s.connect(masterMix);s.start(t0+i*sceneLen);activeSrc.push(s);});$('voiceStatus').innerText='🔊 Айгүл оқып жатыр...';}
+  try{let clips=await Promise.all(sceneTexts().map(getClip));let t=AC.currentTime+0.15;clips.forEach(b=>{let s=AC.createBufferSource();s.buffer=b;s.connect(masterMix);s.start(t);activeSrc.push(s);t+=b.duration+0.4;});$('voiceStatus').innerText='🔊 Айгүл оқып жатыр...';}
   catch(e){$('voiceStatus').innerText='⚠️ Giggy қате: '+e.message+' | Giggy.ai-де кредит бар ма тексер.';console.log(e);}
 }
 function wrapText(text,x,y,maxW,lineH){let words=text.split(' ');let line='';let yy=y;for(let w of words){let test=line+w+' ';if(ctx.measureText(test).width>maxW){ctx.fillText(line,x,yy);line=w+' ';yy+=lineH;}else line=test;}ctx.fillText(line,x,yy);}
@@ -161,7 +161,7 @@ function drawScene(){
   let scene=progress<0.25?1:progress<0.5?2:progress<0.75?3:4;
   let anim=(elapsed%(duration/4))/(duration/4);
   let alpha=1;
-  if(anim<0.15) alpha=anim/0.15; else if(anim>0.85) alpha=(1-anim)/0.15;
+  if(anim<0.15) alpha=anim/0.15; else if(anim>0.85 && scene!==4) alpha=(1-anim)/0.15;
   if(alpha<0) alpha=0; if(alpha>1) alpha=1;
   let yOff=(1-Math.min(1,anim*2))*30;
   let time=Date.now()/1000;
@@ -181,9 +181,9 @@ function drawScene(){
   ctx.globalAlpha=alpha;
   let titleSize=52;ctx.font='bold '+titleSize+'px sans-serif';
   while(ctx.measureText(title).width>370 && titleSize>28){titleSize-=2;ctx.font='bold '+titleSize+'px sans-serif';}
-  if(scene==1){ctx.fillStyle='white';ctx.fillText(title,210,260+yOff);ctx.font='24px sans-serif';wrapText(u1,210,330+yOff,360,32);ctx.fillStyle='#FFD700';ctx.font='bold 20px sans-serif';ctx.fillText('★ ★ ★',210,440+yOff);}
+  if(scene==1){ctx.fillStyle='white';ctx.fillText(title,210,260+yOff);ctx.font='24px sans-serif';wrapText(u1,210,330+yOff,360,32);}
   else if(scene==2){ctx.fillStyle='white';ctx.font='bold 28px sans-serif';wrapText(u2,210,280+yOff,360,36);ctx.font='20px sans-serif';ctx.fillText('📊 Бұл жай сөз емес, факт!',210,560+yOff);}
-  else if(scene==3){ctx.fillStyle='#111';ctx.font='bold 34px sans-serif';wrapText(u3,210,300+yOff,360,42);ctx.font='bold 55px sans-serif';ctx.fillText('⏰',210,500+yOff);}
+  else if(scene==3){ctx.fillStyle='#111';ctx.font='bold 34px sans-serif';wrapText(u3,210,300+yOff,360,42);}
   else{ctx.fillStyle='white';ctx.font='bold 28px sans-serif';wrapText(u4,210,240+yOff,360,34);ctx.fillStyle='white';ctx.fillRect(50,400,320,80);ctx.fillStyle='#111';ctx.font='bold 24px sans-serif';ctx.fillText(btn,210,450+yOff);ctx.fillStyle='white';ctx.font='bold 24px sans-serif';ctx.fillText(phone,210,530+yOff);ctx.font='18px sans-serif';ctx.fillText('Қазір жаз!',210,575+yOff);}
   ctx.globalAlpha=1;
   if(analyser&&anData){analyser.getByteFrequencyData(anData);for(let i=0;i<40;i++){let h=anData[i]/255*18+3;ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillRect(20+i*9.5,695-h,6,h);}}
@@ -200,7 +200,7 @@ async function startRecord(){
   if(mode=='tts'){
     let code=localStorage.getItem('aua_premium');
     if(code){
-      try{let clips=await Promise.all(sceneTexts().map(getClip));let t0=AC.currentTime+0.3;let sceneLen=duration/4;clips.forEach((b,i)=>{let s=AC.createBufferSource();s.buffer=b;s.connect(masterMix);s.start(t0+i*sceneLen);activeSrc.push(s);});}
+      try{let clips=await Promise.all(sceneTexts().map(getClip));let t=AC.currentTime+0.3;clips.forEach(b=>{let s=AC.createBufferSource();s.buffer=b;s.connect(masterMix);s.start(t);activeSrc.push(s);t+=b.duration+0.4;});}
       catch(e){$('recMsg').innerText='⚠️ Giggy қате: '+e.message+' | Браузер дауысымен жазылады.';sceneTexts().forEach(tx=>speechSynthesis.speak(mkUtter(tx)));}
     }else{sceneTexts().forEach(tx=>speechSynthesis.speak(mkUtter(tx)));}
   } else if(mode=='rec' && recBlob){let el=$('recAudio');hookEl('recAudio',1);el.currentTime=0;el.play();}
