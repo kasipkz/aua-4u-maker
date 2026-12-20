@@ -71,7 +71,6 @@ details.subacc>.grid{padding-bottom:10px}
 <details class="acc"><summary><span>🎵 Музыка</span></summary><div class="in"><label>Өз музыкаңды жүкте:</label><input type="file" id="musicFile" accept="audio/*" onchange="loadMusicFile(event)"><audio id="musicAudio" controls loop></audio><label>Музыка дауысы:</label><input type="range" id="musicVol" min="0" max="100" value="25" oninput="updateMusicVol()"></div></details>
 <details class="acc" open><summary><span>⏱ Ұзақтығы - 1 минут</span></summary><div class="in"><div style="text-align:center;font-weight:bold;padding:12px;background:#FFD700;color:#111;border-radius:12px">⏱ 60 сек - 1 минуттық жарнама</div><div class="progress"><div id="bar"></div></div></div></details>
 <canvas id="c" width="420" height="740"></canvas>
-<!-- КАРАОКЕ -->
 <div id="karaokeBox" style="background:#000;padding:14px;border-radius:16px;margin:10px 0;text-align:center;min-height:60px"><div id="karaokeText" style="font-size:20px;font-weight:900;line-height:1.4;color:#FFD700">▶️ Бастау үшін төмендегі Play бас</div><div id="karaokeProgress" style="height:6px;background:#333;border-radius:99px;margin-top:10px;overflow:hidden"><div id="karaokeBar" style="height:100%;background:#FFD700;width:0%"></div></div></div>
 <div style="display:flex;gap:8px;align-items:center;background:#1e1e2e;padding:12px;border-radius:16px"><button onclick="seekVideo(-10)" style="flex:1;background:#333;color:#fff;padding:12px;border:none;border-radius:50px;font-weight:bold">⏪ -10 сек</button><button id="playBtn" onclick="togglePlay()" style="flex:1.5;background:#FFD700;color:#000;padding:14px;border:none;border-radius:50px;font-weight:900;font-size:18px">▶️ БАСТАУ</button><button onclick="seekVideo(10)" style="flex:1;background:#333;color:#fff;padding:12px;border:none;border-radius:50px;font-weight:bold">+10 сек ⏩</button></div>
 <input type="range" id="videoScrub" min="0" max="60" value="0" step="0.5" oninput="scrubVideo(this.value)" style="width:100%;margin:8px 0"><div style="text-align:center;font-size:12px;color:#aaa">👆 Осы жолақты қолмен жылжытып, видеоны өзің баста</div>
@@ -277,7 +276,7 @@ async function startVideoWithMic(){
   setTimeout(()=>{startRecord();},300);
   setTimeout(()=>{if(micRec && micRec.state==='recording') micRec.stop();},duration*1000);
 }
-// === КАРАОКЕ + ЖЫЛЖЫТУ + ҚОЛМЕН БАСТАУ ===
+// === КАРАОКЕ - БАЯУЛАТЫЛҒАН ===
 let isPaused=true, karaokeTimer=null;
 let karaokeWords=[], karaokeIdx=0;
 function startKaraoke(){
@@ -285,6 +284,9 @@ function startKaraoke(){
   karaokeWords=curText.split(' ');
   karaokeIdx=0;
   clearInterval(karaokeTimer);
+  let karaokeSpeed=(duration*1000)/karaokeWords.length;
+  if(karaokeSpeed<600) karaokeSpeed=600;
+  if(karaokeSpeed>1500) karaokeSpeed=1500;
   karaokeTimer=setInterval(()=>{
     if(isPaused) return;
     if(karaokeIdx>=karaokeWords.length) karaokeIdx=0;
@@ -297,7 +299,7 @@ function startKaraoke(){
     document.getElementById('karaokeText').innerHTML=html;
     document.getElementById('karaokeBar').style.width=(karaokeIdx/karaokeWords.length*100)+'%';
     karaokeIdx++;
-  },400);
+  },karaokeSpeed);
 }
 function togglePlay(){
   let btn=document.getElementById('playBtn');
